@@ -1,0 +1,36 @@
+// Règles du jeu, sans affichage. Unités : cellules de la grille 200 x 200 et millisecondes.
+export const MIN_X = 30, MAX_X = 88, FRAME_MS = 70;
+const SPEED = 24, NEAR = 68, FAR = 60;   // deux seuils : la créature n'hésite pas à la limite
+
+export const start = () => ({ x: 45, facing: 1, walking: 0, near: false, mode: 'repos', frame: 0, t: 0, light: 0 });
+
+// Images du GIF : 0-29 debout, 30-38 se penche, 39-71 observe, 72-78 se redresse.
+function advance(mode, frame, near) {
+  switch (mode) {
+    case 'repos':
+      if (near && (frame === 14 || frame === 29)) return ['penche', 30];
+      return [mode, (frame + 1) % 30];
+    case 'penche':
+      if (!near) return frame === 30 ? ['repos', 0] : [mode, frame - 1];
+      return frame === 38 ? ['observe', 39] : [mode, frame + 1];
+    case 'observe':
+      if (!near && (frame === 51 || frame === 62 || frame === 71)) return ['redresse', 72];
+      return [mode, frame === 71 ? 39 : frame + 1];
+    case 'redresse':
+      if (near) return frame === 72 ? ['observe', 39] : [mode, frame - 1];
+      return frame === 78 ? ['repos', 0] : [mode, frame + 1];
+  }
+}
+
+export function step(s, input, dtMs) {
+  const dt = Math.min(dtMs, 100);
+  const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+  const x = Math.min(MAX_X, Math.max(MIN_X, s.x + dir * SPEED * dt / 1000));
+  const near = s.near ? x >= FAR : x >= NEAR;
+  let { mode, frame, light } = s, t = s.t + dt;
+  for (; t >= FRAME_MS; t -= FRAME_MS) {
+    [mode, frame] = advance(mode, frame, near);
+    light = (light + 1) % 79;
+  }
+  return { x, facing: dir || s.facing, walking: x !== s.x ? s.walking + dt : 0, near, mode, frame, t, light };
+}

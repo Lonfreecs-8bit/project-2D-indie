@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { start, step, MIN_X, MAX_X } from '../game.js';
+
+const R = { left: false, right: true }, L = { left: true, right: false }, NONE = { left: false, right: false };
+const run = (s, input, ms, each = () => {}) => { for (let t = 0; t < ms; t += 10) { s = step(s, input, 10); each(s); } return s; };
+
+test('reste dans les limites', () => {
+  assert.equal(run(start(), R, 10000).x, MAX_X);
+  assert.equal(run(start(), L, 10000).x, MIN_X);
+});
+test('avance de 24 cellules par seconde', () => assert.ok(Math.abs(run(start(), R, 1000).x - 69) < 1e-6));
+test('gauche et droite ensemble : immobile', () => assert.equal(run(start(), { left: true, right: true }, 500).x, 45));
+test('une longue pause compte pour 100 ms', () => assert.ok(Math.abs(step(start(), R, 60000).x - 47.4) < 1e-6));
+test('proche : la créature finit par observer en moins de 2 s', () => {
+  for (let f = 0; f < 30; f++) assert.equal(run({ ...start(), x: 68, frame: f }, NONE, 2000).mode, 'observe', `image ${f}`);
+});
+test('entre 60 et 68, rien ne change', () => {
+  assert.equal(run({ ...start(), x: 64 }, NONE, 5000).mode, 'repos');
+  assert.equal(run({ ...start(), x: 64, mode: 'observe', near: true, frame: 40 }, NONE, 5000).mode, 'observe');
+});
+test('départ pendant la descente : retour en arrière', () => {
+  let s = { ...start(), x: 50, mode: 'penche', near: true, frame: 34 };
+  s = step(s, NONE, 70); assert.equal(s.frame, 33);
+  assert.equal(run(s, NONE, 500).mode, 'repos');
+});
+test('retour pendant la remontée : images à l’envers puis observe', () => {
+  let s = { ...start(), x: 80, mode: 'redresse', near: false, frame: 75 };
+  s = step(s, NONE, 70); assert.equal(s.frame, 74);
+  assert.equal(run(s, NONE, 500).mode, 'observe');
+});
+test('allers-retours au hasard : aucun saut de pose', () => {
+  // seuls enchaînements permis en plus de ±1 image
+  const jumps = new Set(['14>30', '29>30', '29>0', '30>0', '71>39', '51>72', '62>72', '71>72', '72>39', '78>0']);
+  let s = start(), prev = 0, input = R, seed = 7, seen = new Set();
+  for (let i = 0; i < 60000; i++) {
+    seed = (seed * 16807) % 2147483647;
+    if (seed % 60 === 0) input = [L, R, NONE][seed % 7 % 3];
+    s = step(s, input, 16); seen.add(s.mode);
+    if (s.frame !== prev) assert.ok(Math.abs(s.frame - prev) === 1 || jumps.has(`${prev}>${s.frame}`), `${prev}>${s.frame}`);
+    prev = s.frame;
+  }
+  assert.equal(seen.size, 4);
+});

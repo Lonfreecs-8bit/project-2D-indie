@@ -1,0 +1,30 @@
+# Sous la brume
+
+Petit jeu 2,5D en pixel art : approche-toi, la créature se penche vers toi. Éloigne-toi, elle se redresse.
+
+**Jouer :** flèches gauche et droite, ou Q et D. Sur écran tactile, les deux boutons.
+
+**Installer sur iPad :** ouvrir la page dans Safari, puis Partager → Sur l'écran d'accueil. Le jeu marche ensuite hors-ligne.
+
+## Développement
+
+Aucune dépendance, aucune étape de build.
+
+```sh
+python3 -m http.server     # puis http://localhost:8000
+npm test                   # règles du jeu
+python3 tools/extract.py creature.gif   # refait assets/ (Pillow, NumPy, SciPy)
+```
+
+| Fichier | Rôle |
+|---|---|
+| `game.js` | Règles : déplacement, réaction de la créature |
+| `main.js` | Affichage, clavier, tactile |
+| `assets/` | Calques et planches de poses |
+| `sw.js` | Hors-ligne |
+
+Un fichier ajouté au jeu doit aussi être ajouté à la liste `FILES` de `sw.js`.
+
+## Droits
+
+© 2026 @fedofeed_pixel. Tous droits réservés : code et images. Voir `LICENSE`.

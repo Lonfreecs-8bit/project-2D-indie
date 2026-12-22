@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sous la brume</title>
+<meta name="theme-color" content="#0b1016">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1016; color: #c9d6e2; font: 16px system-ui, sans-serif; }
+  body { display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  canvas { width: min(100vw, 100dvh); height: min(100vw, 100dvh); image-rendering: pixelated; display: block; }
+  button { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); width: 76px; height: 76px; border: 2px solid #4b637b; border-radius: 12px;
+    background: #0b1016b3; color: #c9d6e2; font-size: 28px; line-height: 1; display: none; touch-action: none; }
+  button.on { background: #354c5b; }
+  #left { left: calc(20px + env(safe-area-inset-left)); }
+  #right { right: calc(20px + env(safe-area-inset-right)); }
+  @media (any-pointer: coarse) { button { display: block; } }
+  #error { position: fixed; padding: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="game" width="800" height="800" role="img" aria-label="Une silhouette sous un parapluie marche sur un pont face à une créature géante. Flèches gauche et droite pour se déplacer."></canvas>
+<button id="left" aria-label="Aller à gauche">&#9664;&#xFE0E;</button>
+<button id="right" aria-label="Aller à droite">&#9654;&#xFE0E;</button>
+<p id="error" role="alert" hidden></p>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
