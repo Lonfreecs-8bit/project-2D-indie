@@ -57,7 +57,7 @@ function touches(enArriere) {
   ], enArriere);
 }
 export const CREDITS = [
-  ['Une histoire de', 'Rayan, @fedofeed_pixel'], ['Écriture, code et musique', 'avec l’aide de Claude'], ['Images', 'Rayan, avec l’aide de Gemini. Décors provisoires faits par code'],
+  ['Une histoire de', '@fedofeed_pixel'], ['Écriture, code et musique', 'avec l’aide de Claude'], ['Images', '@fedofeed_pixel, avec l’aide de Gemini. Décors provisoires faits par code'],
   ['Pluie', 'bmccoy2, Freesound, CC BY 4.0'], ['Polices', 'VT323 et Caveat, licence SIL OFL 1.1'],
 ];
 const credits = (enArriere) => page('Crédits', [...CREDITS.map(([a, b]) => { const p = el('p', '', 'credit'); p.append(el('span', tr(a)), document.createTextNode(tr(b))); return p; }), bouton('Retour', enArriere)], enArriere);

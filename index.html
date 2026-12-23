@@ -115,6 +115,7 @@
   body[data-vue=monde] #monde { display: block; }
   body:not([data-vue=pont]) :is(#game, #signal, #aide), body:not(.jeu) > button { display: none; }
   #dire { position: fixed; left: 0; right: 0; bottom: 0; box-sizing: border-box; min-height: 25dvh; padding: 18px max(24px, 50vw - 400px) calc(20px + env(safe-area-inset-bottom)); background: #070707; color: #c4ba9a; font-size: calc(clamp(24px, 2.7vw, 32px) * var(--taille, 1)); line-height: 1.12; cursor: pointer; animation: vient .25s; }
+  body:has(#dire:not([hidden])) #game { translate: 0 -13dvh; }
   #dire[hidden] { display: none; }
   body:has(#dire:not([hidden])) > button:is(#left, #right, #signal) { display: none; }
   #dire p { margin: 0 0 6px; text-wrap: pretty; }

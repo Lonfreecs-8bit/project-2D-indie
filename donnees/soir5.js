@@ -2,7 +2,7 @@ const present = (id, x, nom, si, fais) => ({ id, x, nom, qui: id, si, fais });
 
 export const SOIR5 = {
   's5-loge': {
-    partie: 'Soir 5', titre: 'L’eau dans la loge', lieu: 'loge', variante: 'crue', largeur: 240, entree: 34, minutes: [4, 6], but: 'Rejoindre le quai',
+    partie: 'Soir 5', titre: 'L’eau dans la loge', lieu: 'loge', provisoire: true, variante: 'crue', largeur: 240, entree: 34, minutes: [4, 6], but: 'Rejoindre le quai',
     objets: [
       { id: 'carnet', x: 88, nom: 'Ramasser le carnet', dessin: 'carnetTrempe', fais: [
         ['note', 'Il est tombé dans l’eau. L’encre est partie, le papier est resté.'],
@@ -18,7 +18,7 @@ export const SOIR5 = {
     ],
   },
   's5-quai': {
-    partie: 'Soir 5', titre: 'Le quai', lieu: 'quaiFoule', largeur: 560, entree: 40, minutes: [8, 11], but: 'Trouver Loisel dans la foule',
+    partie: 'Soir 5', titre: 'Le quai', lieu: 'quaiFoule', provisoire: true, largeur: 560, entree: 40, minutes: [8, 11], but: 'Trouver Loisel dans la foule',
     indices: ['Ceux qui viennent dépendent des messages remis'],
     objets: [
       { id: 'vide', x: 96, nom: 'Compter les gens', dessin: 'rien', fais: [
@@ -37,7 +37,7 @@ export const SOIR5 = {
     ],
   },
   's5-lecture': {
-    partie: 'Soir 5', titre: 'Le procès-verbal', lieu: 'quaiFoule', largeur: 560, entree: 400, minutes: [4, 7], but: 'Décider pour Loisel',
+    partie: 'Soir 5', titre: 'Le procès-verbal', lieu: 'quaiFoule', provisoire: true, largeur: 560, entree: 400, minutes: [4, 7], but: 'Décider pour Loisel',
     indices: ['La réponse du soir 1 est lue devant tout le monde'],
     objets: [
       { id: 'loisel', x: 440, nom: 'Écouter Loisel', qui: 'loisel', fais: [
@@ -76,7 +76,7 @@ export const SOIR5 = {
     ],
   },
   's5-pont': {
-    partie: 'Soir 5', titre: 'Elle s’avance', lieu: 'pontCrue', largeur: 340, entree: 26, minutes: [4, 5], but: 'Aller se placer entre elle et le quai',
+    partie: 'Soir 5', titre: 'Elle s’avance', lieu: 'pontCrue', provisoire: true, largeur: 340, entree: 26, minutes: [4, 5], but: 'Aller se placer entre elle et le quai',
     objets: [
       { id: 'feu', x: 88, nom: 'Regarder le feu', dessin: 'feu', fais: [['note', 'L’eau touche le socle. Il tient, il grésille.']] },
       { id: 'foule', x: 128, nom: 'Se retourner', dessin: 'rien', fais: [
@@ -86,7 +86,7 @@ export const SOIR5 = {
     ],
   },
   's5-phrase': {
-    partie: 'Soir 5', titre: 'Je vous…', lieu: 'pontCrue', largeur: 340, entree: 190, minutes: [6, 8], but: 'Traduire, seule, sans carnet',
+    partie: 'Soir 5', titre: 'Je vous…', lieu: 'pontCrue', provisoire: true, largeur: 340, entree: 190, minutes: [6, 8], but: 'Traduire, seule, sans carnet',
     indices: ['La phrase de l’opening, dix-neuf ans après'],
     debut: [
       { lueur: ['na', 'su', 'keso'], geste: 'Trois signes. Les mêmes, dans le même ordre. La ville entière les a déjà vus.' },
@@ -124,7 +124,7 @@ export const SOIR5 = {
 // L'épilogue refait le trajet du prologue. Chaque lieu change avec la fin.
 export const EPILOGUE = {
   'e-pont': {
-    partie: 'Épilogue', titre: 'Le même trajet', lieu: 'epilogue', largeur: 420, entree: 30, minutes: [2, 3], but: 'Marcher jusqu’à la place',
+    partie: 'Épilogue', titre: 'Le même trajet', lieu: 'epilogue', provisoire: true, largeur: 420, entree: 30, minutes: [2, 3], but: 'Marcher jusqu’à la place',
     objets: [
       { id: 'feu', x: 120, nom: 'Regarder le feu', dessin: 'feu', fais: [
         { si: { fin: 'bac' }, puis: [['note', 'Il n’y a plus de pont, plus de feu. On a gardé le socle. Des gens s’y assoient pour attendre.']] },
@@ -140,7 +140,7 @@ export const EPILOGUE = {
     ],
   },
   'e-place': {
-    partie: 'Épilogue', titre: 'La pierre', lieu: 'memorial', variante: 'jour', largeur: 380, entree: 30, minutes: [3, 5], but: 'Partir',
+    partie: 'Épilogue', titre: 'La pierre', lieu: 'memorial', provisoire: true, variante: 'jour', largeur: 380, entree: 30, minutes: [3, 5], but: 'Partir',
     objets: [
       { id: 'noms', x: 108, nom: 'Lire les noms', dessin: 'stele', fais: [
         { si: { fin: 'bac' }, puis: [['pons', 'Vingt-neuf noms à reboucher. Les douze autres, ils ont leur tombe là-bas.', 'Il rebouche un prénom, du bout du pouce.']] },

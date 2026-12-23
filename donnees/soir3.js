@@ -1,6 +1,6 @@
 export const SOIR3 = {
   's3-bureau': {
-    partie: 'Soir 3', titre: 'Une phrase propre', lieu: 'bureau', largeur: 230, entree: 30, minutes: [3, 4], but: 'Entendre ce que veut Loisel',
+    partie: 'Soir 3', titre: 'Une phrase propre', lieu: 'bureau', provisoire: true, largeur: 230, entree: 30, minutes: [3, 4], but: 'Entendre ce que veut Loisel',
     objets: [
       { id: 'tiroir', x: 92, nom: 'Regarder le bureau', dessin: 'tampons', fais: [['note', 'Les tampons ont été rangés par taille. Il n’a pas dormi non plus.']] },
       { id: 'loisel', x: 160, nom: 'Parler au maire', qui: 'loisel', dessin: 'bureau', fais: [
@@ -18,7 +18,7 @@ export const SOIR3 = {
     ],
   },
   's3-loge': {
-    partie: 'Soir 3', titre: 'Rien de spécial', lieu: 'loge', largeur: 240, entree: 34, minutes: [3, 5], but: 'Aller sur le pont',
+    partie: 'Soir 3', titre: 'Rien de spécial', lieu: 'loge', provisoire: true, largeur: 240, entree: 34, minutes: [3, 5], but: 'Aller sur le pont',
     indices: ['Elle baisse sa lumière quand Maud ment à voix haute', 'Une lueur régulière dans la brume, en face'],
     objets: [
       { id: 'garde', x: 80, nom: 'Lire le vieux carnet', dessin: 'caisse', fais: [{ lire: 'garde' }, ['suzanne', 'C’était le registre des gardes. Il cale la table.']] },
@@ -39,7 +39,7 @@ export const SOIR3 = {
     ],
   },
   's3-voix': {
-    partie: 'Soir 3', titre: 'Ce soir, elle parle vite', lieu: 'pontLarge', largeur: 300, entree: 26, minutes: [8, 12], but: 'Traduire ce qu’elle dit ce soir',
+    partie: 'Soir 3', titre: 'Ce soir, elle parle vite', lieu: 'pontLarge', provisoire: true, largeur: 300, entree: 26, minutes: [8, 12], but: 'Traduire ce qu’elle dit ce soir',
     indices: ['Elle répond avant que le parapluie ait fini', 'Deux âges impossibles dans la même nuit'],
     objets: [
       { id: 'creature', x: 196, nom: 'Lever le parapluie', dessin: 'creature', fais: [
@@ -62,7 +62,7 @@ export const SOIR3 = {
     ],
   },
   's3-basile': {
-    partie: 'Soir 3', titre: 'L’ingénieur demande', lieu: 'pontLarge', largeur: 300, entree: 60, minutes: [4, 6], but: 'Répondre à Basile, devant elle',
+    partie: 'Soir 3', titre: 'L’ingénieur demande', lieu: 'pontLarge', provisoire: true, largeur: 300, entree: 60, minutes: [4, 6], but: 'Répondre à Basile, devant elle',
     indices: ['Elle entend ce que Maud dit à Basile'],
     objets: [
       { id: 'comptine', x: 96, nom: 'Lire le parapet', dessin: 'graffiti', fais: [{ lire: 'comptine' }] },
@@ -87,7 +87,7 @@ export const SOIR3 = {
     ],
   },
   's3-barriere': {
-    partie: 'Soir 3', titre: 'La barrière du fond', lieu: 'pontNuit', largeur: 600, entree: 26, minutes: [6, 9], but: 'Passer la barrière sans être vue de Suzanne',
+    partie: 'Soir 3', titre: 'La barrière du fond', lieu: 'pontNuit', provisoire: true, largeur: 600, entree: 26, minutes: [6, 9], but: 'Passer la barrière sans être vue de Suzanne',
     veille: { garde: [150, 520], qui: 'suzanne', cachettes: [140, 250, 360, 470], durcir: { piece: 'prise' }, pris: [
       ['suzanne', 'Pas par là. C’est plein de trous, et je n’ai qu’une échelle.', 'Sa lampe tremble un peu.'],
       ['suzanne', 'Je vous raccompagne. Vous n’avez rien vu, moi non plus.'],
@@ -98,7 +98,7 @@ export const SOIR3 = {
     ],
   },
   's3-travee': {
-    partie: 'Soir 3', titre: 'La travée rompue', lieu: 'travee', largeur: 280, entree: 26, minutes: [4, 6], but: 'Aller jusqu’au bord',
+    partie: 'Soir 3', titre: 'La travée rompue', lieu: 'travee', provisoire: true, largeur: 280, entree: 26, minutes: [4, 6], but: 'Aller jusqu’au bord',
     indices: ['Une lueur régulière dans la brume, en face'],
     objets: [
       { id: 'bord', x: 226, nom: 'Regarder en face', dessin: 'bord', fais: [
@@ -115,7 +115,7 @@ export const SOIR3 = {
     ],
   },
   's3-parler': {
-    partie: 'Soir 3', titre: 'Tout haut', lieu: 'pontLarge', largeur: 300, entree: 40, minutes: [5, 7], but: 'Lui parler, sans parapluie',
+    partie: 'Soir 3', titre: 'Tout haut', lieu: 'pontLarge', provisoire: true, largeur: 300, entree: 40, minutes: [5, 7], but: 'Lui parler, sans parapluie',
     indices: ['Pour redire les phrases des autres, il faut les comprendre'],
     objets: [
       { id: 'creature', x: 196, nom: 'Lui parler', dessin: 'creature', fais: [
@@ -138,7 +138,7 @@ export const SOIR3 = {
     ],
   },
   's3-chambre': {
-    partie: 'Soir 3', titre: 'Répéter', lieu: 'chambre', largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
+    partie: 'Soir 3', titre: 'Répéter', lieu: 'chambre', provisoire: true, largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
     objets: [
       { id: 'carnet', x: 112, nom: 'Écrire', dessin: 'table', fais: [
         ['note', 'Dix-neuf ans sans un jour de congé.'],

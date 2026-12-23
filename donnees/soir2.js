@@ -3,7 +3,7 @@ const RATE = [['note', 'Une chemise vide. Le tiroir grince jusqu’au bout du co
 
 export const SOIR2 = {
   's2-memorial': {
-    partie: 'Soir 2', titre: 'La place du mémorial', lieu: 'memorial', largeur: 380, entree: 30, minutes: [4, 6], but: 'Rejoindre le pont pour la deuxième audience',
+    partie: 'Soir 2', titre: 'La place du mémorial', lieu: 'memorial', provisoire: true, largeur: 380, entree: 30, minutes: [4, 6], but: 'Rejoindre le pont pour la deuxième audience',
     indices: ['64 noms, 41 sans corps', 'La gerbe est payée par Loisel lui-même'],
     objets: [
       { id: 'noms', x: 108, nom: 'Lire les noms', dessin: 'stele', fais: [
@@ -37,7 +37,7 @@ export const SOIR2 = {
     ],
   },
   's2-loge': {
-    partie: 'Soir 2', titre: 'La pièce qui manque', lieu: 'loge', largeur: 240, entree: 210, minutes: [2, 3], but: 'Trouver qui a déjà vu ce signe',
+    partie: 'Soir 2', titre: 'La pièce qui manque', lieu: 'loge', provisoire: true, largeur: 240, entree: 210, minutes: [2, 3], but: 'Trouver qui a déjà vu ce signe',
     objets: [
       { id: 'plan', x: 90, nom: 'Regarder le plan au mur', dessin: 'plan', fais: [{ lire: 'plan' }] },
       { id: 'suzanne', x: 165, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
@@ -54,7 +54,7 @@ export const SOIR2 = {
     ],
   },
   's2-registre': {
-    partie: 'Soir 2', titre: 'La verrière', lieu: 'registre', largeur: 620, entree: 26, minutes: [6, 9], but: 'Atteindre les guichets sans être vue',
+    partie: 'Soir 2', titre: 'La verrière', lieu: 'registre', provisoire: true, largeur: 620, entree: 26, minutes: [6, 9], but: 'Atteindre les guichets sans être vue',
     veille: { garde: [170, 540], cachettes: [150, 262, 374, 486], pris: [
       ['veilleur', 'Holà. C’est fermé, madame.', 'Il baisse sa lanterne pour ne pas éblouir.'],
       ['veilleur', 'Allez, rentrez chez vous. Je n’ai rien vu, ça m’évite un formulaire.'],
@@ -68,7 +68,7 @@ export const SOIR2 = {
     ],
   },
   's2-guichets': {
-    partie: 'Soir 2', titre: 'La pièce 412', lieu: 'guichets', largeur: 330, entree: 26, minutes: [9, 13], but: 'Retrouver le papier de l’interprète',
+    partie: 'Soir 2', titre: 'La pièce 412', lieu: 'guichets', provisoire: true, largeur: 330, entree: 26, minutes: [9, 13], but: 'Retrouver le papier de l’interprète',
     indices: ['Les initiales A. L. sur le tampon', 'Une pièce jamais traitée n’est jamais partie du guichet'],
     objets: [
       { id: 'index', x: 66, nom: 'Lire l’index', dessin: 'pupitre', fais: [{ lire: 'index' }, { pose: { indexLu: true } }] },
@@ -117,7 +117,7 @@ export const SOIR2 = {
     ],
   },
   's2-chambre': {
-    partie: 'Soir 2', titre: 'Deux signes', lieu: 'chambre', largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
+    partie: 'Soir 2', titre: 'Deux signes', lieu: 'chambre', provisoire: true, largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
     objets: [
       { id: 'carnet', x: 112, nom: 'Écrire', dessin: 'table', fais: [
         { si: { pv: 'aveu' }, puis: [['note', 'Hier, j’ai dicté « pris ». C’est signé, c’est dans un dossier, et c’est mon nom en bas.']], sinon: [['note', 'Hier, je n’ai pas dicté cette phrase. Aujourd’hui, je saurais quoi écrire.']] },

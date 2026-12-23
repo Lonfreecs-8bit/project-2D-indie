@@ -12,7 +12,7 @@ export const PROLOGUE = {
     ],
   },
   'p-place': {
-    partie: 'Prologue', titre: 'La place de la mairie', lieu: 'place', largeur: 330, entree: 30, minutes: [1, 2], but: 'Entrer à la mairie',
+    partie: 'Prologue', titre: 'La place de la mairie', lieu: 'place', provisoire: true, largeur: 330, entree: 30, minutes: [1, 2], but: 'Entrer à la mairie',
     objets: [
       { id: 'affiche', x: 92, nom: 'Lire l’affiche', dessin: 'affiche', fais: [{ lire: 'arrete' }] },
       { id: 'passante', x: 165, nom: 'Parler à la passante', qui: 'passante', fais: [
@@ -24,7 +24,7 @@ export const PROLOGUE = {
     ],
   },
   'p-bureau': {
-    partie: 'Prologue', titre: 'Le contrat', lieu: 'bureau', largeur: 230, entree: 30, minutes: [2, 3], but: 'Signer le contrat',
+    partie: 'Prologue', titre: 'Le contrat', lieu: 'bureau', provisoire: true, largeur: 230, entree: 30, minutes: [2, 3], but: 'Signer le contrat',
     objets: [
       { id: 'portraits', x: 74, nom: 'Regarder les photos', dessin: 'cadres', fais: [
         ['note', 'Six maires. Le même pont derrière chacun. Sur les plus vieilles photos, il n’y a pas de pont.'],
@@ -50,7 +50,7 @@ export const PROLOGUE = {
     ],
   },
   'p-chambre': {
-    partie: 'Prologue', titre: 'La chambre', lieu: 'chambre', largeur: 215, entree: 30, minutes: [3, 4], but: 'Se coucher, ou regarder le pont',
+    partie: 'Prologue', titre: 'La chambre', lieu: 'chambre', provisoire: true, largeur: 215, entree: 30, minutes: [3, 4], but: 'Se coucher, ou regarder le pont',
     objets: [
       { id: 'contrat', x: 72, nom: 'Relire le contrat', dessin: 'valise', fais: [
         { lire: 'clause9' }, ['note', 'Une prime pour qu’il ne se passe rien. J’ai déjà signé pire.'],
@@ -71,7 +71,7 @@ export const PROLOGUE = {
 
 export const SOIR1 = {
   's1-quai': {
-    partie: 'Soir 1', titre: 'Le quai', lieu: 'quai', largeur: 420, entree: 30, minutes: [2, 3], but: 'Rejoindre la loge du pont',
+    partie: 'Soir 1', titre: 'Le quai', lieu: 'quai', provisoire: true, largeur: 420, entree: 30, minutes: [2, 3], but: 'Rejoindre la loge du pont',
     indices: ['Suzanne change l’ampoule contre les ordres'],
     objets: [
       { id: 'echelle', x: 130, nom: 'Lire l’échelle de crue', dessin: 'echelle', fais: [
@@ -88,7 +88,7 @@ export const SOIR1 = {
     ],
   },
   's1-loge': {
-    partie: 'Soir 1', titre: 'La gardienne', lieu: 'loge', largeur: 240, entree: 34, minutes: [4, 6], but: 'Se faire ouvrir la barrière',
+    partie: 'Soir 1', titre: 'La gardienne', lieu: 'loge', provisoire: true, largeur: 240, entree: 34, minutes: [4, 6], but: 'Se faire ouvrir la barrière',
     indices: ['Suzanne se penche pour entendre sous la pluie'],
     objets: [
       { id: 'ampoules', x: 78, nom: 'Regarder la caisse', dessin: 'caisse', fais: [
@@ -128,7 +128,7 @@ export const SOIR1 = {
     ],
   },
   's1-retour': {
-    partie: 'Soir 1', titre: 'La loge, après', lieu: 'loge', largeur: 240, entree: 210, minutes: [2, 3], but: 'Rentrer en ville',
+    partie: 'Soir 1', titre: 'La loge, après', lieu: 'loge', provisoire: true, largeur: 240, entree: 210, minutes: [2, 3], but: 'Rentrer en ville',
     objets: [
       { id: 'suzanne', x: 170, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
         ['suzanne', 'Vous avez une tête à boire quelque chose de chaud.'],
@@ -145,7 +145,7 @@ export const SOIR1 = {
     ],
   },
   's1-bureau': {
-    partie: 'Soir 1', titre: 'Le procès-verbal', lieu: 'bureau', largeur: 230, entree: 30, minutes: [3, 4], but: 'Dicter le procès-verbal',
+    partie: 'Soir 1', titre: 'Le procès-verbal', lieu: 'bureau', provisoire: true, largeur: 230, entree: 30, minutes: [3, 4], but: 'Dicter le procès-verbal',
     objets: [
       { id: 'encrier', x: 84, nom: 'Regarder les tampons', dessin: 'tampons', fais: [
         ['note', 'Reçu. Refusé. Traité. À traiter. Le dernier est le plus usé.'],
@@ -174,7 +174,7 @@ export const SOIR1 = {
     ],
   },
   's1-chambre': {
-    partie: 'Soir 1', titre: 'La fenêtre', lieu: 'chambre', largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
+    partie: 'Soir 1', titre: 'La fenêtre', lieu: 'chambre', provisoire: true, largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
     indices: ['Le nom que la créature donne à Maud : sino. Le lexique le contient'],
     objets: [
       { id: 'carnet', x: 112, nom: 'Écrire', dessin: 'table', fais: [

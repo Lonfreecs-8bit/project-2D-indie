@@ -17,7 +17,7 @@ async function fond(nom) {
   if (!fonds[nom]) { const i = new Image(); i.src = `./assets/opening/${nom}.png`; await i.decode(); fonds[nom] = i; }
   return fonds[nom];
 }
-const FONDS = { place: ['s10'], memorial: ['s10', 's07'], rue: ['s10'], quai: ['s09'], quaiFoule: ['s09', 's02'], epilogue: ['s01'], pontLarge: ['s10'], pontNuit: ['s05'], pontCrue: ['s09'], travee: ['s06'] };
+const FONDS = { place: ['s10'], memorial: ['s10', 's07'], rue: ['s10'], quai: ['s09'], quaiFoule: ['s09', 's02'], epilogue: ['s10'], pontLarge: ['s10'], pontNuit: ['s05'], pontCrue: ['s09'], travee: ['s06'] };
 function cadrer() {
   const r = innerWidth / innerHeight;
   vh = r >= 1.2 ? HAUT : Math.round(borne(170 / r, HAUT, 320)); vw = Math.round(vh * r);

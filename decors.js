@@ -20,11 +20,11 @@ const GENS = {
   enfant: { h: 27, p: [[0, 2], [.12, 5], [.6, 6], [.64, 3], [.96, 3], [1, 5]], t: 4, plus: [[-3, -31, 8, 2, P3], [-4, -3, 4, 3, P2], [1, -3, 4, 3, P2]] },
   passante: { h: 45, p: [[0, 3], [.1, 6], [.4, 5], [.9, 8], [.91, 3], [1, 4]], t: 4, plus: [[-1, -62, 1, 24, N1], [-13, -60, 26, 3, N1], [-9, -63, 18, 3, N1], [-13, -57, 2, 1, B1]] },
   lise: { h: 45, p: [[0, 3], [.1, 6], [.45, 5], [.88, 7], [.9, 3], [1, 4]], t: 4, plus: [[-6, -42, 3, 13, N1], [7, -26, 4, 6, P1]] },
-  colette: { h: 34, p: [[0, 4], [.1, 7], [.6, 9], [1, 15]], t: 4, plus: [[-5, -38, 11, 3, P3]] },
+  colette: { h: 34, p: [[0, 4], [.1, 7], [.6, 9], [1, 15]], t: 4, plus: [[-5, -34, 11, 3, P3]] },
 };
 export function figure(c, qui, x, sol, t = 0, e = 1, sens = 1, bord = B1) {
   const g = GENS[qui]; if (!g) return;
-  const b = Math.floor(t / 900) % 2, q = (a, y, w, h, f) => r(c, x + (sens > 0 ? a : -a - w + 1) * e, sol + y * e, w * e, h * e, f);
+  const b = Math.floor(t / 900) % 2, q = (a, y, w, h, f) => r(c, x + (sens > 0 ? a : -a - w + 1) * e, sol + y * e, Math.max(1, w * e), Math.max(1, h * e), f);
   const large = (k) => { const j = g.p.findIndex((p) => p[0] >= k), [y1, w1] = g.p[Math.max(0, j)], [y0, w0] = g.p[Math.max(0, j - 1)]; return Math.round(y1 === y0 ? w1 : w0 + (w1 - w0) * (k - y0) / (y1 - y0)); };
   const haut = g.h - 8;
   for (let j = 0; j < haut; j++) {
@@ -95,7 +95,7 @@ const LIEUX = (img, s) => ({
   rue: () => dehors(img, 's10', 24, () => [[facades(s.largeur, 21, 74), 1], [paves(s.largeur), 1]])(s),
   quai: () => dehors(img, 's09', 42, () => [[paves(s.largeur), 1]])(s),
   quaiFoule: () => dehors(img, 's09', 50, () => [[foule(img, s.largeur), .85], [paves(s.largeur), 1]])(s),
-  epilogue: () => dehors(img, 's01', 40, () => [[paves(s.largeur, S2), 1]])(s),
+  epilogue: () => dehors(img, 's10', 38, () => [[paves(s.largeur, S2), 1]])(s),
   pontLarge: () => dehors(img, 's10', 38, () => [[null, 'creature'], [tablier(img, s.largeur), 1]])(s),
   pontNuit: () => dehors(img, 's05', 30, () => [[tablier(img, s.largeur), 1], [obstacles(s), 1]])(s),
   pontCrue: () => dehors(img, 's09', 50, () => [[null, 'creature'], [tablier(img, s.largeur), 1]])(s),
@@ -185,6 +185,8 @@ export function objet(c, nom, x, img, scene, t, d) {
 }
 
 // Couches de cinématique, 400 x 225, peintes à la demande.
+const DOS = [[212, 19], [222, 32], [232, 38], [241, 39], [250, 43], [259, 47], [268, 51], [276, 58], [283, 70]];   // le haut de son dos, relevé dans S02
+const surSonDos = (c, gens) => gens.forEach((q, i) => figure(c, q, ...DOS[i + Math.floor((DOS.length - gens.length) / 2)], 0, .36));
 const COUCHES = {
   piece: (c) => { r(c, 0, 0, 400, 225, S1); for (let j = 40; j < 225; j++) r(c, 40 - j * .3, j, 150 + j * .6, 1, S2); },
   vitre: (c) => { vitre(c, 105, 30, 90, 104); },
@@ -200,8 +202,10 @@ const COUCHES = {
   reponse: (c) => { rond(c, 224, 78, 4, O2); rond(c, 224, 78, 2, O4); r(c, 222, 110, 5, 1, O1); },
   lueurIle: (c) => { rond(c, 200, 92, 5, '#c4ba9a40'); rond(c, 200, 92, 2, P1); rects(c, 198, 118, [[0, 0, 5, 1, P3], [-1, 5, 6, 1, P3], [1, 11, 4, 1, P3]]); },
   chaiseVide: (c) => { rects(c, 196, 190, [[0, -26, 26, 3, N0], [0, -56, 3, 56, N0], [23, -26, 3, 26, N0], [-34, -9, 8, 9, P1], [-33, -12, 6, 3, N0]]); },
-  portes: (c) => { for (let i = 0; i < 9; i++) figure(c, ['suzanne', 'helene', 'basile', 'enfant', 'pons', 'lise', 'paul', 'enfant', 'passante'][i], 214 + i * 9, 34 + i * i * .9 + (i > 5 ? 8 : 0), 0, .42); },
-  portesPeu: (c) => { ['lise', 'helene', 'enfant', 'basile', 'passante'].forEach((q, i) => figure(c, q, 222 + i * 13, 38 + i * i * 2.4, 0, .42)); },
+  portes: (c) => surSonDos(c, ['suzanne', 'helene', 'basile', 'enfant', 'pons', 'lise', 'paul', 'enfant', 'passante']),
+  portesPeu: (c) => surSonDos(c, ['lise', 'helene', 'enfant', 'basile', 'passante']),
+  herbe: (c) => { r(c, 0, 190, 400, 35, N1); for (let i = 0; i < 130; i++) r(c, hasard(i) * 400, 186 + hasard(i + 9) * 5, 1, 6, N1); },
+  eau: (c) => { r(c, 0, 118, 400, 107, B1); for (let i = 0; i < 90; i++) { const y = 118 + hasard(i) * 104; r(c, hasard(i + 200) * 400 - 10, y, 10 + hasard(i + 400) * 34, 1, hasard(i + 600) > .6 ? B3 : S2); } for (let i = 0; i < 26; i++) r(c, 196 + hasard(i) * 108, 118 + hasard(i + 30) * 16, 12, 1, S1); for (let i = 0; i < 12; i++) r(c, 190 + hasard(i + 70) * 14, 122 + i * 5, 3 + hasard(i + 9) * 8, 1, O1); },
   ile: (c) => { for (let j = 0; j < 70; j++) r(c, 60 - j * .9, 140 + j, 280 + j * 1.8, 1, N1); for (let i = 0; i < 6; i++) { const x = 90 + i * 38, h = 26 + hasard(i) * 20; r(c, x, 142 - h, 28, h, N0); r(c, x - 2, 140 - h, 32, 3, N2); r(c, x + 8, 150 - h, 5, 7, i % 2 ? P1 : N2); } r(c, 118, 118, 70, 1, P3); [0, 1, 2, 3].forEach((i) => r(c, 124 + i * 15, 119, 7, 8, i % 2 ? P2 : P3)); ['lise', 'enfant', 'passante', 'pons', 'enfant', 'helene'].forEach((q, i) => figure(c, q, 100 + i * 40, 168 + (i % 2) * 8, 0, .8)); },
   retrouvailles: (c) => { r(c, 0, 190, 400, 40, N1); figure(c, 'suzanne', 178, 192, 0, 1.6); figure(c, 'lise', 226, 192, 0, 1.6, -1); rects(c, 200, 160, [[0, 0, 7, 11, P1], [0, 8, 11, 4, P1]]); },
   lampes: (c) => { for (let i = 0; i < 26; i++) { const x = 20 + i * 14, y = 128 + hasard(i) * 34; rond(c, x, y, 3, '#c4ba9a40'); r(c, x, y, 2, 2, P1); } },

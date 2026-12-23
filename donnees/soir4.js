@@ -6,7 +6,7 @@ const porteDe = (id, x, nom, va) => ({ id, x, nom, dessin: 'porteRue', va, si: {
 
 export const SOIR4 = {
   's4-pont': {
-    partie: 'Soir 4', titre: 'Le courrier', lieu: 'pontLarge', largeur: 300, entree: 26, minutes: [6, 9], but: 'Recevoir ce qu’elle garde',
+    partie: 'Soir 4', titre: 'Le courrier', lieu: 'pontLarge', provisoire: true, largeur: 300, entree: 26, minutes: [6, 9], but: 'Recevoir ce qu’elle garde',
     objets: [
       { id: 'creature', x: 196, nom: 'Lui parler', dessin: 'creature', fais: [
         { si: { courrier: true }, puis: [['maud', 'J’y vais. Je reviens avant le jour.']], sinon: [
@@ -21,7 +21,7 @@ export const SOIR4 = {
     ],
   },
   's4-rue': {
-    partie: 'Soir 4', titre: 'Rive-Haute', lieu: 'rue', largeur: 760, entree: 40, minutes: [3, 5], but: 'Choisir une porte',
+    partie: 'Soir 4', titre: 'Rive-Haute', lieu: 'rue', provisoire: true, largeur: 760, entree: 40, minutes: [3, 5], but: 'Choisir une porte',
     objets: [
       porteDe('suzanne', 90, 'Chez Suzanne', 's4-suzanne'),
       porteDe('helene', 210, 'Chez Hélène Tanguy', 's4-helene'),
@@ -46,7 +46,7 @@ export const SOIR4 = {
     ],
   },
   's4-suzanne': {
-    partie: 'Soir 4', titre: 'Deux messages pour Suzanne', lieu: 'interieur', variante: 'suzanne', largeur: 240, entree: 30, minutes: [6, 8], but: 'Remettre, ou non, les messages de Lise',
+    partie: 'Soir 4', titre: 'Deux messages pour Suzanne', lieu: 'interieur', provisoire: true, variante: 'suzanne', largeur: 240, entree: 30, minutes: [6, 8], but: 'Remettre, ou non, les messages de Lise',
     objets: [
       { id: 'botte', x: 84, nom: 'Regarder la botte', dessin: 'botte', fais: [{ lire: 'botte' }] },
       { id: 'suzanne', x: 158, nom: 'Parler à Suzanne', qui: 'suzanne', dessin: 'table', fais: [
@@ -74,7 +74,7 @@ export const SOIR4 = {
     ],
   },
   's4-helene': {
-    partie: 'Soir 4', titre: 'Deux tasses', lieu: 'interieur', variante: 'helene', largeur: 240, entree: 30, minutes: [6, 8], but: 'Remettre, ou non, le message de Joseph',
+    partie: 'Soir 4', titre: 'Deux tasses', lieu: 'interieur', provisoire: true, variante: 'helene', largeur: 240, entree: 30, minutes: [6, 8], but: 'Remettre, ou non, le message de Joseph',
     objets: [
       { id: 'photo', x: 88, nom: 'Regarder le buffet', dessin: 'cadres', fais: [['note', 'Deux photos de mariage. Même femme. L’une des deux est tournée contre le mur.']] },
       { id: 'helene', x: 160, nom: 'Parler à Hélène', qui: 'helene', dessin: 'table', fais: [
@@ -94,7 +94,7 @@ export const SOIR4 = {
     ],
   },
   's4-paul': {
-    partie: 'Soir 4', titre: 'La main', lieu: 'interieur', variante: 'paul', largeur: 240, entree: 30, minutes: [5, 8], but: 'Remettre, ou non, le message de Madeleine',
+    partie: 'Soir 4', titre: 'La main', lieu: 'interieur', provisoire: true, variante: 'paul', largeur: 240, entree: 30, minutes: [5, 8], but: 'Remettre, ou non, le message de Madeleine',
     objets: [
       { id: 'gants', x: 92, nom: 'Regarder le poêle', dessin: 'gants', fais: [['note', 'Il fait chaud. Il y a des gants partout, sur le poêle, sur la table. Jamais par paires.']] },
       { id: 'paul', x: 160, nom: 'Parler à Paul', qui: 'paul', dessin: 'table', fais: [
@@ -116,7 +116,7 @@ export const SOIR4 = {
     ],
   },
   's4-basile': {
-    partie: 'Soir 4', titre: 'Les allumettes', lieu: 'interieur', variante: 'basile', largeur: 240, entree: 30, minutes: [5, 7], but: 'Remettre, ou non, le message de son père',
+    partie: 'Soir 4', titre: 'Les allumettes', lieu: 'interieur', provisoire: true, variante: 'basile', largeur: 240, entree: 30, minutes: [5, 7], but: 'Remettre, ou non, le message de son père',
     objets: [
       { id: 'maquette', x: 88, nom: 'Regarder la maquette', dessin: 'maquette', fais: [['note', 'Le pont en allumettes, avant la rupture. La troisième pile a été recollée plusieurs fois.']] },
       { id: 'planche', x: 118, nom: 'Regarder la planche', dessin: 'planche', fais: [{ lire: 'planche' }] },
@@ -138,7 +138,7 @@ export const SOIR4 = {
     ],
   },
   's4-pons': {
-    partie: 'Soir 4', titre: 'L’ardoise', lieu: 'interieur', variante: 'pons', largeur: 240, entree: 30, minutes: [3, 5], but: 'Remettre, ou non, le message de Victor',
+    partie: 'Soir 4', titre: 'L’ardoise', lieu: 'interieur', provisoire: true, variante: 'pons', largeur: 240, entree: 30, minutes: [3, 5], but: 'Remettre, ou non, le message de Victor',
     objets: [
       { id: 'ardoise', x: 90, nom: 'Lire l’ardoise', dessin: 'ardoise', fais: [['note', '« Me doivent : la mairie. L’église. Anselme V., 12 F. » La dernière ligne n’a jamais été effacée.']] },
       { id: 'pons', x: 160, nom: 'Parler à Pons', qui: 'pons', dessin: 'table', fais: [
@@ -156,7 +156,7 @@ export const SOIR4 = {
     ],
   },
   's4-colette': {
-    partie: 'Soir 4', titre: 'La dernière page', lieu: 'pontLarge', largeur: 300, entree: 26, minutes: [5, 7], but: 'Lire le huitième message',
+    partie: 'Soir 4', titre: 'La dernière page', lieu: 'pontLarge', provisoire: true, largeur: 300, entree: 26, minutes: [5, 7], but: 'Lire le huitième message',
     objets: [
       { id: 'creature', x: 196, nom: 'Ouvrir la dernière page', dessin: 'creature', fais: [
         { si: { coletteVu: true }, puis: [['maud', 'À la prochaine. C’était moi, la prochaine.']], sinon: [
@@ -175,7 +175,7 @@ export const SOIR4 = {
     ],
   },
   's4-elle': {
-    partie: 'Soir 4', titre: 'Le sien', lieu: 'pontLarge', largeur: 300, entree: 150, minutes: [6, 8], but: 'Attendre qu’elle parle',
+    partie: 'Soir 4', titre: 'Le sien', lieu: 'pontLarge', provisoire: true, largeur: 300, entree: 150, minutes: [6, 8], but: 'Attendre qu’elle parle',
     objets: [
       { id: 'creature', x: 196, nom: 'Attendre', dessin: 'creature', fais: [
         { si: { basile: 'mensonge', excuse: 'non' }, puis: [
