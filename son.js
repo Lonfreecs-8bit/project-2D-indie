@@ -56,6 +56,6 @@ export function effet(nom) {
   const [duree, frequence, gain, chute] = EFFETS[nom], n = Math.floor(ctx.sampleRate * duree), buffer = new AudioBuffer({ length: n, sampleRate: ctx.sampleRate }), d = buffer.getChannelData(0);
   for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** chute;
   const source = new AudioBufferSourceNode(ctx, { buffer });
-  source.connect(new BiquadFilterNode(ctx, { type: 'lowpass', frequency })).connect(new GainNode(ctx, { gain })).connect(bus.effets);
+  source.connect(new BiquadFilterNode(ctx, { type: 'lowpass', frequency: frequence })).connect(new GainNode(ctx, { gain })).connect(bus.effets);
   source.start();
 }

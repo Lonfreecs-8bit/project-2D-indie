@@ -32,7 +32,7 @@ export function lireManette() {
   for (const [a, on] of Object.entries(etat)) if (!!tenus[a] !== on) {
     tenus[a] = on;
     const code = reglages.touches[a] ?? a, ici = document.activeElement ?? document.body;
-    const suivre = ici.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code, key: code.replace(/^Key/, '').replace('Space', ' ').toLowerCase().replace(/^(arrow|enter|escape)/, (m) => code), bubbles: true, cancelable: true }));
+    const suivre = ici.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code, key: /^Key/.test(code) ? code[3].toLowerCase() : code === 'Space' ? ' ' : code, bubbles: true, cancelable: true }));
     // un événement fabriqué n'active pas un bouton : on le fait ici
     if (on && suivre && a === 'agir' && ici.tagName === 'BUTTON') ici.click();
     if (on && suivre && a === 'pause' && document.querySelector('dialog[open]')) document.querySelector('dialog[open]').dispatchEvent(new Event('cancel', { cancelable: true })) && [...document.querySelectorAll('dialog[open]')].at(-1).close();

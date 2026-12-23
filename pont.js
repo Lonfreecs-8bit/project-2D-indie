@@ -181,6 +181,7 @@ for (const m of Object.keys(NOTES)) {
 }
 const barres = {};                              // mots que Maud a barrés, par signe
 let essaisFin = 0;
+export const vue = () => ({ etape: finir_ ? etape : null, pontX: state.x, talk: state.talk, choix, gravure, libre: libre() });
 export const etat = () => ({ i: state.talk.i, choix: { ...choix }, vus: [...vus], gravure });
 export function restaurer(p, mots) {              // p : partie enregistrée, ou null pour une nouvelle
   const q = nettoyer(p, PHRASES.length - 1);
@@ -218,6 +219,8 @@ const dites = PHRASES.map((p, i) => {          // ce qu'elle a dit, à partir de
   $('dites').append(li);
   return li;
 });
+let change = () => {};                             // chaque mot écrit est enregistré aussitôt
+export const quandChange = (f) => { change = f; };
 function relire() {
   const surs = confirmes(choix), note = signeActif === 'keso' && gravure ? 'Le même signe, sous la gravure.' : NOTES[signeActif];
   input.clair = choix.keso === 'porter';
@@ -244,6 +247,7 @@ function relire() {
     li.hidden = !(n < i || (n === AVEU && vus.has('sira')) || (n === i && (phase === 'fini' || (relu && n === PHRASES.length - 1))));
     li.lastChild.textContent = lecture(n, PHRASES[n], choix);
   });
+  change();
 }
 // Le croquis rejoue la vraie scène, avec le seul mot choisi. Dessiné avant l'image du jeu, qui le recouvre aussitôt.
 const croquis = $('croquis').getContext('2d');

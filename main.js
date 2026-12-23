@@ -89,7 +89,6 @@ async function partie() {
   }
 }
 
-$('ouvrir').addEventListener('click', pont.ouvrir);
 $('pause').addEventListener('click', () => p && menus.pause(p, outils));
 $('son').addEventListener('click', () => { couperSon(); $('son').blur(); });   // sinon Espace recouperait le son
 const couperSon = () => $('son').setAttribute('aria-pressed', son.couper());
@@ -105,6 +104,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && p) 
 setInterval(() => { if (!p || document.hidden || $('menu').open) return; const n = SCENES[p.scene].partie; p.temps[n] = (p.temps[n] ?? 0) + 1; enregistrer(); }, 1000);
 (function manette() { lireManette(); requestAnimationFrame(manette); })();
 // Le carnet existe une fois le lexique reçu, et jusqu'à ce que l'eau le prenne.
+pont.quandChange(enregistrer);
 pont.quandCarnet(() => !p || !p.d.C02 || !!p.d.carnetPerdu);
 
 try {
@@ -117,7 +117,7 @@ try {
   p = choix === 'nouvelle' ? nouvelle() : ouvrir(outils.lire());
   pont.restaurer(p.pont, p.mots);
   document.body.classList.add('jeu');
-  window.partie = () => p;                           // lu par le robot et par personne d'autre
+  window.etat = () => ({ partie: p, ...pont.vue(), ...monde.vue() });   // lu par le robot, jamais par le jeu
   await partie();
 } catch (err) {
   console.error(err);

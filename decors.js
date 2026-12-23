@@ -11,7 +11,7 @@ const rond = (c, x, y, k, f) => { for (let j = -k; j <= k; j++) { const w = Math
 // Un personnage : un contour (hauteur, demi-largeur), une tête, un signe distinctif au bord. b : le buste monte et descend avec le souffle.
 const GENS = {
   loisel: { h: 50, p: [[0, 3], [.08, 6], [.5, 5], [.86, 8], [.87, 3], [1, 4]], t: 4, plus: [[-3, -41, 7, 3, P3], [2, -38, 2, 9, P3], [5, -24, 4, 5, P2]] },
-  suzanne: { h: 42, p: [[0, 4], [.1, 8], [.45, 9], [.55, 7], [.88, 8], [.89, 4], [1, 5]], t: 4, plus: [[-7, -45, 5, 4, N1], [-7, -30, 14, 1, B1], [8, -22, 3, 4, P1], [9, -18, 1, 2, P3]] },
+  suzanne: { h: 42, p: [[0, 4], [.1, 8], [.45, 9], [.55, 7], [.88, 8], [.89, 4], [1, 5]], t: 4, plus: [[-7, -41, 5, 5, N0], [-7, -30, 14, 1, B1], [8, -22, 3, 4, P1], [9, -18, 1, 2, P3]] },
   basile: { h: 48, p: [[0, 4], [.08, 7], [.6, 6], [.62, 5], [.98, 4], [1, 6]], t: 4, plus: [[-5, -50, 13, 2, N1], [6, -30, 5, 6, P1], [-9, -24, 5, 9, N1]] },
   veilleur: { h: 48, p: [[0, 3], [.1, 7], [.85, 12], [.87, 3], [1, 4]], t: 4, plus: [[-6, -51, 13, 2, N1], [-3, -54, 7, 3, N1], [11, -26, 5, 7, P1], [12, -29, 3, 3, N1]] },
   helene: { h: 46, p: [[0, 3], [.1, 6], [.4, 5], [.95, 11], [1, 11]], t: 4, plus: [[-5, -48, 3, 9, N1], [-4, -36, 9, 1, P3]] },
@@ -82,7 +82,7 @@ function chambreNoire(largeur, { mur = S1, clair = S2, fenetres = [], plafond = 
 }
 function vitre(c, x, y, w = 34, h = 40) {
   r(c, x - w / 2 - 3, y - 3, w + 6, h + 6, N1); r(c, x - w / 2, y, w, h, B2); r(c, x - w / 2, y + h * .6, w, h * .4, B1);
-  for (let i = 0; i < 6; i++) r(c, x - w / 2 + hasard(i + x) * w, y + h * .6 - 2 - hasard(i + 7) * 9, 5, 16, B1);
+  for (let i = 0; i < 6; i++) r(c, x - w / 2 + hasard(i + x) * (w - 6), y + h * .6 - 2 - hasard(i + 7) * 9, 5, 16, B1);
   for (let i = 0; i < 14; i++) r(c, x - w / 2 + hasard(i * 3 + x) * (w - 1), y + hasard(i + x) * (h - 6), 1, 3 + hasard(i) * 4, B4);
   r(c, x - 1, y, 2, h, N1); r(c, x - w / 2, y + h * .42, w, 2, N1);
 }
@@ -90,9 +90,9 @@ function vitre(c, x, y, w = 34, h = 40) {
 // prof : part du déplacement de la caméra (0 : immobile, 1 : le sol, plus : devant).
 const dehors = (img, planche, dy, extra) => (s) => ({ couches: [[fond(img, planche, dy, 700), .25], ...extra(s)] });
 const LIEUX = (img, s) => ({
-  place: () => dehors(img, 's07', 40, () => [[facades(s.largeur, 3, 52), .6], [paves(s.largeur), 1]])(s),
-  memorial: () => dehors(img, 's07', 40, () => [[paves(s.largeur), 1]])(s),
-  rue: () => dehors(img, 's07', 30, () => [[facades(s.largeur, 21, 74), 1], [paves(s.largeur), 1]])(s),
+  place: () => dehors(img, 's10', 24, () => [[facades(s.largeur, 3, 52), .6], [paves(s.largeur), 1]])(s),
+  memorial: () => dehors(img, 's10', 30, () => [[paves(s.largeur), 1]])(s),
+  rue: () => dehors(img, 's10', 24, () => [[facades(s.largeur, 21, 74), 1], [paves(s.largeur), 1]])(s),
   quai: () => dehors(img, 's09', 42, () => [[paves(s.largeur), 1]])(s),
   quaiFoule: () => dehors(img, 's09', 50, () => [[foule(img, s.largeur), .85], [paves(s.largeur), 1]])(s),
   epilogue: () => dehors(img, 's01', 40, () => [[paves(s.largeur, S2), 1]])(s),
@@ -109,7 +109,8 @@ const LIEUX = (img, s) => ({
 });
 function loge(s) {
   const c = chambreNoire(s.largeur, { fenetres: [124] }).getContext('2d');
-  for (let x = 20; x < s.largeur - 16; x += 9) r(c, x, 26, 1, SOL - 33, N2);
+  for (let x = 20; x < s.largeur - 16; x += 9) { r(c, x, 26, 1, SOL - 33, N2); }
+  vitre(c, 124, 46);
   if (s.variante === 'crue') { for (let i = 0; i < 40; i++) r(c, 8 + hasard(i) * (s.largeur - 40), SOL + hasard(i + 5) * 20, 14, 1, B1); r(c, 8, SOL - 1, s.largeur - 16, 1, B2); }
   return c.canvas;
 }

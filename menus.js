@@ -87,7 +87,7 @@ export function pause(p, outils) {
   ici();
 }
 // L'écran titre : une image presque immobile, elle au loin. Aucun son tant que le joueur n'a rien touché.
-const FILM_TITRE = { doux: true, duree: 1e9, chocs: [], voix: [], lumiere: (n, t) => .82 + .18 * Math.sin(t * .5), plans: [[-10, 'TITRE', 1.02, 1.02, 200, 112, 200, 112], [1e9, null]],
+const FILM_TITRE = { doux: true, duree: 1e9, chocs: [], voix: [], lumiere: (n, t) => .82 + .18 * Math.sin(t * .5), plans: [[-10, 'TITRE', 1.14, 1.14, 176, 108, 176, 108], [1e9, null]],
   images: { TITRE: { brume: .6, base: 124, c: [
     { n: 'fond', y: 0, i: 's06', prof: [.9, .5] }, { n: 'creature', y: 225, i: 's06', s: 450, l: 8, prof: [.95, .8] }, { n: 'pont', y: 675, i: 's06', prof: [1, 1] }] } } };
 export function titre(img, outils) {
