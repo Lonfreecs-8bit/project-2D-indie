@@ -2,7 +2,7 @@
 export const MIN_X = 30, MAX_X = 88, FRAME_MS = 70;
 const SPEED = 24, NEAR = 68, FAR = 60;   // deux seuils : la créature n'hésite pas à la limite
 
-export const start = () => ({ x: 45, facing: 1, walking: 0, near: false, mode: 'repos', frame: 0, t: 0, light: 0 });
+export const start = () => ({ x: 45, facing: 1, walking: 0, idle: 0, near: false, mode: 'repos', frame: 0, t: 0, light: 0 });
 
 // Images du GIF : 0-29 debout, 30-38 se penche, 39-71 observe, 72-78 se redresse.
 function advance(mode, frame, near) {
@@ -32,6 +32,10 @@ export function step(s, input, dtMs) {
     [mode, frame] = advance(mode, frame, near);
     light = (light + 1) % 79;
   }
-  // walking : cellules parcourues depuis le dernier arrêt
-  return { x, facing: dir || s.facing, walking: x !== s.x ? s.walking + Math.abs(x - s.x) : 0, near, mode, frame, t, light };
+  // walking : cellules parcourues depuis le dernier arrêt ; idle : ms sans bouger
+  const moved = Math.abs(x - s.x);
+  return { x, facing: dir || s.facing, walking: moved ? s.walking + moved : 0, idle: moved ? 0 : s.idle + dt, near, mode, frame, t, light };
 }
+
+// Pose du personnage : 0 à 5 marche, 6 à 9 idle.
+export const pose = (s) => (s.walking ? Math.floor(s.walking / 6) % 6 : 6 + Math.floor(s.idle / 280) % 4);

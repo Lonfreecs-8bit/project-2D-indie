@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { start, step, MIN_X, MAX_X } from '../game.js';
+import { start, step, pose, MIN_X, MAX_X } from '../game.js';
 
 const R = { left: false, right: true }, L = { left: true, right: false }, NONE = { left: false, right: false };
 const run = (s, input, ms, each = () => {}) => { for (let t = 0; t < ms; t += 10) { s = step(s, input, 10); each(s); } return s; };
@@ -46,4 +46,18 @@ test('la marche compte les cellules parcourues', () => {
   assert.ok(Math.abs(run(start(), R, 500).walking - 12) < 1e-6);
   assert.equal(run(run(start(), R, 500), NONE, 20).walking, 0);
   assert.equal(run(start(), L, 3000).walking, 0, 'contre un bord');
+});
+test('marche : poses 0 à 5, une toutes les 6 cellules, puis reboucle', () => {
+  const at = (walking) => pose({ ...start(), walking });
+  assert.deepEqual([0.1, 6, 12, 18, 24, 30, 35.9, 36].map(at), [0, 1, 2, 3, 4, 5, 5, 0]);
+});
+test('arrêt : idle aussitôt, une pose toutes les 280 ms', () => {
+  let s = step(run(start(), R, 500), NONE, 10);
+  assert.equal(pose(s), 6);
+  assert.equal(pose(run(s, NONE, 280)), 7);
+  assert.equal(pose(run(s, NONE, 1120)), 6);
+  assert.equal(step(run(s, NONE, 600), R, 20).idle, 0);
+});
+test('contre un bord, touche enfoncée : idle, pas de marche sur place', () => {
+  assert.ok(pose(run(start(), L, 3000)) >= 6);
 });

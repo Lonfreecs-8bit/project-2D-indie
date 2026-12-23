@@ -101,6 +101,7 @@ save("ruine", rgba(clean, near), "reflect")
 save("sol", rgba(bg, front), "reflect")
 
 meta = {}
+sheet = {}
 rec = np.repeat(bg[None], n, 0)
 for name, box in BOX.items():
     x0, y0, x1, y1 = box; keys, idx = poses(box); part = bg[y0:y1, x0:x1]
@@ -125,10 +126,14 @@ for name, box in BOX.items():
         a = np.clip(1 - img[0].sum(-1) / np.maximum(part.sum(-1), 1), 0, 1) * (Y >= 142) * ~msk[0] * (dist(img[0], part) > 24)
         save("ombre", np.dstack([np.zeros((*a.shape, 3)), a * 255]).astype("uint8"))
         shade = a
+        # le personnage du jeu vient de tools/perso.py : on ne garde du dessin d'origine que l'ombre et l'orange
+        orange = [((s[..., 0] - s[..., 2]) * (m & (s[..., 0] > s[..., 2] + 25))).sum() for s, m in zip(img, msk)]
+        glow = [round(float(orange[k] / max(orange)), 2) for k in idx]
     strip = [rgba(s, m) for s, m in zip(img, msk)]
     if name == "creature":                            # prolonge le corps hors de l'image à droite
         strip = [np.pad(s, ((0, 0), (0, PAD), (0, 0)), mode="edge") for s in strip]
-    save(name, np.concatenate(strip, 1))
+    sheet[name] = np.concatenate(strip, 1)
+    if name != "perso": save(name, sheet[name])
     meta[name] = {"x": x0, "y": y0, "w": strip[0].shape[1], "h": y1 - y0, "frames": idx}
 for i in range(n):                                    # recomposition dans l'ordre du jeu
     def put(name):
@@ -137,18 +142,21 @@ for i in range(n):                                    # recomposition dans l'ord
     if i == 0:
         atlas = {}; poses_cache = {}
         for name in BOX:
-            img = np.array(Image.open(OUT / f"{name}.png")); w = meta[name]["w"]
+            img = sheet[name]; w = meta[name]["w"]
             atlas[name] = [img[:, a:a + w] for a in range(0, img.shape[1], w)]; poses_cache[name] = (None, meta[name]["frames"])
     put("creature"); rec[i][front] = bg[front]; put("flaque"); put("feu")
     x0, y0, x1, y1 = BOX["perso"]; rec[i, y0:y1, x0:x1] = (rec[i, y0:y1, x0:x1] * (1 - shade[..., None])).astype(int); put("perso")
 for px in (180, 192, 512):                             # icône : le visage
     Image.fromarray(g[0, 15:55, 103:143].astype("uint8")).resize((px, px), Image.NEAREST).save(OUT.parent / f"icon-{px}.png")
+del meta["perso"]
+meta["ombre"] = {"x": 66, "y": 94, "w": 38, "h": 63}   # décalée de 4 cellules : sous les bottes de la nouvelle silhouette
+meta["lueur"] = glow
 (OUT / "poses.json").write_text(json.dumps(meta))
 
 skip = np.zeros((200, 200), bool); skip[179:187, 78:122] = True
 err = (dist(rec, g) > 40) & ~skip
 pct = err.mean((1, 2)) * 100
-print(f"cellules fausses : moyenne {pct.mean():.2f} %, max {pct.max():.2f} % (image {pct.argmax()})", {k: len(set(v["frames"])) for k, v in meta.items()})
+print(f"cellules fausses : moyenne {pct.mean():.2f} %, max {pct.max():.2f} % (image {pct.argmax()})", {k: len(set(v["frames"])) for k, v in meta.items() if "frames" in v})
 if len(sys.argv) > 2:
     e = err.mean(0); Image.fromarray(np.clip(e * 255, 0, 255).astype("uint8")).resize((800, 800), 0).save(sys.argv[2] + "/err.png")
     Image.fromarray(bg.astype("uint8")).resize((800, 800), 0).save(sys.argv[2] + "/bg.png")

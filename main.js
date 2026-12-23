@@ -1,7 +1,8 @@
-import { start, step } from './game.js';
+import { start, step, pose } from './game.js';
 
 const CELL = 4, PAD = 10, HOME = 83;   // HOME : position du personnage dans le dessin d'origine
-const STRIDE = 6, WAIST = 36;         // cellules par pose de marche ; lignes du buste gardées pendant la marche
+const W = 35, H = 53, LEFT = 66, TOP = 101;   // case d'une pose et sa place quand x = HOME
+const AXIS = 2 * LEFT + 41;                   // 2 x le milieu des pieds : le demi-tour ne la décale pas
 const ctx = document.getElementById('game').getContext('2d');
 const input = { left: false, right: false };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -17,9 +18,9 @@ const load = (name) => new Promise((ok, ko) => {
 function layer(name, dx) {
   ctx.drawImage(img[name], (dx - PAD) * CELL, 0, img[name].width * CELL, 200 * CELL);
 }
-function sprite(name, frame, dx, dy = 0, h = poses[name].h) {
+function sprite(name, frame, dx) {
   const p = poses[name];
-  ctx.drawImage(img[name], p.frames[frame] * p.w, 0, p.w, h, (p.x + dx) * CELL, (p.y + dy) * CELL, p.w * CELL, h * CELL);
+  ctx.drawImage(img[name], p.frames[frame] * p.w, 0, p.w, p.h, (p.x + dx) * CELL, p.y * CELL, p.w * CELL, p.h * CELL);
 }
 
 function draw(s) {
@@ -35,19 +36,17 @@ function draw(s) {
   sprite('feu', s.light, shift(6));
 
   const dx = Math.round(s.x) - HOME + shift(6);
-  const p = poses.perso;
-  ctx.drawImage(img.ombre, (p.x + dx) * CELL, p.y * CELL, p.w * CELL, p.h * CELL);
+  const o = poses.ombre;
+  ctx.drawImage(img.ombre, (o.x + dx) * CELL, o.y * CELL, o.w * CELL, o.h * CELL);
   ctx.save();
-  if (s.facing < 0) {                       // retourné, sans lumière orange : elle vient toujours de la droite
-    ctx.translate(2 * (HOME + dx) * CELL, 0);
+  if (s.facing < 0) {                       // retournée ; la lueur vient toujours de la droite, côté créature
+    ctx.translate((AXIS + 2 * dx) * CELL, 0);
     ctx.scale(-1, 1);
   }
-  const frame = s.facing < 0 ? 0 : s.frame;
-  if (s.walking) {
-    const pose = Math.floor(s.walking / STRIDE) % 4;
-    ctx.drawImage(img.marche, pose * p.w, 0, p.w, p.h, (p.x + dx) * CELL, p.y * CELL, p.w * CELL, p.h * CELL);
-    sprite('perso', frame, dx, -(pose % 2), WAIST);
-  } else sprite('perso', frame, dx);
+  const body = (name, row) => ctx.drawImage(img[name], pose(s) * W, row * H, W, H, (LEFT + dx) * CELL, TOP * CELL, W * CELL, H * CELL);
+  body('perso', 0);
+  ctx.globalAlpha = poses.lueur[s.frame];
+  body('lueur', s.facing < 0 ? 1 : 0);
   ctx.restore();
 }
 
@@ -67,7 +66,7 @@ for (const side of ['left', 'right']) {
 }
 
 try {
-  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ombre', 'marche'];
+  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ombre', 'lueur'];
   const res = await fetch('./assets/poses.json');
   if (!res.ok) throw new Error('Fichier introuvable : poses.json');
   poses = await res.json();
