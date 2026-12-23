@@ -4,7 +4,7 @@ import { CINEMATIQUES } from './donnees/cinematiques.js';
 import { derouler, nouvelle, ouvrir, script } from './recit.js';
 import { charger, effacer, exporter, importer, sauver } from './sauvegarde.js';
 import { action, lireManette, reglages } from './commandes.js';
-import { battement, peindre } from './decors.js';
+import { battement, peindre, planches } from './decors.js';
 import { filmDe, jouer } from './opening.js';
 import * as pont from './pont.js';
 import * as monde from './monde.js';
@@ -112,7 +112,7 @@ navigator.storage?.persist?.().catch(console.error);   // demande au navigateur 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error);
 
 try {
-  menus.appliquer(); await chargerLangue(); await pont.preparer(); await document.fonts?.load('16px VT323').catch(() => {});
+  menus.appliquer(); await chargerLangue(); await pont.preparer(); for (const q of ['loisel', 'suzanne', 'basile']) planches[q] = pont.img[`decors/p-${q}`]; await document.fonts?.load('16px VT323').catch(() => {});
   const noms = ['s06', 'lueurs', 'brume-0', 'brume-1'], fonds = {};
   await Promise.all(noms.map(async (n) => { const i = new Image(); i.src = `./assets/opening/${n}.png`; await i.decode(); fonds[n] = i; }));
   $('charge').hidden = true;

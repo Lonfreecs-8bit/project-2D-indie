@@ -19,14 +19,14 @@ const avancer = () => { if (!suite || performance.now() - depuis < 160 || docume
 addEventListener('keydown', (e) => { if (suite && !e.repeat && ['agir', 'signal', 'right'].includes(action(e))) { e.preventDefault(); avancer(); } });
 addEventListener('pointerup', (e) => { if (!e.target.closest('button, dialog')) avancer(); });
 
-function montrer(...enfants) { bande.replaceChildren(...enfants); bande.hidden = false; }
+function montrer(...enfants) { delete bande.dataset.qui; bande.replaceChildren(...enfants); bande.hidden = false; }
 export const effacer = () => { bande.hidden = true; bande.replaceChildren(); };
 export async function dire([qui, texte, geste]) {
   const l = [];
   if (geste) l.push(el('p', tr(geste), 'geste'));
   if (qui !== 'note') l.push(el('p', tr(NOMS[qui]), 'qui'));
   l.push(el('p', tr(texte), qui === 'note' ? 'main' : 'texte'));
-  montrer(...l);
+  montrer(...l); bande.dataset.qui = qui;   // celui qui parle bouge la main
   await attendre();
 }
 export async function lueur({ lueur: signes, geste }) {

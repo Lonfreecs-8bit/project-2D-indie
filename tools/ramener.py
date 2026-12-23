@@ -33,12 +33,14 @@ def ramener(im, w, h, orange=False, perso=False, riche=False):
         for i in range(w):
             x0, x1 = (i + .25) * W / w, (i + .75) * W / w
             out[j, i] = np.median(bande[:, int(x0):max(int(x0) + 1, int(np.ceil(x1)))].reshape(-1, 3), 0)
-    if riche: return Image.fromarray(out.astype("uint8")).quantize(96, Image.Quantize.MEDIANCUT, kmeans=8, dither=Image.Dither.NONE).convert("RGBA")
-    pal = rgb(FROIDES + (" " + CHAUDES if orange else ""))
-    d = ((lab(out)[:, :, None] - lab(pal)[None, None]) ** 2).sum(-1); res = pal[d.argmin(-1)]
-    alpha = np.full((h, w), 255.)
-    if perso: alpha[(out[..., 0] > 150) & (out[..., 2] > 150) & (out[..., 1] < 110)] = 0
-    return Image.fromarray(np.dstack([res, alpha]).astype("uint8"), "RGBA")
+    fond = np.minimum(out[..., 0], out[..., 2]) - out[..., 1] > 40 if perso else np.zeros((h, w), bool)   # le magenta, et ses bords mélangés
+    if perso: out[..., 0] = np.minimum(out[..., 0], np.maximum(out[..., 1] + 3, out[..., 0] * (out[..., 2] < out[..., 1]))); out[..., 2] = np.minimum(out[..., 2], out[..., 1] + 14)   # le rose qui reste sur les bords
+    if riche:
+        out[fond] = 0; res = np.asarray(Image.fromarray(out.astype("uint8")).quantize(96, Image.Quantize.MEDIANCUT, kmeans=8, dither=Image.Dither.NONE).convert("RGB"))
+    else:
+        pal = rgb(FROIDES + (" " + CHAUDES if orange else ""))
+        d = ((lab(out)[:, :, None] - lab(pal)[None, None]) ** 2).sum(-1); res = pal[d.argmin(-1)]
+    return Image.fromarray(np.dstack([res, np.where(fond, 0, 255)]).astype("uint8"), "RGBA")
 
 
 def monter(im, n):

@@ -21,6 +21,7 @@ node tools/inventaire.mjs  # refait l'inventaire
 node tools/gemini.mjs soir-1  # fait la page à boutons des prompts d'images
 node tools/textes.mjs en   # liste les textes à traduire
 python3 tools/ramener.py image.png sortie.png 330x145   # met une image générée à la grille et dans la palette
+python3 tools/soir1.py                                  # refait les images du soir 1 depuis docs/gemini/recues/
 python3 tools/musique.py   # refait les musiques (NumPy, ffmpeg)
 python3 tools/extract.py creature.gif   # refait les calques (Pillow, NumPy, SciPy)
 python3 tools/perso.py marche.jpg idle.jpg   # refait le personnage et sa lueur
@@ -36,7 +37,7 @@ python3 tools/pluie.py pluie.wav   # refait la boucle de pluie (ffmpeg)
 | `main.js` | Orchestre : titre, scènes, enregistrement |
 | `pont.js` | Les audiences sur le pont et le carnet : le prototype validé |
 | `monde.js` | Les scènes où l'on marche : caméra, objets, rondes |
-| `decors.js` | Décors, personnages et couches provisoires, peints par code |
+| `decors.js` | Décors et personnages : ceux dessinés (`assets/decors/`) et les provisoires, peints par code |
 | `parole.js` | Répliques, choix, papiers, traductions |
 | `menus.js` | Titre, options, crédits, pause, générique |
 | `opening.js` | Lit un film : l'introduction et les 14 cinématiques |

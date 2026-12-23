@@ -4,7 +4,7 @@
 
 ## Ce qui marche
 
-Le jeu se joue du titre au générique : prologue, cinq soirs, quatre fins. **Les décors et les personnages neufs sont provisoires**, peints par code. Les énigmes du prototype n'ont pas changé.
+Le jeu se joue du titre au générique : prologue, cinq soirs, quatre fins. **Le prologue et le soir 1 ont tes dessins.** À partir du soir 2, les lieux nouveaux sont encore provisoires, peints par code. Les énigmes du prototype n'ont pas changé.
 
 Pour le lancer : `python3 -m http.server`, puis http://localhost:8000. Tes anciennes parties s'ouvrent dans la première audience.
 
@@ -35,16 +35,9 @@ Rayan m'a délégué les choix de [a-trancher.md](a-trancher.md). Il en reste de
 
 **La durée est le vrai problème.** Tu visais 3 heures. Mon calcul donne environ 45 minutes au plus court, et je suppose autour d'une heure pour un vrai joueur. Rien n'est mesuré.
 
-## Images à générer en premier
+## Images
 
-Tout est prêt à coller dans `docs/gemini/soir-1.html`, une page avec un bouton « Copier » par image, dans cet ordre :
-
-1. Place de la mairie
-2. Bureau du maire
-3. Chambre de Maud
-4. Loge du pont
-5. Quai devant la loge
-6. Loisel, Suzanne, Basile
+Les huit images du soir 1 sont dans le jeu : place, bureau, chambre, loge, quai, Loisel, Suzanne, Basile. La suite : les images du soir 2.
 
 ## Pas vérifié
 

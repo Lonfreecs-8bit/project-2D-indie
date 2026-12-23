@@ -50,59 +50,59 @@ export const PROLOGUE = {
     ],
   },
   'p-chambre': {
-    partie: 'Prologue', titre: 'La chambre', lieu: 'chambre', provisoire: true, largeur: 215, entree: 30, minutes: [3, 4], but: 'Se coucher, ou regarder le pont',
+    partie: 'Prologue', titre: 'La chambre', lieu: 'chambre', largeur: 215, entree: 80, minutes: [3, 4], but: 'Se coucher, ou regarder le pont',
     objets: [
-      { id: 'contrat', x: 72, nom: 'Relire le contrat', dessin: 'valise', fais: [
+      { id: 'contrat', x: 107, nom: 'Relire le contrat', dessin: 'valise', fais: [
         { lire: 'clause9' }, ['note', 'Une prime pour qu’il ne se passe rien. J’ai déjà signé pire.'],
       ] },
-      { id: 'lexique', x: 112, nom: 'Ouvrir le lexique', dessin: 'table', fais: [
+      { id: 'lexique', x: 154, nom: 'Ouvrir le lexique', dessin: 'livre', fais: [
         { lire: 'lexique' }, ['note', 'Deux signes, un seul mot. Une mairie qui économise l’encre.'],
       ] },
-      { id: 'fenetre', x: 160, nom: 'Regarder par la fenêtre', dessin: 'fenetre', fais: [
+      { id: 'fenetre', x: 186, nom: 'Regarder par la fenêtre', dessin: 'fenetre', fais: [
         ['note', 'Le feu du pont clignote. Deux coups. Un silence.'],
         { lueur: ['na', 'su', 'pusi'], geste: 'Au loin, elle répond. Trois mots, lents.' },
         ['note', 'Il y a quelqu’un, là-bas, qui lui parle avec une ampoule.'],
         { pose: { feuVu: true } },
       ] },
-      { id: 'lit', x: 196, nom: 'Dormir', dessin: 'lit', si: { feuVu: true }, fais: [{ noir: 'Premier soir' }, { va: 's1-quai' }] },
+      { id: 'lit', x: 44, nom: 'Dormir', si: { feuVu: true }, fais: [{ noir: 'Premier soir' }, { va: 's1-quai' }] },
     ],
   },
 };
 
 export const SOIR1 = {
   's1-quai': {
-    partie: 'Soir 1', titre: 'Le quai', lieu: 'quai', provisoire: true, largeur: 420, entree: 30, minutes: [2, 3], but: 'Rejoindre la loge du pont',
+    partie: 'Soir 1', titre: 'Le quai', lieu: 'quai', largeur: 420, entree: 30, minutes: [2, 3], but: 'Rejoindre la loge du pont',
     indices: ['Suzanne change l’ampoule contre les ordres'],
     objets: [
-      { id: 'echelle', x: 130, nom: 'Lire l’échelle de crue', dessin: 'echelle', fais: [
+      { id: 'echelle', x: 136, nom: 'Lire l’échelle de crue', fais: [
         ['note', 'Un trait gravé, plus haut que ma tête. À côté, à la craie : hier, avant-hier. Les traits se rapprochent.'],
       ] },
-      { id: 'basile', x: 235, nom: 'Parler à l’homme au carnet', qui: 'basile', fais: [
-        ['basile', 'Deux centimètres. Hier, un et demi.', 'Il ne lève pas les yeux de sa règle.'],
+      { id: 'basile', x: 250, nom: 'Parler à l’homme au carnet', qui: 'basile', fais: [
+        ['basile', 'Deux centimètres. Hier, un et demi.', 'Il ne lève pas les yeux de son carnet.'],
         ['maud', 'C’est beaucoup ?'],
         ['basile', 'C’est cinq jours. Les débris du pont font barrage. Il faut le faire sauter, et elle est dessus.'],
         ['basile', 'En face, c’était Rive-Basse. Il n’en reste rien.'],
         ['basile', 'Basile Roux. Je m’occupe des explosifs.'],
       ] },
-      { id: 'loge', x: 372, nom: 'Frapper à la loge', dessin: 'porteLoge', va: 's1-loge' },
+      { id: 'loge', x: 365, nom: 'Frapper à la loge', va: 's1-loge' },
     ],
   },
   's1-loge': {
-    partie: 'Soir 1', titre: 'La gardienne', lieu: 'loge', provisoire: true, largeur: 240, entree: 34, minutes: [4, 6], but: 'Se faire ouvrir la barrière',
+    partie: 'Soir 1', titre: 'La gardienne', lieu: 'loge', largeur: 336, entree: 50, minutes: [4, 6], but: 'Se faire ouvrir la barrière',
     indices: ['Suzanne se penche pour entendre sous la pluie'],
     objets: [
-      { id: 'ampoules', x: 78, nom: 'Regarder la caisse', dessin: 'caisse', fais: [
+      { id: 'ampoules', x: 120, nom: 'Regarder la caisse', dessin: 'caisse', fais: [
         { lire: 'ampoule' },
         ['suzanne', 'Reposez ça doucement. C’est du verre.'],
       ] },
-      { id: 'botte', x: 112, nom: 'Regarder l’étagère', dessin: 'botte', fais: [
+      { id: 'botte', x: 82, nom: 'Regarder l’étagère', dessin: 'bottePosee', fais: [
         ['note', 'Une botte d’enfant. Une seule. Elle est cirée.'],
         ['suzanne', 'Trouvée sur le quai. Personne n’est venu la chercher.'],
       ] },
-      { id: 'chaise', x: 146, nom: 'S’asseoir', dessin: 'chaises', fais: [
+      { id: 'chaise', x: 168, nom: 'S’asseoir', dessin: 'chaises', fais: [
         ['suzanne', 'Pas celle-là.', 'Elle pousse l’autre chaise du pied.'],
       ] },
-      { id: 'suzanne', x: 182, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
+      { id: 'suzanne', x: 220, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
         { si: { suzanne1: true }, puis: [['suzanne', 'La barrière est ouverte. Faites avec le feu, moi je ne touche à rien.']], sinon: [
           ['suzanne', 'Parlez plus fort, la pluie tape sur la tôle.', 'Elle se penche vers Maud, une main derrière l’oreille.'],
           ['maud', 'Je viens pour l’audience !'],
@@ -114,7 +114,7 @@ export const SOIR1 = {
           { pose: { suzanne1: true } },
         ] },
       ] },
-      { id: 'pont', x: 224, nom: 'Aller sur le pont', dessin: 'porte', si: { suzanne1: true }, va: 's1-audience' },
+      { id: 'pont', x: 310, nom: 'Aller sur le pont', si: { suzanne1: true }, va: 's1-audience' },
     ],
   },
   's1-audience': {
@@ -128,9 +128,9 @@ export const SOIR1 = {
     ],
   },
   's1-retour': {
-    partie: 'Soir 1', titre: 'La loge, après', lieu: 'loge', provisoire: true, largeur: 240, entree: 210, minutes: [2, 3], but: 'Rentrer en ville',
+    partie: 'Soir 1', titre: 'La loge, après', lieu: 'loge', largeur: 336, entree: 286, minutes: [2, 3], but: 'Rentrer en ville',
     objets: [
-      { id: 'suzanne', x: 170, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
+      { id: 'suzanne', x: 220, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
         ['suzanne', 'Vous avez une tête à boire quelque chose de chaud.'],
         ['maud', 'Elle a parlé des disparus.'],
         ['suzanne', 'Les ampoules de soixante watts tiennent mieux. Les quarante, elles lâchent au premier gel.', 'Elle tourne le dos et dévisse une ampoule qui marche.'],
@@ -141,7 +141,7 @@ export const SOIR1 = {
         ] },
         { pose: { suzanne2: true } },
       ] },
-      { id: 'sortie', x: 34, nom: 'Aller à la mairie', dessin: 'porte', si: { suzanne2: true }, va: 's1-bureau' },
+      { id: 'sortie', x: 24, nom: 'Aller à la mairie', si: { suzanne2: true }, va: 's1-bureau' },
     ],
   },
   's1-bureau': {
@@ -174,20 +174,20 @@ export const SOIR1 = {
     ],
   },
   's1-chambre': {
-    partie: 'Soir 1', titre: 'La fenêtre', lieu: 'chambre', provisoire: true, largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
+    partie: 'Soir 1', titre: 'La fenêtre', lieu: 'chambre', largeur: 215, entree: 80, minutes: [2, 3], but: 'Finir la journée',
     indices: ['Le nom que la créature donne à Maud : sino. Le lexique le contient'],
     objets: [
-      { id: 'carnet', x: 112, nom: 'Écrire', dessin: 'table', fais: [
+      { id: 'carnet', x: 154, nom: 'Écrire', dessin: 'livre', fais: [
         { si: { pv: 'aveu' }, puis: [['note', 'J’ai fait mon travail. La phrase était courte.']] },
         { si: { pv: 'doute' }, puis: [['note', 'Une trace de gomme. Quelqu’un a hésité avant moi, à cet endroit précis.']] },
         { si: { pv: 'tu' }, puis: [['note', 'J’ai dit « rien ». C’est la première fois que je rends une page blanche.']] },
       ] },
-      { id: 'fenetre', x: 160, nom: 'Regarder le pont', dessin: 'fenetre', fais: [
+      { id: 'fenetre', x: 186, nom: 'Regarder le pont', dessin: 'fenetre', fais: [
         { lueur: ['sino'], geste: 'Deux éclats, vers la fenêtre. Elle ne me les a pas dits sur le pont.' },
         ['note', 'Un signe que je n’ai pas demandé. Il est peut-être pour moi.'],
         { pose: { nom1: true } },
       ] },
-      { id: 'lit', x: 196, nom: 'Dormir', dessin: 'lit', si: { nom1: true }, fais: [{ noir: 'Deuxième soir' }, { va: 's2-memorial' }] },
+      { id: 'lit', x: 44, nom: 'Dormir', si: { nom1: true }, fais: [{ noir: 'Deuxième soir' }, { va: 's2-memorial' }] },
     ],
   },
 };

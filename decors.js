@@ -22,7 +22,14 @@ const GENS = {
   lise: { h: 45, p: [[0, 3], [.1, 6], [.45, 5], [.88, 7], [.9, 3], [1, 4]], t: 4, plus: [[-6, -42, 3, 13, N1], [7, -26, 4, 6, P1]] },
   colette: { h: 34, p: [[0, 4], [.1, 7], [.6, 9], [1, 15]], t: 4, plus: [[-5, -34, 11, 3, P3]] },
 };
-export function figure(c, qui, x, sol, t = 0, e = 1, sens = 1, bord = B1) {
+// Planches dessinées : quatre cases de 35 x 53. 0 et 1 : le souffle ; 2 : parle ; 3 : détourne la tête.
+export const planches = {};
+export function figure(c, qui, x, sol, t = 0, e = 1, sens = 1, bord = B1, parle = false) {
+  const im = planches[qui];
+  if (im && e >= 1) {
+    const s = Math.floor(t / 900), k = parle ? 2 : s % 11 === 10 ? 3 : s % 2;
+    c.save(); c.imageSmoothingEnabled = false; c.translate(Math.round(x), sol); c.scale(sens * e, e); c.drawImage(im, k * 35, 0, 35, 53, -14, -52, 35, 53); c.restore(); return;
+  }
   const g = GENS[qui]; if (!g) return;
   const b = Math.floor(t / 900) % 2, q = (a, y, w, h, f) => r(c, x + (sens > 0 ? a : -a - w + 1) * e, sol + y * e, Math.max(1, w * e), Math.max(1, h * e), f);
   const large = (k) => { const j = g.p.findIndex((p) => p[0] >= k), [y1, w1] = g.p[Math.max(0, j)], [y0, w0] = g.p[Math.max(0, j - 1)]; return Math.round(y1 === y0 ? w1 : w0 + (w1 - w0) * (k - y0) / (y1 - y0)); };
@@ -95,7 +102,7 @@ const LIEUX = (img, s) => ({
   place: () => dessin(img['s1-place']),
   memorial: () => dehors(img, 's10', 30, () => [[paves(s.largeur), 1]])(s),
   rue: () => dehors(img, 's10', 24, () => [[facades(s.largeur, 21, 74), 1], [paves(s.largeur), 1]])(s),
-  quai: () => dehors(img, 's09', 42, () => [[paves(s.largeur), 1]])(s),
+  quai: () => dessin(img['s1-quai']),
   quaiFoule: () => dehors(img, 's09', 50, () => [[foule(img, s.largeur), .85], [paves(s.largeur), 1]])(s),
   epilogue: () => dehors(img, 's10', 38, () => [[paves(s.largeur, S2), 1]])(s),
   pontLarge: () => dehors(img, 's10', 38, () => [[null, 'creature'], [tablier(img, s.largeur), 1]])(s),
@@ -103,17 +110,15 @@ const LIEUX = (img, s) => ({
   pontCrue: () => dehors(img, 's09', 50, () => [[null, 'creature'], [tablier(img, s.largeur), 1]])(s),
   travee: () => dehors(img, 's06', 30, () => [[tablier(img, s.largeur + 120, s.largeur - 30), 1]])(s),
   bureau: () => ({ ...dessin(img['s1-bureau']), dedans: true }),
-  chambre: () => ({ dedans: true, couches: [[chambreNoire(s.largeur, { fenetres: [160] }), 1]] }),
-  loge: () => ({ dedans: true, couches: [[loge(s), 1]] }),
+  chambre: () => ({ ...dessin(img['s1-chambre']), dedans: true }),
+  loge: () => ({ dedans: true, dessine: true, couches: [[loge(img, s), 1]] }),
   interieur: () => ({ dedans: true, couches: [[chambreNoire(s.largeur, { fenetres: [{ suzanne: 118, helene: 124, paul: 122, basile: 200, pons: 124 }[s.variante] ?? 118], mur: { helene: S2, pons: N2 }[s.variante] ?? S1, clair: { helene: B1, pons: S1 }[s.variante] ?? S2 }), 1]] }),
   registre: () => ({ dedans: true, couches: [[registre(s), 1], [obstacles(s), 1]] }),
   guichets: () => ({ dedans: true, couches: [[chambreNoire(s.largeur, { fenetres: [226], plafond: 18 }), 1]] }),
 });
-function loge(s) {
-  const c = chambreNoire(s.largeur, { fenetres: [124] }).getContext('2d');
-  for (let x = 20; x < s.largeur - 16; x += 9) { r(c, x, 26, 1, SOL - 33, N2); }
-  vitre(c, 124, 46);
-  if (s.variante === 'crue') { for (let i = 0; i < 40; i++) r(c, 8 + hasard(i) * (s.largeur - 40), SOL + hasard(i + 5) * 20, 14, 1, B1); r(c, 8, SOL - 1, s.largeur - 16, 1, B2); }
+function loge(img, s) {
+  const c = dessin(img['s1-loge']).couches[0][0].getContext('2d');
+  if (s.variante === 'crue') { for (let i = 0; i < 60; i++) r(c, hasard(i) * s.largeur - 10, SOL + hasard(i + 5) * 20, 14, 1, B1); r(c, 0, SOL - 1, s.largeur, 1, B2); }
   return c.canvas;
 }
 function foule(img, largeur) {
@@ -157,19 +162,19 @@ const OBJETS = {
   affiche: [[-9, -52, 18, 24, N1], [-8, -51, 16, 22, P2], [-5, -47, 10, 1, P3], [-5, -43, 10, 1, P3], [-5, -40, 7, 1, P3]],
   porte: [[-13, -58, 26, 58, N0], [-11, -56, 22, 56, N2], [-8, -52, 16, 20, S1], [6, -26, 2, 3, P3]],
   porteRue: [[-13, -52, 26, 52, N0], [-10, -49, 20, 49, S1], [-10, -49, 20, 8, P3], [5, -22, 2, 3, P2]],
-  porteLoge: [[-30, -66, 62, 66, N1], [-34, -70, 70, 5, N0], [-24, -50, 18, 18, P3], [-16, -50, 1, 18, N1], [4, -48, 18, 48, N0], [18, -24, 2, 3, P3]],
   cadres: [[-16, -74, 10, 13, N1], [-15, -73, 8, 11, P3], [-3, -76, 10, 13, N1], [-2, -75, 8, 11, P3], [10, -73, 10, 13, N1], [11, -72, 8, 11, P3]],
   bureau: [[-44, -24, 62, 4, N0], [-41, -20, 5, 20, N0], [12, -20, 5, 20, N0], [-36, -20, 24, 12, N1], [-30, -26, 14, 2, P1], [-8, -29, 5, 5, N0]],
-  valise: [[-11, -14, 22, 14, N0], [-3, -17, 6, 3, N0], [-11, -9, 22, 1, P3], [-4, -16, 9, 2, P1]],
+  valise: [[-12, -15, 24, 15, N0], [-11, -14, 22, 13, S1], [-11, -14, 22, 1, B1], [-11, -8, 22, 1, N1], [-4, -18, 8, 1, N0], [-4, -17, 1, 2, N0], [3, -17, 1, 2, N0], [-8, -9, 2, 3, P3], [6, -9, 2, 3, P3], [-5, -16, 9, 1, P2]],
   table: [[-18, -24, 36, 3, N0], [-15, -21, 3, 21, N0], [12, -21, 3, 21, N0], [-8, -26, 13, 2, P1], [8, -31, 4, 7, N0]],
-  lit: [[-28, -20, 38, 7, N0], [-26, -24, 14, 5, P3], [-28, -13, 3, 13, N0], [7, -27, 3, 27, N0], [-12, -21, 18, 2, S2]],
-  echelle: [[-3, -72, 7, 72, P3], [-3, -58, 7, 1, N0], [-3, -44, 7, 1, N0], [-3, -30, 7, 1, N0], [-3, -16, 7, 1, N0], [-3, -23, 9, 2, P1]],
-  caisse: [[-14, -16, 28, 16, N0], [-14, -10, 28, 1, P3], [-10, -21, 4, 6, P2], [-3, -22, 4, 7, P1], [5, -20, 4, 5, P2]],
+
+  livre: [[-7, -29, 13, 3, N1], [-6, -30, 12, 1, P3]],
+  bottePosee: [[-3, -85, 6, 10, B3], [-3, -78, 10, 3, B3], [-3, -85, 6, 2, P3], [-3, -76, 10, 1, N0], [-2, -83, 1, 5, B4], [4, -78, 2, 1, P1]],
+  caisse: [[-15, -17, 30, 17, N0], [-14, -16, 28, 4, '#4d443c'], [-14, -11, 28, 4, '#4d443c'], [-14, -6, 28, 5, '#4d443c'], [-14, -16, 28, 1, '#6b6055'], [-14, -16, 2, 15, '#2b2624'], [12, -16, 2, 15, '#2b2624'], [-9, -21, 4, 4, B4], [-8, -22, 2, 1, P2], [-2, -21, 4, 4, B4], [-1, -22, 2, 1, P2], [5, -20, 4, 3, B4]],
   botte: [[-14, -42, 28, 2, N0], [-3, -52, 6, 10, P2], [-3, -45, 10, 3, P2], [-3, -52, 6, 2, P3]],
-  chaises: [[-18, -16, 13, 2, N0], [-18, -32, 2, 32, N0], [-7, -14, 2, 14, N0], [6, -16, 13, 2, P3], [17, -32, 2, 32, P3], [6, -14, 2, 14, P3]],
+  chaises: [[-19, -34, 2, 34, '#2b2624'], [-18, -34, 1, 34, '#2b2624'], [-19, -32, 13, 3, '#2b2624'], [-19, -26, 13, 2, '#2b2624'], [-8, -34, 2, 18, '#2b2624'], [-20, -17, 15, 1, '#6b6055'], [-20, -16, 15, 2, '#2b2624'], [-8, -14, 2, 14, '#2b2624'], [-18, -7, 11, 1, '#2b2624'], [17, -34, 2, 34, '#2b2624'], [17, -34, 1, 34, '#4d443c'], [6, -32, 13, 3, '#4d443c'], [6, -26, 13, 2, '#4d443c'], [6, -34, 2, 18, '#4d443c'], [5, -17, 15, 1, '#6b6055'], [5, -16, 15, 2, '#4d443c'], [6, -14, 2, 14, '#4d443c'], [7, -7, 11, 1, '#2b2624']],
   tampons: [[-9, -34, 4, 6, N0], [-3, -36, 4, 8, N0], [3, -33, 4, 5, N0], [-9, -29, 4, 1, P3]],   // posés sur le bureau dessiné
   gerbe: [[-14, -8, 28, 8, N1], [-10, -13, 5, 5, P1], [-3, -15, 5, 5, P2], [4, -13, 5, 5, P1], [-6, -9, 4, 4, P2], [2, -9, 4, 4, P2]],
-  plan: [[-15, -72, 30, 22, P3], [-14, -71, 28, 20, P2], [-10, -60, 20, 1, N2], [-8, -59, 2, 6, N2], [0, -59, 2, 6, N2], [8, -59, 2, 6, N2]],
+  plan: [[-15, -65, 30, 22, P3], [-14, -64, 28, 20, P2], [-10, -53, 20, 1, N2], [-8, -52, 2, 6, N2], [0, -52, 2, 6, N2], [8, -52, 2, 6, N2]],
   seau: [[-6, -9, 12, 9, N0], [-6, -9, 12, 1, B2], [0, -60, 1, 5, B4]],
   pupitre: [[-10, -30, 20, 3, N0], [-2, -27, 4, 27, N0], [-8, -33, 16, 3, P1]],
   rayon: [[-22, -78, 44, 78, N0], ...[0, 1, 2, 3, 4].flatMap((j) => [0, 1, 2, 3, 4, 5].map((k) => [-19 + k * 7, -74 + j * 15, 5, 11, (j === 2 && k === 3) ? N0 : (j * 3 + k) % 4 ? N2 : S2]))],
@@ -187,8 +192,8 @@ const OBJETS = {
 export function objet(c, nom, x, img, scene, t, d) {
   if (nom === 'stele') { c.drawImage(img.s07, 70, 450 + 20, 250, 185, x - 48, SOL - 78, 100, 74); return; }   // la vraie pierre de l'opening, réduite
   if (nom === 'fenetre') {
-    vitre(c, x, 46); if (scene.lieu !== 'chambre') return;
-    r(c, x + 6, 66, 2, 2, d.fin === 'conforme' || Math.floor(t / 350) % 9 > 1 ? N1 : O3);   // le feu du pont, deux coups, un silence
+    if (scene.lieu !== 'chambre') return vitre(c, x, 46);
+    r(c, x - 18, 70, 2, 2, d.fin === 'conforme' || Math.floor(t / 350) % 9 > 1 ? N1 : O3);   // le feu du pont, deux coups, un silence
     return;
   }
   if (nom === 'feu' && scene.lieu === 'epilogue' && d.fin === 'bac') return rects(c, x, SOL, [[-9, -7, 18, 7, N0], [-9, -7, 18, 1, P3]]);

@@ -18,14 +18,14 @@ export const SOIR3 = {
     ],
   },
   's3-loge': {
-    partie: 'Soir 3', titre: 'Rien de spécial', lieu: 'loge', provisoire: true, largeur: 240, entree: 34, minutes: [3, 5], but: 'Aller sur le pont',
+    partie: 'Soir 3', titre: 'Rien de spécial', lieu: 'loge', largeur: 336, entree: 50, minutes: [3, 5], but: 'Aller sur le pont',
     indices: ['Elle baisse sa lumière quand Maud ment à voix haute', 'Une lueur régulière dans la brume, en face'],
     objets: [
-      { id: 'garde', x: 80, nom: 'Lire le vieux carnet', dessin: 'caisse', fais: [{ lire: 'garde' }, ['suzanne', 'C’était le registre des gardes. Il cale la table.']] },
-      { id: 'fenetreLoge', x: 122, nom: 'Regarder dehors', dessin: 'fenetre', fais: [
+      { id: 'garde', x: 120, nom: 'Lire le vieux carnet', dessin: 'caisse', fais: [{ lire: 'garde' }, ['suzanne', 'C’était le registre des gardes. Il cale la caisse.']] },
+      { id: 'fenetreLoge', x: 168, nom: 'Regarder dehors', fais: [
         ['note', 'Un second garde, ou une ombre. Le fleuve fait plus de bruit qu’hier.'],
       ] },
-      { id: 'suzanne', x: 172, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
+      { id: 'suzanne', x: 220, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
         ['suzanne', 'Hier, elle a parlé jusqu’à trois heures. J’ai compté les éclats, je les ai notés.', 'Elle tend une page couverte de petits traits.'],
         ['suzanne', 'Il y a quelque chose pour moi, là-dedans ?'],
         ['maud', 'Non. Rien de spécial.'],
@@ -35,7 +35,7 @@ export const SOIR3 = {
         ['suzanne', 'Ça ? C’est l’eau qui brille.', 'Elle ne regarde pas.'],
         { pose: { rien: true } },
       ] },
-      { id: 'pont', x: 224, nom: 'Aller sur le pont', dessin: 'porte', si: { rien: true }, va: 's3-voix' },
+      { id: 'pont', x: 310, nom: 'Aller sur le pont', si: { rien: true }, va: 's3-voix' },
     ],
   },
   's3-voix': {
@@ -138,17 +138,17 @@ export const SOIR3 = {
     ],
   },
   's3-chambre': {
-    partie: 'Soir 3', titre: 'Répéter', lieu: 'chambre', provisoire: true, largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
+    partie: 'Soir 3', titre: 'Répéter', lieu: 'chambre', largeur: 215, entree: 80, minutes: [2, 3], but: 'Finir la journée',
     objets: [
-      { id: 'carnet', x: 112, nom: 'Écrire', dessin: 'table', fais: [
+      { id: 'carnet', x: 154, nom: 'Écrire', dessin: 'livre', fais: [
         ['note', 'Dix-neuf ans sans un jour de congé.'],
         { si: { theorie: 'autre' }, puis: [['note', 'Je l’avais écrit avant de le voir. Ça ne m’arrive jamais.']], sinon: [['note', 'J’avais écrit autre chose en marge. Je le barre.']] },
       ] },
-      { id: 'fenetre', x: 160, nom: 'Regarder le pont', dessin: 'fenetre', fais: [
+      { id: 'fenetre', x: 186, nom: 'Regarder le pont', dessin: 'fenetre', fais: [
         { lueur: ['tapi', 'sime'], geste: 'Quatre éclats, cette fois. Il pleut très fort.' },
         { pose: { nom3: true } },
       ] },
-      { id: 'lit', x: 196, nom: 'Dormir', dessin: 'lit', si: { nom3: true }, fais: [{ noir: 'Quatrième soir' }, { va: 's4-pont' }] },
+      { id: 'lit', x: 44, nom: 'Dormir', si: { nom3: true }, fais: [{ noir: 'Quatrième soir' }, { va: 's4-pont' }] },
     ],
   },
 };

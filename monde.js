@@ -17,7 +17,7 @@ async function fond(nom) {
   if (!fonds[nom]) { const i = new Image(); i.src = `./assets/${nom.includes('-') ? 'decors' : 'opening'}/${nom}.png`; await i.decode(); fonds[nom] = i; }
   return fonds[nom];
 }
-const FONDS = { place: ['s1-place'], bureau: ['s1-bureau'], memorial: ['s10', 's07'], rue: ['s10'], quai: ['s09'], quaiFoule: ['s09', 's02'], epilogue: ['s10'], pontLarge: ['s10'], pontNuit: ['s05'], pontCrue: ['s09'], travee: ['s06'] };
+const FONDS = { place: ['s1-place'], bureau: ['s1-bureau'], chambre: ['s1-chambre'], loge: ['s1-loge'], memorial: ['s10', 's07'], rue: ['s10'], quai: ['s1-quai'], quaiFoule: ['s09', 's02'], epilogue: ['s10'], pontLarge: ['s10'], pontNuit: ['s05'], pontCrue: ['s09'], travee: ['s06'] };
 function cadrer() {
   const r = innerWidth / innerHeight;
   vh = r >= 1.2 ? HAUT : Math.round(borne(170 / r, HAUT, 290)); vw = Math.round(vh * r);
@@ -92,7 +92,7 @@ function dessiner(now, la, creature) {
   if (dy > 0 && !lieu.dedans) c.drawImage(lieu.ciel, -Math.round(cx * (lieu.dessine ? 1 : .15)), -lieu.ciel.height);   // en portrait, le ciel continue
   const plan = (o) => {
     if (o.dessin && o.dessin !== 'creature') objet(c, o.dessin, o.x - cx, { ...img, ...fonds }, scene, now, partie.d);
-    if (o.qui) figure(c, o.qui, o.x - cx + (o.dessin ? 26 : 0), SOL, now + o.x * 7, 1, x > o.x ? 1 : -1);
+    if (o.qui) figure(c, o.qui, o.x - cx + (o.dessin ? 26 : 0), SOL, now + o.x * 7, 1, x > o.x ? 1 : -1, undefined, !bande.hidden && bande.dataset.qui === o.qui);
   };
   const obstacles = scene.veille ? lieu.couches.at(-1) : null;
   for (const q of lieu.couches) {

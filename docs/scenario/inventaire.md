@@ -9,9 +9,9 @@ Fabriqué par `tools/inventaire.mjs` à partir des données du jeu. Tailles en c
 | `pont` | Prologue, Soir 1, Soir 2 | 200 × 145 | Tout : c’est le prototype | Fait |
 | `place` | Prologue | 330 × 145 | Le fond de l’opening (S10) | Fait |
 | `bureau` | Prologue, Soir 1, Soir 3 | 230 × 145 | Une seule pièce pour les trois soirs | Fait |
-| `chambre` | Prologue, Soir 1, Soir 2, Soir 3 | 215 × 145 | Une seule pièce, la fenêtre change | Provisoire fait par code, puis Gemini et Rayan |
-| `quai` | Soir 1 | 420 × 145 | Le fond de l’opening (S09) | Provisoire fait par code, puis Gemini et Rayan |
-| `loge` | Soir 1, Soir 2, Soir 3, Soir 5 | 240 × 145 | Variante inondée au soir 5 | Provisoire fait par code, puis Gemini et Rayan |
+| `chambre` | Prologue, Soir 1, Soir 2, Soir 3 | 215 × 145 | Une seule pièce, la fenêtre change | Fait |
+| `quai` | Soir 1 | 420 × 145 | Le fond de l’opening (S09) | Fait |
+| `loge` | Soir 1, Soir 2, Soir 3, Soir 5 | 336 × 145 | Variante inondée au soir 5 | Fait |
 | `memorial` | Soir 2, Épilogue | 380 × 145 | La stèle de l’opening (S07) | Provisoire fait par code, puis Gemini et Rayan |
 | `registre` | Soir 2 | 620 × 145 | Rien | Provisoire fait par code, puis Gemini et Rayan |
 | `guichets` | Soir 2 | 330 × 145 | La fenêtre des autres pièces | Provisoire fait par code, puis Gemini et Rayan |
@@ -46,27 +46,26 @@ Maud et la créature sont faites. Les autres sont des silhouettes provisoires.
 |---|---|---|---|
 | `affiche` | Prologue, Soir 2, Soir 3 | Sert 4 fois | Provisoire, `decors.js` |
 | `valise` | Prologue, Épilogue | Sert 2 fois | Provisoire, `decors.js` |
-| `table` | Prologue, Soir 1, Soir 2, Soir 3, Soir 4 | Sert 10 fois | Provisoire, `decors.js` |
-| `fenetre` | Prologue, Soir 1, Soir 2, Soir 3 | Sert 5 fois | Provisoire, `decors.js` |
-| `lit` | Prologue, Soir 1, Soir 2, Soir 3 | Sert 4 fois | Provisoire, `decors.js` |
-| `echelle` | Soir 1 |  | Provisoire, `decors.js` |
-| `porteLoge` | Soir 1 |  | Provisoire, `decors.js` |
+| `livre` | Prologue, Soir 1, Soir 2, Soir 3 | Sert 4 fois | Provisoire, `decors.js` |
+| `fenetre` | Prologue, Soir 1, Soir 2, Soir 3 | Sert 4 fois | Provisoire, `decors.js` |
 | `caisse` | Soir 1, Soir 3 | Sert 2 fois | Provisoire, `decors.js` |
-| `botte` | Soir 1, Soir 4 | Sert 2 fois | Provisoire, `decors.js` |
+| `bottePosee` | Soir 1 |  | Provisoire, `decors.js` |
 | `chaises` | Soir 1 |  | Provisoire, `decors.js` |
-| `porte` | Soir 1, Soir 2, Soir 3, Soir 4, Soir 5 | Sert 11 fois | Provisoire, `decors.js` |
 | `tampons` | Soir 1, Soir 3 | Sert 2 fois | Provisoire, `decors.js` |
 | `stele` | Soir 2, Épilogue | Sert 2 fois | Provisoire, `decors.js` |
 | `gerbe` | Soir 2 |  | Provisoire, `decors.js` |
 | `porteRue` | Soir 2, Soir 4, Épilogue | Sert 7 fois | Provisoire, `decors.js` |
 | `plan` | Soir 2 |  | Provisoire, `decors.js` |
 | `seau` | Soir 2 |  | Provisoire, `decors.js` |
+| `porte` | Soir 2, Soir 4 | Sert 6 fois | Provisoire, `decors.js` |
 | `pupitre` | Soir 2 |  | Provisoire, `decors.js` |
 | `rayon` | Soir 2 |  | Provisoire, `decors.js` |
 | `guichet` | Soir 2 |  | Provisoire, `decors.js` |
+| `table` | Soir 2, Soir 4 | Sert 6 fois | Provisoire, `decors.js` |
 | `barriere` | Soir 3, Soir 4 | Sert 6 fois | Provisoire, `decors.js` |
 | `graffiti` | Soir 3 |  | Provisoire, `decors.js` |
 | `bord` | Soir 3 |  | Provisoire, `decors.js` |
+| `botte` | Soir 4 |  | Provisoire, `decors.js` |
 | `cadres` | Soir 4 |  | Provisoire, `decors.js` |
 | `gants` | Soir 4 |  | Provisoire, `decors.js` |
 | `maquette` | Soir 4 |  | Provisoire, `decors.js` |

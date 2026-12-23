@@ -376,7 +376,7 @@ for (const side of Object.keys(buttons)) {
 }
 
 export async function preparer() {
-  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur', 'gravure'];
+  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur', 'gravure', 'decors/p-loisel', 'decors/p-suzanne', 'decors/p-basile'];
   const res = await fetch('./assets/poses.json');
   if (!res.ok) throw new Error('Fichier introuvable : poses.json');
   poses = await res.json();

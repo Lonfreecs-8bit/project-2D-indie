@@ -13,7 +13,7 @@
 
 ### Parler à l’homme au carnet
 
-- **Basile :** Deux centimètres. Hier, un et demi. *(Il ne lève pas les yeux de sa règle.)*
+- **Basile :** Deux centimètres. Hier, un et demi. *(Il ne lève pas les yeux de son carnet.)*
 - **Maud :** C’est beaucoup ?
 - **Basile :** C’est cinq jours. Les débris du pont font barrage. Il faut le faire sauter, et elle est dessus.
 - **Basile :** En face, c’était Rive-Basse. Il n’en reste rien.

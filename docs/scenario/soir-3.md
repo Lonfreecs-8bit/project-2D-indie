@@ -39,7 +39,7 @@
 ### Lire le vieux carnet
 
 - À lire, « Carnet de garde, nuit de la crue » : « Tiré trois fois. Elle s’est arrêtée. Elle tenait quelque chose. »
-- **Suzanne :** C’était le registre des gardes. Il cale la table.
+- **Suzanne :** C’était le registre des gardes. Il cale la caisse.
 
 ### Regarder dehors
 

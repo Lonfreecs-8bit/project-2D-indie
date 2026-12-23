@@ -37,10 +37,10 @@ export const SOIR2 = {
     ],
   },
   's2-loge': {
-    partie: 'Soir 2', titre: 'La pièce qui manque', lieu: 'loge', provisoire: true, largeur: 240, entree: 210, minutes: [2, 3], but: 'Trouver qui a déjà vu ce signe',
+    partie: 'Soir 2', titre: 'La pièce qui manque', lieu: 'loge', largeur: 336, entree: 286, minutes: [2, 3], but: 'Trouver qui a déjà vu ce signe',
     objets: [
-      { id: 'plan', x: 90, nom: 'Regarder le plan au mur', dessin: 'plan', fais: [{ lire: 'plan' }] },
-      { id: 'suzanne', x: 165, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
+      { id: 'plan', x: 88, nom: 'Regarder le plan au mur', dessin: 'plan', fais: [{ lire: 'plan' }] },
+      { id: 'suzanne', x: 220, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
         { si: { suzanneSait: 'dit' }, puis: [['suzanne', 'Hier, vous avez dit « pris ». J’ai changé l’ampoule deux fois pour rien.']], sinon: [['suzanne', 'Alors ? Vous savez, maintenant ?']] },
         ['maud', 'Le bac, sur la gravure. Il était amarré où ?'],
         ['suzanne', 'Quel bac ? Ma grand-mère disait « prendre le bac ». Elle disait aussi « lui dire merci ».'],
@@ -50,7 +50,7 @@ export const SOIR2 = {
         ['suzanne', 'La nuit, il n’y a qu’un veilleur. Il a l’oreille fine, sauf quand ça tombe fort.'],
         { pose: { registre: true } },
       ] },
-      { id: 'sortie', x: 34, nom: 'Aller au registre', dessin: 'porte', si: { registre: true }, va: 's2-registre' },
+      { id: 'sortie', x: 24, nom: 'Aller au registre', si: { registre: true }, va: 's2-registre' },
     ],
   },
   's2-registre': {
@@ -117,17 +117,17 @@ export const SOIR2 = {
     ],
   },
   's2-chambre': {
-    partie: 'Soir 2', titre: 'Deux signes', lieu: 'chambre', provisoire: true, largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
+    partie: 'Soir 2', titre: 'Deux signes', lieu: 'chambre', largeur: 215, entree: 80, minutes: [2, 3], but: 'Finir la journée',
     objets: [
-      { id: 'carnet', x: 112, nom: 'Écrire', dessin: 'table', fais: [
+      { id: 'carnet', x: 154, nom: 'Écrire', dessin: 'livre', fais: [
         { si: { pv: 'aveu' }, puis: [['note', 'Hier, j’ai dicté « pris ». C’est signé, c’est dans un dossier, et c’est mon nom en bas.']], sinon: [['note', 'Hier, je n’ai pas dicté cette phrase. Aujourd’hui, je saurais quoi écrire.']] },
         { si: { piece: 'prise' }, puis: [['note', 'La pièce 412 est sous mon matelas. Je ne vais pas bien dormir.']] },
       ] },
-      { id: 'fenetre', x: 160, nom: 'Regarder le pont', dessin: 'fenetre', fais: [
+      { id: 'fenetre', x: 186, nom: 'Regarder le pont', dessin: 'fenetre', fais: [
         { lueur: ['hare', 'ku'], geste: 'Elle dit autre chose qu’hier. Trois éclats, vers la fenêtre.' },
         { pose: { nom2: true } },
       ] },
-      { id: 'lit', x: 196, nom: 'Dormir', dessin: 'lit', si: { nom2: true }, fais: [{ noir: 'Troisième soir' }, { va: 's3-bureau' }] },
+      { id: 'lit', x: 44, nom: 'Dormir', si: { nom2: true }, fais: [{ noir: 'Troisième soir' }, { va: 's3-bureau' }] },
     ],
   },
 };

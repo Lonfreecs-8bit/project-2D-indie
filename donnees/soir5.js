@@ -2,19 +2,19 @@ const present = (id, x, nom, si, fais) => ({ id, x, nom, qui: id, si, fais });
 
 export const SOIR5 = {
   's5-loge': {
-    partie: 'Soir 5', titre: 'L’eau dans la loge', lieu: 'loge', provisoire: true, variante: 'crue', largeur: 240, entree: 34, minutes: [4, 6], but: 'Rejoindre le quai',
+    partie: 'Soir 5', titre: 'L’eau dans la loge', lieu: 'loge', variante: 'crue', largeur: 336, entree: 50, minutes: [4, 6], but: 'Rejoindre le quai',
     objets: [
-      { id: 'carnet', x: 88, nom: 'Ramasser le carnet', dessin: 'carnetTrempe', fais: [
+      { id: 'carnet', x: 130, nom: 'Ramasser le carnet', dessin: 'carnetTrempe', fais: [
         ['note', 'Il est tombé dans l’eau. L’encre est partie, le papier est resté.'],
         ['maud', 'Bon. Il va falloir que je m’en souvienne.'], { pose: { carnetPerdu: true } },
       ] },
-      { id: 'suzanne', x: 170, nom: 'Parler à Suzanne', qui: 'suzanne', fais: [
+      { id: 'suzanne', x: 220, nom: 'Parler à Suzanne', qui: 'suzanne', fais: [
         { si: { m2: 'juste' }, puis: [['suzanne', 'Je n’ai pas changé l’ampoule. Elle tient quand même.'], ['suzanne', 'Zanne ou maman, je descends la chercher.']],
           sinon: [{ si: { m1: ['juste', 'adouci'] }, puis: [['suzanne', 'J’ai pris la botte. Je ne sais pas ce que j’en ferai.']], sinon: [['suzanne', 'Je mets une neuve. Si l’eau monte, au moins on verra jusqu’où.']] }] },
         ['suzanne', 'Le feu tiendra jusqu’à minuit. Après, l’eau est dans le boîtier.'],
         { pose: { suzanne5: true } },
       ] },
-      { id: 'sortie', x: 224, nom: 'Sortir sur le quai', dessin: 'porte', si: { carnetPerdu: true, suzanne5: true }, fais: [{ cine: 'C09' }, { va: 's5-quai' }] },
+      { id: 'sortie', x: 310, nom: 'Sortir sur le quai', si: { carnetPerdu: true, suzanne5: true }, fais: [{ cine: 'C09' }, { va: 's5-quai' }] },
     ],
   },
   's5-quai': {
