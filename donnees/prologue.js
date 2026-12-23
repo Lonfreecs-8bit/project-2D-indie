@@ -14,13 +14,13 @@ export const PROLOGUE = {
   'p-place': {
     partie: 'Prologue', titre: 'La place de la mairie', lieu: 'place', largeur: 330, entree: 30, minutes: [1, 2], but: 'Entrer à la mairie',
     objets: [
-      { id: 'affiche', x: 52, nom: 'Lire l’affiche', dessin: 'affiche', fais: [{ lire: 'arrete' }] },
-      { id: 'passante', x: 188, nom: 'Parler à la passante', qui: 'passante', fais: [
+      { id: 'affiche', x: 239, nom: 'Lire l’affiche', dessin: 'affiche', fais: [{ lire: 'arrete' }] },
+      { id: 'passante', x: 168, nom: 'Parler à la passante', qui: 'passante', fais: [
         ['passante', 'C’est vous, l’interprète ? On vous voyait plus grande.'],
         ['maud', 'On me le dit souvent.'],
         ['passante', 'Dites-lui de partir, et poliment. Après, vous serez tranquille.', 'Elle serre le col de son manteau.'],
       ] },
-      { id: 'porte', x: 268, nom: 'Entrer à la mairie', va: 'p-bureau' },
+      { id: 'porte', x: 278, nom: 'Entrer à la mairie', va: 'p-bureau' },
     ],
   },
   'p-bureau': {

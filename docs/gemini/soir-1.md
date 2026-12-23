@@ -18,6 +18,7 @@ Joins à la conversation `reference-style.png` (le jeu), `reference-maud.png` (M
 > 5. Vie et air : quelques objets cassent les lignes droites. Entre le premier plan et le fond, il y a un plan intermédiaire et un voile de brume qui descend jusqu'au sol, en paliers francs.
 > Couleurs, et rien d'autre : noirs #070707 #0b0e12 #171e26, sol et murs #212b33 #293845, brume #374c5a #445d73 #4b637b #6b8596, papier #c4ba9a #b0ac98 #73736d.
 > L'orange est interdit : il est réservé à la créature, et le jeu l'ajoute lui-même.
+> Pas de gouttes de pluie : le jeu les ajoute et les fait bouger.
 > Interdits : dégradé lisse, flou, tramage, texte, logo, signature, cadre, style 3D, style anime.
 > La bande où marchent les personnages reste calme : aucun objet clair devant eux. Réponds seulement « prêt ».
 
@@ -33,12 +34,12 @@ Sert : prologue, soir 5 et place du soir 2. Fichier : `s1-place.png`.
 
 ```json
 {
-  "idee": "Une place vide sous la pluie. La mairie est si haute qu'elle sort du cadre.",
+  "idee": "Une place vide, juste après une averse. La mairie est si haute qu'elle sort du cadre.",
   "camera": "De face, à hauteur d'homme, proche des murs, format 330:145",
   "echelle": "Un adulte debout fait un gros tiers de la hauteur de l'image. La porte mesure presque la moitié de la hauteur de l'image. La façade est coupée en haut : on ne voit pas son toit",
   "sol": "Une bande sombre et plate, le sixième du bas de l'image",
   "contraste": "Les murs derrière les personnages vont de #212b33 à #374c5a, jamais noirs : les personnages, eux, sont noirs",
-  "premier_plan": "Des pavés mouillés, une bande sombre en bas, 23 cases",
+  "premier_plan": "Des pavés mouillés, avec un trottoir au pied des maisons",
   "sujet": "Le bas de la façade de la mairie, à droite, avec une seule grande porte et deux fenêtres allumées couleur papier. À gauche, le bas de deux maisons fermées",
   "fond": "Toits et clocher perdus dans la brume, trois tons de bleu",
   "lumiere": "Grise, par derrière. Aucun orange",
@@ -51,7 +52,7 @@ Sert : prologue, soir 5 et place du soir 2. Fichier : `s1-place.png`.
 }
 ```
 
-Puis : `python3 tools/ramener.py s1-place.png assets/decors/s1-place.png 330x145 --monter=7`
+Puis : `python3 tools/ramener.py s1-place.png assets/decors/s1-place.png 330x145 --riche`
 
 ### 2. Bureau du maire
 
@@ -79,7 +80,7 @@ Sert : prologue, soirs 1 et 3. Fichier : `s1-bureau.png`.
 }
 ```
 
-Puis : `python3 tools/ramener.py s1-bureau.png assets/decors/s1-bureau.png 230x145`
+Puis : `python3 tools/ramener.py s1-bureau.png assets/decors/s1-bureau.png 230x145 --riche`
 
 ### 3. Chambre de Maud
 
@@ -107,7 +108,7 @@ Sert : tous les soirs. Fichier : `s1-chambre.png`.
 }
 ```
 
-Puis : `python3 tools/ramener.py s1-chambre.png assets/decors/s1-chambre.png 215x145`
+Puis : `python3 tools/ramener.py s1-chambre.png assets/decors/s1-chambre.png 215x145 --riche`
 
 ### 4. Loge du pont
 
@@ -135,7 +136,7 @@ Sert : soirs 1, 2, 3 et 5. Fichier : `s1-loge.png`.
 }
 ```
 
-Puis : `python3 tools/ramener.py s1-loge.png assets/decors/s1-loge.png 240x145`
+Puis : `python3 tools/ramener.py s1-loge.png assets/decors/s1-loge.png 240x145 --riche`
 
 ### 5. Quai devant la loge
 
@@ -163,7 +164,7 @@ Sert : soir 1. Fichier : `s1-quai.png`.
 }
 ```
 
-Puis : `python3 tools/ramener.py s1-quai.png assets/decors/s1-quai.png 420x145`
+Puis : `python3 tools/ramener.py s1-quai.png assets/decors/s1-quai.png 420x145 --riche`
 
 ## 4. Les personnages
 

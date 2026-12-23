@@ -1,7 +1,8 @@
 """Ramène une image générée sur la grille et dans la palette du jeu :
-  python3 tools/ramener.py entree.png sortie.png LARGEURxHAUTEUR [--orange] [--perso] [--monter=N]
+  python3 tools/ramener.py entree.png sortie.png LARGEURxHAUTEUR [--orange] [--perso] [--riche] [--monter=N]
   python3 tools/ramener.py --test
 --orange : autorise l'orange (créature, feux du pont, reflets). --perso : le fond magenta #FF00FF devient transparent.
+--riche : garde les 96 couleurs principales de l'image, au lieu de la palette du jeu. Pour les décors, dont la lumière a besoin de nuances.
 --monter=N : remonte le dessin de N cases et prolonge le sol, pour que Maud (pieds à la case 122) marche dessus.
 Chaque case prend la médiane de son cœur (les bords flous sont ignorés), puis la couleur la plus proche en Lab. Aucun tramage."""
 import sys
@@ -20,7 +21,7 @@ def lab(c):
     return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
 
 
-def ramener(im, w, h, orange=False, perso=False):
+def ramener(im, w, h, orange=False, perso=False, riche=False):
     a = np.asarray(im.convert("RGB"), float); H, W = a.shape[:2]
     # au bon format : on coupe les côtés, ou le haut. Le sol reste toujours.
     if W / H > w / h: k = round(H * w / h); a = a[:, (W - k) // 2:(W - k) // 2 + k]
@@ -32,6 +33,7 @@ def ramener(im, w, h, orange=False, perso=False):
         for i in range(w):
             x0, x1 = (i + .25) * W / w, (i + .75) * W / w
             out[j, i] = np.median(bande[:, int(x0):max(int(x0) + 1, int(np.ceil(x1)))].reshape(-1, 3), 0)
+    if riche: return Image.fromarray(out.astype("uint8")).quantize(96, Image.Quantize.MEDIANCUT, kmeans=8, dither=Image.Dither.NONE).convert("RGBA")
     pal = rgb(FROIDES + (" " + CHAUDES if orange else ""))
     d = ((lab(out)[:, :, None] - lab(pal)[None, None]) ** 2).sum(-1); res = pal[d.argmin(-1)]
     alpha = np.full((h, w), 255.)
@@ -53,11 +55,12 @@ def test():                                  # une image connue, agrandie et ab�
     assert "%02x%02x%02x" % tuple(froid) in FROIDES
     assert np.asarray(ramener(Image.new("RGB", (80, 60), "#ff00ff"), 8, 6, perso=True))[..., 3].max() == 0
     assert monter(Image.new("RGB", (4, 9)), 3).size == (4, 9)
-    print("outil d'image : 4 vérifications passées")
+    assert len(ramener(Image.fromarray(gros.clip(0, 255).astype("uint8")), 40, 30, riche=True).getcolors()) <= 96
+    print("outil d'image : 5 vérifications passées")
 
 
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     if "--test" in sys.argv: test()
     elif len(a) != 3: sys.exit(__doc__)
-    else: monter(ramener(Image.open(a[0]), *map(int, a[2].split("x")), "--orange" in sys.argv, "--perso" in sys.argv), next((int(x[9:]) for x in sys.argv if x.startswith("--monter=")), 0)).save(a[1], optimize=True); print("écrit :", a[1])
+    else: monter(ramener(Image.open(a[0]), *map(int, a[2].split("x")), "--orange" in sys.argv, "--perso" in sys.argv, "--riche" in sys.argv), next((int(x[9:]) for x in sys.argv if x.startswith("--monter=")), 0)).save(a[1], optimize=True); print("écrit :", a[1])

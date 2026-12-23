@@ -106,7 +106,10 @@ function dessiner(now, la, creature) {
     }
     const lx = -Math.round(cx * q.prof);
     c.drawImage(q.toile, lx, 0);
-    if (q.prof === 1) c.drawImage(q.toile, 0, HAUT - 1, q.toile.width, 1, lx, HAUT, q.toile.width, 60);   // le sol aussi, sous les touches
+    if (dy + HAUT < vh && q.prof === 1) {   // le sol continue sous les touches : un décor dessiné répète ses pavés, les autres étirent leur dernière ligne
+      if (lieu.dessine) for (let y = HAUT; y < HAUT + 60; y += 12) c.drawImage(q.toile, 0, HAUT - 14, q.toile.width, 12, lx, y, q.toile.width, 12);
+      else c.drawImage(q.toile, 0, HAUT - 1, q.toile.width, 1, lx, HAUT, q.toile.width, 60);
+    }
   }
   la.forEach(plan);
   if (garde) dessinerGarde(cx, now);
