@@ -1,6 +1,6 @@
 import { start, step, pose, phrase, auPilier } from './game.js';
 import { AVEU, FORMES, MOTS, PHRASES, duree, eclat, motDit } from './langue.js';
-import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis, lecture, nettoyer } from './carnet.js';
+import { SENS, THEORIES, JUSTE, IMPRIMES, NOTES, confirmes, aveuLu, avis, lecture, nettoyer, aBarrer } from './carnet.js';
 import { charger, sauver, effacer } from './sauvegarde.js';
 
 const CELL = 4, PAD = 10, HOME = 83;   // HOME : position du personnage dans le dessin d'origine
@@ -10,6 +10,7 @@ const ctx = document.getElementById('game').getContext('2d');
 const VISAGE = { x: 107, y: 96 };              // centre du creux du visage quand elle observe
 const input = { left: false, right: false, signal: false, clair: false };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+let claque = -9999;                             // moment où le parapluie s'est fermé
 let img, poses, state = start();
 
 const load = (name) => new Promise((ok, ko) => {
@@ -37,17 +38,21 @@ function disc(cx, cy, r, color) {             // rond en cellules entières
 function tracer(c, forme, x, y, taille, trou = () => false) {
   forme.forEach((ligne, j) => [...ligne].forEach((p, i) => { if (p === '#' && !trou(i, j)) c.fillRect((x + i) * taille, (y + j) * taille, taille, taille); }));
 }
+// Une onde qui va de Maud à la créature, toujours dans ce sens. p : 0 au départ, 1 à l'arrivée.
+function onde(p, x0) {
+  for (const retard of [0, .18, .36]) {
+    const q = p - retard;
+    if (q <= 0) continue;
+    const r = 6 + 30 * q;
+    ctx.fillStyle = `rgba(255, 225, 150, ${(.95 - .5 * q).toFixed(2)})`;
+    for (let a = -58; a <= 22; a += 60 / r) ctx.fillRect(Math.round(x0 + r * Math.cos(a * Math.PI / 180)) * CELL, Math.round(112 + r * Math.sin(a * Math.PI / 180)) * CELL, CELL, CELL);
+  }
+}
 // Ce que le mot désigne, montré dans la scène avec sa lumière.
 function geste(k, dx, tete) {
   const dit = k.phase === 'parle' && motDit(phrase(k), k.t);
   if (dit === 'su') { disc(tete, 112, 18, '#ffb84a33'); disc(tete, 112, 12, '#ffb84a40'); }
-  if (dit === 'shuru') {                      // des ondes entrent dans sa tête
-    for (const depart of [0, 9, 18]) {
-      const r = 41 - (k.t / 60 + depart) % 27;
-      ctx.fillStyle = `rgba(255, 217, 128, ${(1.15 - r / 41).toFixed(2)})`;
-      for (let a = 100; a <= 260; a += 80 / r) ctx.fillRect(Math.round(VISAGE.x + dx + r * Math.cos(a * Math.PI / 180)) * CELL, Math.round(VISAGE.y + r * Math.sin(a * Math.PI / 180)) * CELL, CELL, CELL);
-    }
-  }
+  if (dit === 'shuru') onde((k.t % 1100) / 800, tete - 8);
   if (dit === 'sira') {                       // des gens, debout sous l'eau : à l'envers, on ne les reconnaissait pas
     ctx.fillStyle = '#ffd980cc';
     for (const [x, y] of [[124, 152], [132, 154], [140, 152], [148, 155], [156, 153]]) {
@@ -65,9 +70,9 @@ function mot(k, dx, clair) {
   const pluie = lit === 'so' && !clair ? (i, j) => (i * 7 + j * 3 + Math.floor(k.t / 60) * 5) % 11 < 4 : undefined;
   tracer(ctx, FORMES[lit], x + dx - 6, y - 6, CELL, pluie);
 }
-// Après l'aveu, elle éclaire le pilier toutes les 6 s, sans un mot. 0 : éteint, 1 : plein éclat.
+// Tant qu'elle n'est pas comprise, elle éclaire le pilier toutes les 6 s, sans un mot. 0 : éteint, 1 : plein éclat.
 function designe(s) {
-  if (gravure || !aveuLu(choix) || s.talk.i !== AVEU || s.talk.phase !== 'fini') return 0;
+  if (s.clair || !aveuLu(choix) || s.talk.i !== AVEU || s.talk.phase !== 'fini') return 0;
   const t = (performance.now() - depuis) % 6000 - 700;
   return Math.max(0, Math.min(1, t / 400, (2200 - t) / 400));
 }
@@ -94,9 +99,20 @@ function draw(s) {
   layer('ciel', 0);
   layer('ville', shift(1));
   layer('ruine', shift(2));
-  sprite('creature', s.frame, shift(4));
-  if (s.mode === 'observe' && s.talk.phase === 'parle' && motDit(phrase(s.talk), s.talk.t) === 'na') sprite('claire', s.frame, shift(4));
-  if (s.mode === 'observe') mot(s.talk, shift(4), s.clair);
+  // elle tend la tête quand elle entend : au claquement du parapluie, et quand elle dit « entendre »
+  const dit = s.talk.phase === 'parle' && motDit(phrase(s.talk), s.talk.t);
+  const tend = s.mode === 'observe' && ((s.signal && performance.now() - claque > 250) || (dit === 'shuru' && s.talk.t % 1100 > 700)) ? -2 : 0;
+  sprite('creature', s.frame, shift(4) + tend);
+  if (s.clair && s.talk.i === AVEU && s.talk.phase === 'loin') {   // comprise : sa lumière change, même vue de loin
+    ctx.globalAlpha = .55 + .45 * Math.sin(performance.now() / 700);
+    sprite('claire', s.frame, shift(4));
+    ctx.globalAlpha = 1;
+  }
+  if (s.mode === 'observe' && dit === 'na') sprite('claire', s.frame, shift(4));
+  if (s.mode === 'observe') mot(s.talk, shift(4) + tend, s.clair);
+  if (s.mode === 'observe' && gravure && !s.clair && s.talk.i === AVEU && s.talk.phase === 'fini' && s.talk.t < 2200) {   // ce n'est pas ça : elle baisse sa lumière
+    disc(VISAGE.x + shift(4), VISAGE.y, 14, `rgba(8, 7, 8, ${(.75 * Math.min(1, s.talk.t / 300, (2200 - s.talk.t) / 500)).toFixed(2)})`);
+  }
   layer('sol', shift(6));
   const force = designe(s);
   if (force) regard(force, shift(6));
@@ -112,9 +128,10 @@ function draw(s) {
   }
   sprite('flaque', s.frame, shift(6));
   sprite('feu', s.light, shift(6));
-  if (s.signal) rayon(shift(6));
+  if (s.signal && !s.sansFeu) rayon(shift(6));
 
   const dx = Math.round(s.x) - HOME + shift(6);
+  if (s.signal && s.mode === 'observe' && performance.now() - claque < 900) onde((performance.now() - claque) / 600, LEFT + 12 + dx);
   if (s.mode === 'observe') geste(s.talk, shift(6), LEFT + 20 + dx);
   const o = poses.ombre;
   ctx.drawImage(img.ombre, (o.x + dx) * CELL, o.y * CELL, o.w * CELL, o.h * CELL);
@@ -159,8 +176,16 @@ for (const m of Object.keys(NOTES)) {
   const b = fiches[m] = bouton($('fiches'), () => { actif = m; relire(); });
   b.append(mots([m], '#12181f'), document.createElement('span'));
 }
-for (const s of SENS) {
-  const b = etiquettes[s] = bouton($('mots'), () => { choix[actif] = choix[actif] === s ? '' : s; relire(); if (b.disabled) fiches[actif].focus(); });   // garder les flèches actives
+const barres = {};                              // mots que Maud a barrés, par signe
+let essaisFin = 0;
+function ecrire(s) {
+  choix[actif] = choix[actif] === s ? '' : s;
+  // dernière scène : après deux erreurs, Maud écrit le mot elle-même, pour que la fin soit toujours comprise
+  if (state.talk.i > AVEU && JUSTE[actif] && choix[actif] && choix[actif] !== JUSTE[actif] && ++essaisFin >= 2) choix[actif] = JUSTE[actif];
+  relire();
+}
+for (const s of [...new Set([...SENS, ...Object.keys(THEORIES)])]) {
+  const b = etiquettes[s] = bouton($('mots'), () => { ecrire(s); if (b.disabled) fiches[actif].focus(); });   // garder les flèches actives
   b.textContent = s;
 }
 const dites = PHRASES.map((p, i) => {          // ce qu'elle a dit, à partir de sa première vraie question
@@ -183,11 +208,12 @@ function relire() {
     b.setAttribute('aria-label', `${choix[m] || 'Signe sans mot'}. ${NOTES[m]}`);
   }
   for (const [s, b] of Object.entries(etiquettes)) {
-    b.disabled = fige(actif) || surs.some((m) => choix[m] === s);
+    b.hidden = !(actif === 'keso' ? s in THEORIES : SENS.includes(s));
+    b.disabled = fige(actif) || surs.some((m) => choix[m] === s) || !!barres[actif]?.includes(s);
     b.setAttribute('aria-pressed', choix[actif] === s);
   }
   $('mots').hidden = actif in IMPRIMES && fige(actif);
-  $('note').textContent = note;
+  $('note').textContent = barres[actif] && !surs.includes(actif) ? `${note} Ce n’est pas « ${barres[actif].at(-1)} ».` : note;
   $('avis').textContent = avis(choix);
   const { i, phase } = state.talk;
   dites.forEach((li, n) => {
@@ -207,7 +233,7 @@ function dessinerCroquis(maintenant) {
     return;
   }
   const seul = [actif];
-  draw({ ...start(), x: 78, mode: 'observe', near: true, frame: 45, idle: 10, talk: { mots: seul, phase: 'parle', t: maintenant % (duree(seul) + 500) } });
+  draw({ ...start(), x: 78, mode: 'observe', near: true, frame: 45, idle: 10, talk: { mots: seul, phase: 'parle', t: maintenant % (duree(seul) + 500) }, signal: actif === 'shuru' && maintenant % 1100 < 350, sansFeu: true });
   croquis.globalCompositeOperation = 'source-over';
   croquis.drawImage(ctx.canvas, 57 * CELL, 82 * CELL, 112 * CELL, 86 * CELL, 0, 0, 448, 344);
   croquis.globalCompositeOperation = 'soft-light';   // teinte de vieille photo
@@ -222,6 +248,26 @@ function entendre({ i, phase }) {
   for (const m of PHRASES.slice(0, n).flat()) vus.add(m);
   relire();
 }
+let surPlace = null, avant = 0;                 // depuis quand le joueur cherche les mots, et combien il en a
+function aider(maintenant) {
+  const n = confirmes(choix).length;
+  if (!vus.has('sira') || aveuLu(choix)) { surPlace = null; return; }
+  if (surPlace === null || n !== avant) { surPlace = maintenant; avant = n; }
+  if (maintenant - surPlace < 120000) return;
+  surPlace = maintenant;
+  const [m, mot] = aBarrer(choix, barres) ?? [];
+  if (!m) return;
+  (barres[m] ??= []).push(mot);
+  if (choix[m] === mot) choix[m] = '';
+  if (carnet.open) actif = m;
+  relire();
+}
+let finVue = false;
+function finir() {                              // la dernière phrase s'ouvre sur le mot qui manque
+  if (finVue || state.talk.i <= AVEU || state.talk.phase !== 'fini') return;
+  finVue = true;
+  if (confirmes(choix).length < 4 && !carnet.open) ouvrir();
+}
 function enregistrer() {
   const partie = { i: state.talk.i, choix, vus: [...vus], gravure }, texte = JSON.stringify(partie);
   if (texte === enregistre || !store) return;
@@ -233,13 +279,16 @@ $('effacer').addEventListener('click', () => {
   effacer(store ?? { removeItem() {} });
   location.reload();
 });
+let dernierKeso;
 function ouvrir() {
   if (plaque.open) return plaque.close();
   if (carnet.open) return carnet.close();
   release();
   $('effacer').textContent = 'Recommencer';
-  actif = Object.keys(NOTES).find((m) => vus.has(m) && !fige(m)) ?? actif;
+  // la gravure vient d'être lue : le carnet s'ouvre sur le mot à revoir
+  actif = gravure && choix.keso === 'prendre' ? 'keso' : Object.keys(NOTES).find((m) => vus.has(m) && !fige(m) && (m !== 'keso' || !input.clair)) ?? actif;
   relire();
+  dernierKeso = choix.keso;
   carnet.showModal();
   fiches[actif].focus();
 }
@@ -257,6 +306,9 @@ carnet.addEventListener('keydown', (e) => {
   if (vertical) b.click();
 });
 for (const d of [carnet, plaque]) d.addEventListener('close', () => document.activeElement?.blur());   // sinon Espace rouvrirait le carnet
+carnet.addEventListener('close', () => {       // le joueur a changé le mot devant elle : elle redit sa phrase, et répond
+  if (choix.keso !== dernierKeso && state.talk.i === AVEU && state.talk.phase === 'fini') state = { ...state, talk: { ...state.talk, phase: 'parle', t: 0 } };
+});
 $('ouvrir').addEventListener('click', ouvrir);
 $('fermer').addEventListener('click', ouvrir);
 $('refermer').addEventListener('click', ouvrir);
@@ -268,12 +320,14 @@ const aide = document.getElementById('aide');
 let depuis = performance.now();                // dernier progrès : les coups de pouce n'arrivent qu'après deux minutes sans avancer
 function conseil(s) {
   const { i, phase, errors } = s.talk, bloque = performance.now() - depuis > 120000;
+  if (i > AVEU && confirmes(choix).length < 4) return phase === 'fini' ? 'Il manque un mot dans mon carnet. (C)' : '';
   if (i > AVEU) return phase === 'fini' ? `${lecture(i, phrase(s.talk), choix)} Fin du prototype. Son de pluie : bmccoy2, Freesound, CC BY 4.0.` : '';
   if (aveuLu(choix) && !gravure) {
     if (auPilier(s)) return 'Une plaque, sur le pilier. Trop sombre pour lire.';
     return bloque ? 'Quelque chose brille sur le premier pilier.' : phase === 'fini' ? 'Un aveu. Alors pourquoi éclaire-t-elle ce pilier ?' : '';
   }
-  if (gravure) return bloque && !input.clair ? 'Ce signe, sous la gravure. Je l’ai déjà vu.' : '';
+  if (input.clair) return phase === 'loin' ? 'Sa lumière a changé.' : '';
+  if (gravure) return bloque ? 'Ce signe, sous la gravure. Je l’ai déjà vu.' : '';
   if (phase === 'fini') return 'Qu’a-t-elle dit ? (C : carnet)';
   if (phase === 'loin') return i ? '' : 'Approche-toi d’elle.';
   if (errors) return 'Rends-lui autant d’éclats qu’elle t’en donne.';
@@ -313,6 +367,14 @@ async function pluie() {
     boucle.start(0, .2);
   } catch (err) { console.error(err); }
 }
+function claquer() {                            // la toile du parapluie : un souffle bref, fabriqué sans fichier
+  if (!audio || audio.state !== 'running') return;
+  const n = Math.floor(audio.sampleRate * .12), son = new AudioBuffer({ length: n, sampleRate: audio.sampleRate }), d = son.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 4;
+  const source = new AudioBufferSourceNode(audio, { buffer: son }), grave = new BiquadFilterNode(audio, { type: 'lowpass', frequency: 900 });
+  source.connect(grave).connect(new GainNode(audio, { gain: .8 })).connect(audio.destination);
+  source.start();
+}
 function couper() { muet = !muet; son.setAttribute('aria-pressed', muet); regler(); }
 for (const type of ['keydown', 'pointerup']) addEventListener(type, pluie);
 document.addEventListener('visibilitychange', regler);
@@ -336,9 +398,12 @@ try {
   const loop = (now) => {
     const tenu = state.signal;
     state = step(state, input, Math.max(0, now - last)); last = now;
+    if (state.signal && !tenu) { claque = now; claquer(); }
     // la plaque s'ouvre quand le parapluie se rouvre : on l'a d'abord vue s'éclairer
     if (tenu && !state.signal && auPilier(state) && aveuLu(choix) && !carnet.open) { gravure = true; relire(); release(); plaque.showModal(); }
     entendre(state.talk);
+    aider(now);
+    finir();
     enregistrer();
     if (carnet.open) dessinerCroquis(now);
     draw(state);

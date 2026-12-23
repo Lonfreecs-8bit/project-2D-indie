@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { start, step, pose, phrase, auPilier, MIN_X, MAX_X } from '../game.js';
 import { AVEU, MOTS, FORMES, ECHANGES, PHRASES, eclat, motDit, eclats, duree } from '../langue.js';
-import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis, lecture, nettoyer } from '../carnet.js';
+import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis, lecture, nettoyer, aBarrer, THEORIES, JUSTE } from '../carnet.js';
 import { charger, sauver, effacer } from '../sauvegarde.js';
 
 const R = { left: false, right: true }, L = { left: true, right: false }, NONE = { left: false, right: false };
@@ -136,7 +136,7 @@ test('carnet : l’aveu demande « moi » et « gens », et chaque mot a sa note
   assert.ok(!aveuLu({ na: 'moi', su: 'toi', shuru: 'entendre' }));
   assert.ok(aveuLu({ na: 'moi', su: 'toi', sira: 'gens' }));
   assert.deepEqual(Object.keys(NOTES).sort(), Object.keys(MOTS).sort());
-  assert.ok(SENS.includes('porter'));
+  assert.ok(!SENS.includes('porter') && 'porter' in THEORIES);
 });
 test('carnet : l’avis signale une erreur sans dire laquelle', () => {
   assert.match(avis({ na: 'moi', su: 'toi' }), /quand trois/);
@@ -153,7 +153,8 @@ test('même phrase, sens nouveau quand keso devient porter', () => {
   assert.equal(lecture(AVEU, p, { ...surs, keso: 'prendre' }), '« J’ai pris des gens. »');
   assert.equal(lecture(AVEU, p, { ...surs, keso: 'porter' }), '« J’ai porté des gens. »');
   assert.equal(lecture(AVEU, p, { na: 'moi', keso: 'prendre' }), 'moi · … · prendre');
-  assert.equal(lecture(AVEU, p, { ...surs, keso: 'eau' }), 'moi · gens · eau');
+  assert.equal(lecture(AVEU, p, { ...surs, keso: 'noyer' }), '« J’ai noyé des gens. »');
+  assert.equal(lecture(AVEU, p, { ...surs, keso: '' }), 'moi · gens · …');
 });
 const memoire = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), m }; };
 test('sauvegarde : la dernière partie revient, et un emplacement abîmé est remplacé par l’autre', () => {
@@ -178,4 +179,15 @@ test('sauvegarde : une partie étrange donne toujours une partie jouable', () =>
     assert.equal(r.choix.keso, 'prendre', 'pas de correction sans la gravure');
     assert.equal(r.choix.na, undefined);
   }
+});
+test('coup de pouce : barre un mot faux, jamais le juste, puis s’arrête', () => {
+  const choix = { ...IMPRIMES, na: 'moi', su: 'gens' }, barres = {};
+  assert.deepEqual(aBarrer(choix, barres), ['su', 'gens']);
+  choix.su = '';
+  for (let n = 0, x; (x = aBarrer(choix, barres)); n++) {
+    assert.ok(n < 40);
+    assert.notEqual(x[1], JUSTE[x[0]]);
+    (barres[x[0]] ??= []).push(x[1]);
+  }
+  assert.ok(Object.keys(JUSTE).every((m) => barres[m].length === SENS.length - 1));
 });

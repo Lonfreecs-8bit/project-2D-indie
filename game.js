@@ -45,7 +45,7 @@ function converse(k, there, signal, rise, clair, dt) {
       if (t < 1300) return { ...k, t };                            // Maud n'a peut-être pas fini
       return k.n === eclats(phrase(k)) ? to('compris', { i: k.i + 1, errors: 0 }) : to('parle', { errors: k.errors + 1 });
     case 'compris': return t >= 1100 ? to('parle') : { ...k, t };
-    default: return rise ? to('parle') : k;                          // un signal : elle répète
+    default: return rise ? to('parle') : { ...k, t };                        // un signal : elle répète
   }
 }
 
