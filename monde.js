@@ -20,7 +20,7 @@ async function fond(nom) {
 const FONDS = { place: ['s10'], memorial: ['s10', 's07'], rue: ['s10'], quai: ['s09'], quaiFoule: ['s09', 's02'], epilogue: ['s10'], pontLarge: ['s10'], pontNuit: ['s05'], pontCrue: ['s09'], travee: ['s06'] };
 function cadrer() {
   const r = innerWidth / innerHeight;
-  vh = r >= 1.2 ? HAUT : Math.round(borne(170 / r, HAUT, 320)); vw = Math.round(vh * r);
+  vh = r >= 1.2 ? HAUT : Math.round(borne(170 / r, HAUT, 290)); vw = Math.round(vh * r);
   toile.width = vw; toile.height = vh;
 }
 addEventListener('resize', cadrer);
@@ -82,12 +82,14 @@ function dessiner(now, la, creature) {
   const vise = scene.largeur <= vw ? (scene.largeur - vw) / 2 : borne(x - vw / 2 + sens * 14, 0, scene.largeur - vw);
   // pendant une réplique, la scène remonte au-dessus de la bande de texte
   const bas = bande.hidden ? 0 : Math.max(0, bande.offsetHeight / innerHeight * vh - (HAUT - SOL - 7));
-  leve += (bas - leve) * (reglages.calme ? 1 : .15);
+  const debout = vh > HAUT && !document.body.classList.contains('clavier') ? 34 : 0;   // en portrait, les touches passent sous le sol
+  leve += (Math.max(bas, debout) - leve) * (reglages.calme ? 1 : .15);
   cam += (vise - cam) * (reglages.calme ? 1 : .06);
   const cx = Math.round(cam), dy = vh - HAUT - Math.round(leve);       // en portrait, le ciel monte et le sol reste en bas
   c.imageSmoothingEnabled = false; c.setTransform(1, 0, 0, 1, 0, 0);
   c.fillStyle = lieu.haut ?? '#374c5a'; c.fillRect(0, 0, vw, vh);
   c.translate(0, dy);
+  if (dy > 0 && !lieu.dedans) c.drawImage(lieu.ciel, -Math.round(cx * .15), -lieu.ciel.height);   // en portrait, le ciel continue
   const plan = (o) => {
     if (o.dessin && o.dessin !== 'creature') objet(c, o.dessin, o.x - cx, { ...img, ...fonds }, scene, now, partie.d);
     if (o.qui) figure(c, o.qui, o.x - cx + (o.dessin ? 26 : 0), SOL, now + o.x * 7, 1, x > o.x ? 1 : -1);
@@ -102,8 +104,9 @@ function dessiner(now, la, creature) {
       const l = poses.flaque; c.globalAlpha = .8; c.drawImage(img.flaque, l.frames[bete.frame] * l.w, 0, l.w, l.h, lx, SOL + 4, l.w, l.h); c.globalAlpha = 1;
       continue;
     }
-    if (dy > 0 && !lieu.dedans) { c.drawImage(q.toile, 0, 0, q.toile.width, 1, -Math.round(cx * q.prof), -dy, q.toile.width, dy); }
-    c.drawImage(q.toile, -Math.round(cx * q.prof), 0);
+    const lx = -Math.round(cx * q.prof);
+    c.drawImage(q.toile, lx, 0);
+    if (q.prof === 1) c.drawImage(q.toile, 0, HAUT - 1, q.toile.width, 1, lx, HAUT, q.toile.width, 60);   // le sol aussi, sous les touches
   }
   la.forEach(plan);
   if (garde) dessinerGarde(cx, now);

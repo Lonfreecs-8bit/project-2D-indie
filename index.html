@@ -119,18 +119,20 @@
   #dire[hidden] { display: none; }
   body:has(#dire:not([hidden])) > button:is(#left, #right, #signal) { display: none; }
   #dire p { margin: 0 0 6px; text-wrap: pretty; }
+  #dire, #titre button { -webkit-tap-highlight-color: #0000; }
   #dire .qui { color: #6b8596; font-size: .8em; }
   #dire .geste { color: #8fa5b3; font-size: .85em; }
   .main { font-family: Caveat, cursive; }
   #dire .main { font-weight: 600; font-size: 1.12em; }
   .signes canvas, .signe canvas, .lexique canvas, #appris canvas { width: calc(var(--l) * 3px); image-rendering: pixelated; }
   .choix { display: grid; gap: 2px; justify-items: start; }
-  .choix button, #menu button, #titre button, #generique button { min-height: 44px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-bottom: 2px solid #0000; }
+  .choix button, #menu button, #titre button, #generique button { min-width: 88px; min-height: 44px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-bottom: 2px solid #0000; }
   :is(.choix, #menu, #titre, #generique) button:is(:focus-visible, :hover) { outline: 0; border-bottom-color: #f59a34; color: #d8d2b0; }   /* seule touche d'orange de l'interface : l'élément choisi */
   #agir#agir { left: 50%; transform: translateX(-50%); width: auto; height: auto; min-height: 48px; padding: 8px 18px; background: #070707; color: #c4ba9a; font: calc(26px * var(--taille, 1))/1.1 VT323, monospace; bottom: calc(28px + env(safe-area-inset-bottom)); white-space: nowrap; }
+  @media (orientation: portrait) { body:not(.clavier) #agir#agir { bottom: calc(var(--touche) + 32px + env(safe-area-inset-bottom)); } }
   #agir[hidden], #panne[hidden] { display: none; }
   #agir kbd { margin-left: 14px; color: #6b8596; font: inherit; } body:not(.clavier) #agir kbd { display: none; }
-  #but { position: fixed; top: calc(16px + env(safe-area-inset-top)); left: calc(20px + env(safe-area-inset-left)); margin: 0; max-width: 55vw; color: #c4ba9a; font-size: calc(26px * var(--taille, 1)); text-shadow: 2px 0 #070707, -2px 0 #070707, 0 2px #070707, 0 -2px #070707; opacity: 0; pointer-events: none; display: none; }
+  #but { position: fixed; top: calc(16px + env(safe-area-inset-top)); left: calc(20px + env(safe-area-inset-left)); margin: 0; max-width: calc(100vw - 230px); color: #c4ba9a; font-size: calc(26px * var(--taille, 1)); text-shadow: 2px 0 #070707, -2px 0 #070707, 0 2px #070707, 0 -2px #070707; opacity: 0; pointer-events: none; display: none; }
   body[data-vue=monde] #but { display: block; } #but.passe { animation: passe 6s; }
   @keyframes passe { 0%, 100% { opacity: 0; } 8%, 85% { opacity: 1; } }
   @keyframes vient { from { opacity: 0; } }

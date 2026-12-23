@@ -12,12 +12,12 @@ const rond = (c, x, y, k, f) => { for (let j = -k; j <= k; j++) { const w = Math
 const GENS = {
   loisel: { h: 50, p: [[0, 3], [.08, 6], [.5, 5], [.86, 8], [.87, 3], [1, 4]], t: 4, plus: [[-3, -41, 7, 3, P3], [2, -38, 2, 9, P3], [5, -24, 4, 5, P2]] },
   suzanne: { h: 42, p: [[0, 4], [.1, 8], [.45, 9], [.55, 7], [.88, 8], [.89, 4], [1, 5]], t: 4, plus: [[-7, -41, 5, 5, N0], [-7, -30, 14, 1, B1], [8, -22, 3, 4, P1], [9, -18, 1, 2, P3]] },
-  basile: { h: 48, p: [[0, 4], [.08, 7], [.6, 6], [.62, 5], [.98, 4], [1, 6]], t: 4, plus: [[-5, -50, 13, 2, N1], [6, -30, 5, 6, P1], [-9, -24, 5, 9, N1]] },
-  veilleur: { h: 48, p: [[0, 3], [.1, 7], [.85, 12], [.87, 3], [1, 4]], t: 4, plus: [[-6, -51, 13, 2, N1], [-3, -54, 7, 3, N1], [11, -26, 5, 7, P1], [12, -29, 3, 3, N1]] },
+  basile: { h: 48, p: [[0, 4], [.08, 7], [.6, 6], [.62, 5], [.98, 4], [1, 6]], t: 4, plus: [[-5, -48, 13, 2, N1], [6, -30, 5, 6, P1], [-9, -24, 5, 9, N1]] },
+  veilleur: { h: 48, p: [[0, 3], [.1, 7], [.85, 12], [.87, 3], [1, 4]], t: 4, plus: [[-6, -48, 13, 2, N1], [-3, -51, 7, 3, N1], [11, -26, 5, 7, P1], [12, -29, 3, 3, N1]] },
   helene: { h: 46, p: [[0, 3], [.1, 6], [.4, 5], [.95, 11], [1, 11]], t: 4, plus: [[-5, -48, 3, 9, N1], [-4, -36, 9, 1, P3]] },
   paul: { h: 48, p: [[0, 4], [.08, 8], [.55, 7], [.6, 5], [.98, 4], [1, 6]], t: 4, plus: [[-9, -26, 3, 5, P2], [6, -26, 4, 6, N1]] },
   pons: { h: 43, p: [[0, 5], [.1, 10], [.5, 11], [.62, 8], [.98, 5], [1, 7]], t: 5, plus: [[-5, -27, 11, 16, P3], [-5, -27, 11, 1, P2]] },
-  enfant: { h: 27, p: [[0, 2], [.12, 5], [.6, 6], [.64, 3], [.96, 3], [1, 5]], t: 4, plus: [[-3, -31, 8, 2, P3], [-4, -3, 4, 3, P2], [1, -3, 4, 3, P2]] },
+  enfant: { h: 27, p: [[0, 2], [.12, 5], [.6, 6], [.64, 3], [.96, 3], [1, 5]], t: 4, plus: [[-3, -27, 8, 2, P3], [-4, -3, 4, 3, P2], [1, -3, 4, 3, P2]] },
   passante: { h: 45, p: [[0, 3], [.1, 6], [.4, 5], [.9, 8], [.91, 3], [1, 4]], t: 4, plus: [[-1, -62, 1, 24, N1], [-13, -60, 26, 3, N1], [-9, -63, 18, 3, N1], [-13, -57, 2, 1, B1]] },
   lise: { h: 45, p: [[0, 3], [.1, 6], [.45, 5], [.88, 7], [.9, 3], [1, 4]], t: 4, plus: [[-6, -42, 3, 13, N1], [7, -26, 4, 6, P1]] },
   colette: { h: 34, p: [[0, 4], [.1, 7], [.6, 9], [1, 15]], t: 4, plus: [[-5, -34, 11, 3, P3]] },
@@ -135,9 +135,17 @@ function obstacles(s) {                              // les cachettes : devant M
   } else { rects(c, x - 12, SOL, [[0, -40, 24, 40, N2], [0, -40, 24, 2, S2], [3, -34, 18, 12, N1], [-2, -4, 28, 4, N1]]); }
   return c.canvas;
 }
+// Le ciel au-dessus du dessin, pour les écrans en hauteur : un aplat de la même couleur, quelques nuages plats, un bord irrégulier.
+function ciel(fond) {
+  const c = toile(700, 160), p = fond.getContext('2d').getImageData(0, 0, fond.width, 1).data, n = {};
+  for (let i = 0; i < p.length; i += 4) { const k = `rgb(${p[i]},${p[i + 1]},${p[i + 2]})`; n[k] = (n[k] ?? 0) + 1; }
+  r(c, 0, 0, 700, 160, Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]);
+  for (let i = 0; i < 34; i++) { const x = hasard(i) * 700 - 40, y = hasard(i + 60) * 130, w = 50 + hasard(i + 90) * 120, f = i % 3 ? '#4b637b' : '#53697f'; for (let j = 0; j < 5; j++) r(c, x + hasard(i + j * 7) * 30, y + j * 3, w * (1 - Math.abs(j - 2) * .28), 3, f); }
+  return c.canvas;
+}
 export function construire(img, scene) {
   const l = LIEUX(img, scene)[scene.lieu]();
-  return { ...l, couches: l.couches.map(([t, prof]) => ({ toile: t, prof })), haut: l.dedans ? N0 : null };
+  return { ...l, ciel: l.dedans ? null : ciel(l.couches[0][0]), couches: l.couches.map(([t, prof]) => ({ toile: t, prof })), haut: l.dedans ? N0 : null };
 }
 
 // Objets : des rectangles, posés au sol (y = 0) à la place de l'objet.

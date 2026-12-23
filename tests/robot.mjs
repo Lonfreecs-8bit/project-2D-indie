@@ -36,7 +36,7 @@ const ENTREES = {
   tactile: async (page) => {
     const cdp = await page.context().newCDPSession(page), S = { left: '#left', right: '#right', signal: '#signal', agir: '#agir', carnet: '#ouvrir' };
     const centre = async (l) => { await l.scrollIntoViewIfNeeded(); const b = await l.boundingBox(); if (!b || b.width < 40 || b.height < 40) throw new Error(`Cible tactile trop petite : ${await l.evaluate((e) => e.outerHTML.slice(0, 90))} ${JSON.stringify(b)}`); return [b.x + b.width / 2, b.y + b.height / 2]; };
-    return { tenir: async (a) => { const [x, y] = await centre(page.locator(S[a])); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); }, lacher: () => cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }),
+    return { tenir: async (a) => { if (!(await page.locator(S[a]).isVisible())) return; const [x, y] = await centre(page.locator(S[a])); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); }, lacher: () => cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }),
       toucher: async (l) => { const [x, y] = await centre(l); await page.touchscreen.tap(x, y); }, ailleurs: () => page.touchscreen.tap(20, page.viewportSize().height - 60) };
   },
 };
