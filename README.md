@@ -1,8 +1,8 @@
 # Sous la brume
 
-Petit jeu 2,5D en pixel art : approche-toi, la créature se penche vers toi. Éloigne-toi, elle se redresse.
+Petit jeu 2,5D en pixel art : approche-toi, la créature se penche vers toi. Éloigne-toi, elle se redresse. Elle parle en éclats de lumière ; réponds-lui en fermant et rouvrant ton parapluie.
 
-**Jouer :** flèches gauche et droite, ou Q et D. Sur écran tactile, les deux boutons.
+**Jouer :** flèches gauche et droite, ou Q et D ; Espace pour le parapluie. Sur écran tactile, les trois boutons.
 
 **Installer sur iPad :** ouvrir la page dans Safari, puis Partager → Sur l'écran d'accueil. Le jeu marche ensuite hors-ligne.
 
@@ -19,7 +19,8 @@ python3 tools/perso.py marche.jpg idle.jpg   # refait le personnage et sa lueur
 
 | Fichier | Rôle |
 |---|---|
-| `game.js` | Règles : déplacement, réaction de la créature |
+| `game.js` | Règles : déplacement, réaction de la créature, tour de parole |
+| `langue.js` | Mots, formes des syllabes, rythme des éclats |
 | `main.js` | Affichage, clavier, tactile |
 | `assets/` | Calques et planches de poses |
 | `sw.js` | Hors-ligne |

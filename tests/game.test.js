@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { start, step, pose, MIN_X, MAX_X } from '../game.js';
+import { start, step, pose, phrase, MIN_X, MAX_X } from '../game.js';
+import { MOTS, FORMES, ECHANGES, FIN, eclat, eclats, duree } from '../langue.js';
 
 const R = { left: false, right: true }, L = { left: true, right: false }, NONE = { left: false, right: false };
 const run = (s, input, ms, each = () => {}) => { for (let t = 0; t < ms; t += 10) { s = step(s, input, 10); each(s); } return s; };
@@ -60,4 +61,52 @@ test('arrêt : idle aussitôt, une pose toutes les 280 ms', () => {
 });
 test('contre un bord, touche enfoncée : idle, pas de marche sur place', () => {
   assert.ok(pose(run(start(), L, 3000)) >= 6);
+});
+
+const S = { left: false, right: false, signal: true };
+const near = () => ({ ...start(), x: 80, mode: 'observe', near: true, frame: 40 });
+const until = (s, phase) => { for (let i = 0; s.talk.phase !== phase; i++) { assert.ok(i < 3000, `jamais ${phase}`); s = step(s, NONE, 10); } return s; };
+const answer = (s, n) => { for (let i = 0; i < n; i++) s = run(run(s, S, 150), NONE, 250); return run(s, NONE, 1400); };
+
+test('keso et kewi : même premier éclat, pas le second ; toutes les formes sont différentes', () => {
+  assert.equal(MOTS.keso[0], MOTS.kewi[0]);
+  assert.notEqual(MOTS.keso[1], MOTS.kewi[1]);
+  const all = Object.values(FORMES).map(String);
+  assert.equal(new Set(all).size, all.length);
+  for (const f of Object.values(MOTS).flat()) assert.ok(FORMES[f]?.length === 5 && FORMES[f].every((r) => r.length === 5), f);
+});
+test('une phrase montre chaque syllabe une fois, dans l’ordre', () => {
+  for (const p of [...ECHANGES, FIN]) {
+    const seen = []; let last = null;
+    for (let t = 0; t < duree(p); t += 10) { const e = eclat(p, t); if (e && !last) seen.push(e); last = e; }
+    assert.deepEqual(seen, p.flatMap((m) => MOTS[m]));
+  }
+});
+test('un signal loin de la créature n’a aucun effet', () => {
+  const s = answer(start(), 2);
+  assert.deepEqual([s.talk.i, s.talk.n, s.talk.phase], [0, 0, 'loin']);
+});
+test('bonnes réponses : l’échange va jusqu’au bout', () => {
+  let s = near();
+  for (let i = 0; i < ECHANGES.length; i++) { s = until(s, 'ecoute'); assert.equal(s.talk.i, i); s = answer(s, eclats(phrase(s.talk))); }
+  assert.equal(until(s, 'fini').talk.i, ECHANGES.length);
+});
+test('trop ou pas assez d’éclats : elle répète la même phrase', () => {
+  for (const n of [1, 3]) {
+    const s = answer(until(near(), 'ecoute'), n);
+    assert.deepEqual([s.talk.i, s.talk.phase, s.talk.errors], [0, 'parle', 1]);
+  }
+});
+test('sans réponse, elle répète sans compter d’erreur ; un appui long compte pour un éclat', () => {
+  assert.equal(until(until(near(), 'ecoute'), 'parle').talk.errors, 0);
+  assert.equal(run(until(near(), 'ecoute'), S, 3000).talk.n, 1);
+});
+test('partir au milieu garde la phrase atteinte', () => {
+  let s = until(answer(until(near(), 'ecoute'), 2), 'ecoute');
+  s = run(s, L, 1500);
+  assert.deepEqual([s.talk.i, s.talk.phase], [1, 'loin']);
+});
+test('parapluie fermé : Maud s’arrête et fait face', () => {
+  const s = run({ ...start(), facing: -1 }, { left: true, right: false, signal: true }, 500);
+  assert.deepEqual([s.x, s.facing, s.signal], [45, 1, true]);
 });

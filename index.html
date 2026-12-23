@@ -19,14 +19,18 @@
   button.on { background: #354c5b; }
   #left { left: calc(20px + env(safe-area-inset-left)); }
   #right { right: calc(20px + env(safe-area-inset-right)); }
+  #signal { left: 50%; transform: translateX(-50%); }
+  #aide { position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 24px; right: 24px; margin: 0; text-align: center; line-height: 1.4; text-shadow: 0 1px 3px #0b1016, 0 0 8px #0b1016; pointer-events: none; }
   @media (any-pointer: coarse) { button { display: block; } }
   #error { position: fixed; padding: 24px; text-align: center; }
 </style>
 </head>
 <body>
-<canvas id="game" width="800" height="800" role="img" aria-label="Une silhouette sous un parapluie marche sur un pont face à une créature géante. Flèches gauche et droite pour se déplacer."></canvas>
+<canvas id="game" width="800" height="800" role="img" aria-label="Une silhouette sous un parapluie marche sur un pont face à une créature géante. Flèches gauche et droite pour se déplacer, Espace pour fermer le parapluie."></canvas>
 <button id="left" aria-label="Aller à gauche">&#9664;&#xFE0E;</button>
 <button id="right" aria-label="Aller à droite">&#9654;&#xFE0E;</button>
+<button id="signal" aria-label="Fermer le parapluie tant que le bouton est tenu"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2M3 13a9 8 0 0 1 18 0zM12 13v6a2 2 0 0 0 4 0"/></svg></button>
+<p id="aide" aria-live="polite"></p>
 <p id="error" role="alert" hidden></p>
 <script type="module" src="./main.js"></script>
 </body>

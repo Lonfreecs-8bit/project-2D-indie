@@ -1,6 +1,7 @@
-"""Planches Gemini (fond magenta) -> assets/perso.png et assets/lueur.png.
+"""Planches Gemini (fond magenta) -> assets/perso.png, assets/ferme.png et assets/lueur.png.
 python3 tools/perso.py marche.jpg idle.jpg     # marche : 3 x 2 poses ; idle : 2 x 2
-perso.png : 10 poses de 35 x 53 en ligne. lueur.png : leur contour orange, 1re ligne côté droit, 2e côté gauche."""
+perso.png : 10 poses de 35 x 53 en ligne. lueur.png : leur contour orange, 1re ligne côté droit, 2e côté gauche.
+ferme.png : les mêmes poses, parapluie fermé, puis les mêmes contours orange."""
 import sys
 from pathlib import Path
 import numpy as np
@@ -73,6 +74,19 @@ def rim(a, side):
     return out
 
 
+def fold(a):
+    """Parapluie fermé : la toile devient un fuseau le long du manche."""
+    # shortcut: fuseau dessiné par le code, à remplacer par les poses de la planche « parapluie fermé »
+    top = int(np.flatnonzero(a[..., 3].any(1))[0]); m = canopy(a); a = a.copy(); a[m] = 0
+    for i in range(34):
+        t = i / 33; x, y = 2 + 13 * t, top + 3 + 11 * t
+        r = 0 if t < .12 else 1 if t < .35 or t > .85 else 2
+        for k in range(-r, r + 1):
+            j = int(round(y + k * .75)); c = int(round(x - k * .65))
+            if a[j, c, 3] == 0 or m[j, c]: a[j, c] = (52, 70, 86, 255) if k == -r and r else (22, 32, 44, 255) if k <= 0 else (12, 17, 27, 255)
+    return a
+
+
 poses = load(sys.argv[1], 3, 2) + load(sys.argv[2], 2, 2)
 # pose 4 de la planche de marche : bras libre dessiné devant ET derrière ; on efface celui de derrière
 for y in range(26, 35): poses[3][y, :np.argmax(poses[4][y, :, 3] > 0)] = 0
@@ -82,4 +96,6 @@ for n in DROP:
 assert len({np.flatnonzero(p[..., 3].any(1))[-1] for p in poses}) == 1, "pieds à des hauteurs différentes"
 Image.fromarray(np.concatenate(poses, 1)).save(OUT / "perso.png")
 Image.fromarray(np.concatenate([np.concatenate([rim(p, s) for p in poses], 1) for s in (1, -1)])).save(OUT / "lueur.png")
-print("perso.png et lueur.png écrits")
+folded = [fold(p) for p in poses]
+Image.fromarray(np.concatenate([np.concatenate(row, 1) for row in (folded, *([rim(p, s) for p in folded] for s in (1, -1)))])).save(OUT / "ferme.png")
+print("perso.png, ferme.png et lueur.png écrits")
