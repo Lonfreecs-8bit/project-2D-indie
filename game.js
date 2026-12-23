@@ -8,7 +8,7 @@ export const start = () => ({ x: 45, facing: 1, walking: 0, idle: 0, near: false
   signal: false, clair: false, talk: { i: 0, phase: 'loin', t: 0, n: 0, errors: 0 } });
 
 // Images du GIF : 0-29 debout, 30-38 se penche, 39-71 observe, 72-78 se redresse.
-function advance(mode, frame, near) {
+export function advance(mode, frame, near) {
   switch (mode) {
     case 'repos':
       if (near && (frame === 14 || frame === 29)) return ['penche', 30];

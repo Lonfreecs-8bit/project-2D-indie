@@ -70,13 +70,13 @@ const hasard = (i) => { const v = sin(i * 127.1 + 11.7) * 43758.5453; return v -
 const PLUIE = Array.from({ length: 230 }, (_, i) => [hasard(i), hasard(i + 300), hasard(i + 600), hasard(i + 900)]);
 
 // Traduit une cinématique de l'annexe D en film. « S10.maud » reprend la couche de l'opening ; les autres noms sont des toiles peintes par decors.js.
-export function filmDe({ plans }) {
+export function filmDe({ plans }, battement = () => undefined) {
   const images = {}, chocs = [];
   for (const p of plans) {
     images[p.id] = { dedans: p.interieur, sec: p.interieur || p.sansPluie, base: 185, c: p.couches.map(({ nom, z, x, y, e }) => {
       const [planche, couche] = nom.split('.'), q = IMAGES[planche]?.c.find((k) => k.n === couche);
       const pose = x || y || e !== 1 ? { pose: [x, y, e] } : {}, prof = [1 + (.5 - z) * .4, Math.max(.4, 1 + (.5 - z) * 1.25)];
-      return q ? { ...q, i: planche.toLowerCase(), prof, ...pose } : { n: nom, i: nom, y: 0, prof, ...pose };
+      return q ? { ...q, i: planche.toLowerCase(), prof, ...pose } : { n: nom, i: nom, y: 0, prof, bat: battement(nom), ...pose };
     }) };
     if (p.choc) chocs.push([p.choc, 1.2]);
   }
@@ -110,6 +110,7 @@ export function dessiner(c, img, t, calme = false, film = OPENING) {
     }
     const dehors = !ferme;
     couches.forEach((q, rang) => {
+      if (q.bat !== undefined && !calme && (t + 3 - q.bat) % 3 > .4 && !((t + 3 - q.bat) % 3 > .7 && (t + 3 - q.bat) % 3 < 1.1)) return;   // deux coups, un silence
       const s = img[q.i ?? n.toLowerCase()], [dp, dz] = q.prof ?? PROFONDEUR[q.n], zl = zr * (z / zr) ** dz, e = zl * u;
       let lx = rx + (cx - rx) * dp, ly = ry + (cy - ry) * dp, penche = 0, souffle = 1, base = 0;
       if (!rang) [lx, ly] = dedans(zl, lx, ly);

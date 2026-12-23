@@ -1,6 +1,8 @@
 // Réseau d'abord : une mise à jour arrive sans changer de version. Hors-ligne : copie en cache.
-const CACHE = 'sous-la-brume-v12';
-const FILES = ['./', './index.html', './main.js', './game.js', './langue.js', './carnet.js', './sauvegarde.js', './opening.js', './assets/opening/opening.mp3', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './assets/poses.json', './assets/pluie.mp3', './assets/vt323.woff2', './assets/caveat.woff2',
+const CACHE = 'sous-la-brume-v13';
+const FILES = ['./', './index.html', './main.js', './game.js', './langue.js', './carnet.js', './sauvegarde.js', './opening.js', './pont.js', './monde.js', './parole.js', './menus.js', './recit.js', './decors.js', './veille.js', './commandes.js', './son.js', './textes.js',
+  ...['index', 'prologue', 'soir2', 'soir3', 'soir4', 'soir5', 'papiers', 'dechiffrements', 'cinematiques'].map((n) => `./donnees/${n}.js`), ...['ville', 'nuit', 'voix', 'crue', 'fin'].map((n) => `./assets/musique/${n}.mp3`),
+  './assets/opening/opening.mp3', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './assets/poses.json', './assets/pluie.mp3', './assets/vt323.woff2', './assets/caveat.woff2',
   ...['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur', 'note-0', 'note-1', 'note-2', 'touches', 'couverture', 'papier', 'tache', 'gravure',
     ...['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 'lueurs', 'brume-0', 'brume-1'].map((n) => `opening/${n}`)].map((n) => `./assets/${n}.png`)];
 

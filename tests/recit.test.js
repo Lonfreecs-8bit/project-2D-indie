@@ -108,7 +108,10 @@ test('conditions', () => {
   assert.ok(!vrai({ a: 'x' }, {}));
 });
 test('hors ligne : chaque fichier du jeu est dans la liste du service worker', async () => {
-  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), { readdirSync } = await import('node:fs');
-  const js = [...readdirSync(new URL('..', import.meta.url)).filter((f) => /\.(js|html|json)$/.test(f) && !['sw.js', 'package.json'].includes(f)), ...readdirSync(new URL('../donnees', import.meta.url)).map((f) => `donnees/${f}`)];
-  assert.deepEqual(js.filter((f) => !sw.includes(f)), []);
+  // on exécute la vraie liste, pour compter aussi les noms fabriqués
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), { readdirSync, existsSync } = await import('node:fs'), racine = new URL('..', import.meta.url);
+  const liste = new Set(new Function(`${sw.slice(sw.indexOf('const FILES'), sw.indexOf('self.addEventListener'))}; return FILES`)());
+  for (const f of liste) assert.ok(existsSync(new URL(f, racine)), `absent : ${f}`);
+  const tous = readdirSync(racine, { recursive: true }).filter((f) => /^(assets|donnees)\/.*\.(js|png|mp3|json|woff2)$|^[^/]+\.(js|html)$/.test(f) && f !== 'sw.js');
+  assert.deepEqual(tous.filter((f) => !liste.has(`./${f}`)), []);
 });

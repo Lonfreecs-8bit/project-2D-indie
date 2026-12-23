@@ -10,4 +10,4 @@
 | 2026-12-23 | Paul ne vient que si son message est adouci | Le lore dit que traduire juste n'est pas toujours récompensé | `VIENT` dans `recit.js` |
 | 2026-12-23 | Noms ajoutés : Octave Pons (le créancier, aussi graveur), Étienne Roux | Le lore ne les nommait pas | `donnees/` |
 | 2026-12-23 | 28 mots de homalo au lieu d'une quarantaine | Chaque mot du jeu sert à une phrase | Ajouter à `langue.js` |
-| 2026-12-23 | Relecture par deux agents, un seul tour, 28 points appliqués sur 31 | Refusés : couper la réplique « tasse propre » ailleurs, faire revenir le veilleur après deux tiroirs (seule une mauvaise liasse le fait venir), titre de Pons au soir 5 | Rapports résumés ici seulement |
+| 2026-12-23 | Relecture par deux agents, un seul tour, presque tout appliqué | Refusés : couper la réplique « tasse propre » ailleurs, faire revenir le veilleur après deux tiroirs (seule une mauvaise liasse le fait venir), titre de Pons au soir 5 | Rapports résumés ici seulement |

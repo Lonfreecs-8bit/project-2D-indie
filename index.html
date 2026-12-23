@@ -30,13 +30,14 @@
   #right { right: calc(20px + env(safe-area-inset-right)); transform: scaleX(-1); }
   #signal { left: calc(50% - var(--touche) / 2); background-position-x: 33.333%; }
   #signal.on { background-position-x: 50%; }
-  #son, #ouvrir { top: calc(8px + env(safe-area-inset-top)); bottom: auto; right: calc(8px + env(safe-area-inset-right)); width: 56px; height: 56px; opacity: .75; }
+  #son, #ouvrir, #pause { top: calc(8px + env(safe-area-inset-top)); bottom: auto; right: calc(8px + env(safe-area-inset-right)); width: 56px; height: 56px; opacity: .75; }
   #son { background-position-x: 66.667%; }
   #ouvrir { right: calc(72px + env(safe-area-inset-right)); background-position-x: 100%; }
+  #pause#pause { right: calc(136px + env(safe-area-inset-right)); background: none; color: #b0ac98; font: 30px/56px VT323, monospace; }
   #son[aria-pressed=true] { background-position-x: 83.333%; }
-  .clavier > button:not(#son, #ouvrir) { opacity: 0; pointer-events: none; }   /* on joue au clavier ; bouger le pointeur les ramène */
+  .clavier > button:is(#left, #right, #signal) { opacity: 0; pointer-events: none; }   /* on joue au clavier ; bouger le pointeur les ramène */
   button:focus-visible { outline: 3px solid #ffc35a; opacity: 1; }
-  #aide { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); max-width: min(420px, 100vw - 156px); box-sizing: border-box; margin: 0; }
+  #aide { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); max-width: min(420px, 100vw - 220px); box-sizing: border-box; margin: 0; }
   #aide { box-sizing: border-box; --t: min(var(--p), 4px); border: solid; border-width: calc(8 * var(--t)) calc(8 * var(--t)) calc(11 * var(--t)); padding: 0 6px 6px 2px; border-image: url(./assets/note-0.png) 64 64 88 fill round; color: #12181f; font-size: clamp(22px, 2.6vw, 30px); pointer-events: none; image-rendering: pixelated; }
   #aide[data-noir='1'] { border-image-source: url(./assets/note-1.png); }
   #aide[data-noir='2'] { border-image-source: url(./assets/note-2.png); }
@@ -64,7 +65,6 @@
   #dites li[hidden] { display: none; }
   #dites canvas { width: calc(var(--l) * 1.5px); height: 19.5px; }
   #fiches .raye span::before { content: 'PRENDRE'; margin-right: 10px; font: 25px/1 VT323, monospace; letter-spacing: .1em; text-decoration: line-through 3px #8a3d0e; opacity: .7; }
-  #carnet :is(#effacer, #revoir) { align-self: flex-start; min-height: 32px; font: 20px/1 VT323, monospace; opacity: .75; text-decoration: underline; }
   #plaque { position: fixed; inset: 0; box-sizing: border-box; margin: auto; padding: 14px; width: min(860px, 100vw - 24px, 138dvh - 130px); max-width: none; border: 6px solid #07080b; outline: 6px solid #34413f; background: #c4ba9a; color: #181614; text-align: center; }
   #plaque::backdrop { background: #07080be0; }
   #plaque img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
@@ -94,7 +94,6 @@
     #avis { padding: 0; }
   }
   #aide:empty { display: none; }
-  #carnet .bas { display: flex; gap: 28px; }
   /* L'opening : l'image, un sous-titre, le titre du jeu. */
   #opening { position: fixed; inset: 0; box-sizing: border-box; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #d8cdaa; overflow: hidden; touch-action: none; }
   #opening[open] { display: grid; place-items: center; }
@@ -111,15 +110,75 @@
   #debut span { display: block; margin-top: 10px; font-size: 22px; color: #8d8a7a; }
   #opening #passer { align-self: start; justify-self: end; margin: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 0; }
   #opening button[hidden] { display: none; }
+  /* Une vue à la fois : titre, pont (audiences), monde (on marche). */
+  #monde { position: fixed; inset: 0; width: 100vw; height: 100dvh; image-rendering: pixelated; display: none; }
+  body[data-vue=monde] #monde { display: block; }
+  body:not([data-vue=pont]) :is(#game, #signal, #aide), body:not(.jeu) > button { display: none; }
+  #dire { position: fixed; left: 0; right: 0; bottom: 0; box-sizing: border-box; min-height: 25dvh; padding: 18px max(24px, 50vw - 400px) calc(20px + env(safe-area-inset-bottom)); background: #070707; color: #c4ba9a; font-size: calc(clamp(24px, 2.7vw, 32px) * var(--taille, 1)); line-height: 1.12; cursor: pointer; animation: vient .25s; }
+  #dire[hidden] { display: none; }
+  body:has(#dire:not([hidden])) > button:is(#left, #right, #signal) { display: none; }
+  #dire p { margin: 0 0 6px; text-wrap: pretty; }
+  #dire .qui { color: #6b8596; font-size: .8em; }
+  #dire .geste { color: #8fa5b3; font-size: .85em; }
+  .main { font-family: Caveat, cursive; }
+  #dire .main { font-weight: 600; font-size: 1.12em; }
+  .signes canvas, .signe canvas, .lexique canvas, #appris canvas { width: calc(var(--l) * 3px); image-rendering: pixelated; }
+  .choix { display: grid; gap: 2px; justify-items: start; }
+  .choix button, #menu button, #titre button, #generique button { min-height: 44px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-bottom: 2px solid #0000; }
+  :is(.choix, #menu, #titre, #generique) button:is(:focus-visible, :hover) { outline: 0; border-bottom-color: #f59a34; color: #d8d2b0; }   /* seule touche d'orange de l'interface : l'élément choisi */
+  #agir#agir { left: 50%; transform: translateX(-50%); width: auto; height: auto; min-height: 48px; padding: 8px 18px; background: #070707; color: #c4ba9a; font: calc(26px * var(--taille, 1))/1.1 VT323, monospace; bottom: calc(28px + env(safe-area-inset-bottom)); white-space: nowrap; }
+  #agir[hidden], #panne[hidden] { display: none; }
+  #agir kbd { margin-left: 14px; color: #6b8596; font: inherit; } body:not(.clavier) #agir kbd { display: none; }
+  #but { position: fixed; top: calc(16px + env(safe-area-inset-top)); left: calc(20px + env(safe-area-inset-left)); margin: 0; max-width: 55vw; color: #c4ba9a; font-size: calc(26px * var(--taille, 1)); text-shadow: 2px 0 #070707, -2px 0 #070707, 0 2px #070707, 0 -2px #070707; opacity: 0; pointer-events: none; display: none; }
+  body[data-vue=monde] #but { display: block; } #but.passe { animation: passe 6s; }
+  @keyframes passe { 0%, 100% { opacity: 0; } 8%, 85% { opacity: 1; } }
+  @keyframes vient { from { opacity: 0; } }
+  #noir { position: fixed; inset: 0; display: grid; place-items: center; background: #070707; color: #c4ba9a; font-size: 34px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #noir.la { opacity: 1; }
+  #papier, #traduire { box-sizing: border-box; margin: auto; padding: 26px 32px 14px; width: min(720px, 100vw - 24px); max-height: calc(100dvh - 24px); overflow: auto; touch-action: pan-y; border: 0; background: #b0ac98 url(./assets/papier.png) 0 0 / 288px; image-rendering: pixelated; color: #12181f; font-size: calc(26px * var(--taille, 1)); line-height: 1.15; }
+  :is(#papier, #traduire, #menu, #generique)::backdrop { background: #070707d9; }
+  #papier h2 { margin: 0 0 14px; font-size: 1.15em; font-weight: 400; border-bottom: 2px solid #12181f; padding-bottom: 6px; }
+  #papier p { margin: 0 0 10px; } #papier .manuscrit { font: 600 1.15em/1.15 Caveat, cursive; } #papier .manuscrit h2 { font-family: VT323; font-size: 1em; }
+  .lexique p { display: grid; grid-template-columns: 110px 1fr; align-items: center; position: relative; text-transform: uppercase; } .manuscrit .lexique p { text-transform: none; }
+  .gomme span::after { content: '\00a0\00a0▒▒▒▒'; color: #73736d; opacity: .55; }
+  .tampon { display: inline-block; margin: 4px 0 8px; padding: 4px 12px; border: 3px solid #445d73; color: #293845; font: 1.05em/1 VT323, monospace; transform: rotate(-3deg); }
+  .lexique .tampon { position: absolute; left: 104px; top: 0; background: #b0ac98; }
+  #papier > button, #traduire > button { min-height: 44px; padding: 0 16px; border: 0; background: #26323e; color: #c9c5b2; font: 24px/1 VT323, monospace; }
+  #papier > button { display: block; margin: 8px 0 0 auto; }
+  #traduire > button:disabled { opacity: .4; }
+  #traduire { width: min(860px, 100vw - 24px); } #traduire p { margin: 0; }
+  #traduire-phrase { display: flex; flex-wrap: wrap; gap: 8px 26px; padding-bottom: 10px; border-bottom: 2px solid #12181f; }
+  .signe { display: inline-grid; justify-items: center; gap: 4px; position: relative; } .signe i { font: 600 26px/1 Caveat, cursive; }
+  .signe.ombre::after { content: ''; position: absolute; left: -6px; right: -6px; top: 17px; height: 6px; background: #12181f; transform: rotate(-9deg); }
+  #traduire section { display: grid; grid-template-columns: 100px 1fr; gap: 6px 16px; align-items: center; padding: 12px 0; border-bottom: 2px dotted #7a7868; }
+  #traduire section .main { font-weight: 600; } .etiquettes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+  .etiquettes button { min-height: 44px; padding: 0 14px; border: 0; background: #c9c5b2; box-shadow: 0 0 0 2px #12181f; color: #12181f; font: 600 25px/1 Caveat, cursive; }
+  .etiquettes [aria-pressed=true] { background: #12181f; color: #ffc35a; } .etiquettes :disabled { opacity: .45; text-decoration: line-through; } .etiquettes :disabled[aria-pressed=true] { opacity: 1; text-decoration: none; }
+  :is(#papier, #traduire) button:focus-visible { outline: 3px dashed #8a3d0e; outline-offset: 2px; }
+  #traduire-avis { min-height: 1.2em; padding: 12px 0; font-weight: 600; } #traduire-avis.trouve { color: #7a340a; font-size: 1.25em; }
+  #appris { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font: 600 20px/1 Caveat, cursive; } #appris li { display: flex; align-items: center; gap: 6px; } #appris canvas { width: calc(var(--l) * 1.5px); }
+  #titre { position: fixed; inset: 0; } #titre[hidden] { display: none; } #titre-image { position: absolute; width: 100%; height: 100%; }
+  #titre h1 { position: absolute; left: 7vw; top: 12dvh; margin: 0; max-width: 86vw; font-size: clamp(44px, 8.2vw, 116px); line-height: .9; font-weight: 400; letter-spacing: .02em; color: #d8cdaa; text-shadow: 3px 3px #070707; } .it { color: #ffb84a; }
+  #titre-menu { position: absolute; left: 7vw; bottom: calc(7dvh + env(safe-area-inset-bottom)); display: grid; justify-items: start; color: #c4ba9a; font-size: calc(30px * var(--taille, 1)); text-shadow: 2px 0 #070707, -2px 0 #070707, 0 2px #070707, 0 -2px #070707; }
+  #menu, #generique { box-sizing: border-box; margin: auto; width: min(620px, 100vw - 24px); max-height: 100dvh; overflow: auto; touch-action: pan-y; padding: 20px 28px; border: 0; background: none; color: #c4ba9a; font-size: calc(27px * var(--taille, 1)); } #menu::backdrop { background: #070707f0; } #generique::backdrop { background: #070707; }
+  #menu-corps { display: grid; justify-items: start; gap: 2px; } #menu h2 { margin: 0 0 12px; font-weight: 400; font-size: 1.3em; color: #6b8596; }
+  #menu label { display: grid; grid-template-columns: 1fr 1fr; align-items: center; width: 100%; min-height: 44px; } #menu input { accent-color: #6b8596; height: 32px; } #menu input:focus-visible { outline: 2px solid #f59a34; }
+  .credit { margin: 6px 0; } .credit span { display: block; color: #6b8596; font-size: .8em; } .message { margin: 10px 0; color: #6b8596; }
+  #generique h2 { font-weight: 400; font-size: clamp(40px, 7vw, 84px); line-height: .95; margin: 0 0 28px; color: #d8cdaa; }
+  #panne { position: fixed; left: 20px; bottom: 8px; margin: 0; font-size: 20px; }
+  .calme *, .calme { animation-duration: .01s !important; transition-duration: .01s !important; }
   #error { position: fixed; padding: 24px; text-align: center; }
 </style>
 </head>
 <body>
 <canvas id="game" width="800" height="800" role="img" aria-label="Une silhouette sous un parapluie marche sur un pont face à une créature géante. Flèches gauche et droite pour se déplacer, Espace pour fermer le parapluie."></canvas>
+<canvas id="monde" role="img" aria-label="Maud marche dans un décor. Flèches pour avancer, Entrée pour agir."></canvas>
 <button id="left" aria-label="Aller à gauche"></button>
 <button id="right" aria-label="Aller à droite"></button>
 <button id="signal" aria-label="Fermer le parapluie tant que le bouton est tenu"></button>
 <button id="son" aria-label="Couper le son (M)" aria-pressed="false"></button>
+<button id="pause" aria-label="Pause (Échap)">II</button>
+<button id="agir" hidden></button>
 <button id="ouvrir" aria-label="Ouvrir le carnet (C)"></button>
 <dialog id="carnet" aria-labelledby="titre">
 <section class="page">
@@ -127,7 +186,7 @@
 <p class="main">Que veut dire chaque signe ? Flèches puis Entrée, ou touche un mot.</p>
 <div id="fiches"></div>
 <ul id="dites" aria-label="Ce qu’elle a dit"></ul>
-<div class="bas"><button id="effacer">Recommencer</button><button id="revoir">Revoir l’introduction</button></div>
+<ul id="appris" aria-label="Mots appris ensuite"></ul>
 </section>
 <section class="page">
 <div class="photo"><canvas id="croquis" width="448" height="344" aria-hidden="true"></canvas></div>
@@ -150,6 +209,17 @@
 <button id="passer" hidden>Passer</button>
 </dialog>
 <p id="aide" aria-live="polite"></p>
+<p id="but" aria-live="polite"></p>
+<div id="dire" aria-live="polite" hidden></div>
+<div id="noir"></div>
+<p id="panne" role="alert" hidden>La partie ne s’enregistre pas sur cet appareil. Pause, puis Copie de secours.</p>
+<div id="titre" hidden><canvas id="titre-image" aria-hidden="true"></canvas><h1>What <span class="it">It</span><br>Meant to Say</h1><div id="titre-menu"></div></div>
+<dialog id="papier" aria-label="Papier"><div id="papier-corps"></div><button id="papier-fermer">Fermer</button></dialog>
+<dialog id="traduire" aria-label="Traduire"><div id="traduire-phrase"></div><div id="traduire-mots"></div><p id="traduire-avis" class="main" role="status"></p><button id="traduire-dire"></button></dialog>
+<dialog id="menu" aria-label="Menu"><div id="menu-corps"></div></dialog>
+<dialog id="generique" aria-label="Générique"><h2 id="generique-titre"></h2><div id="generique-corps"></div><button id="generique-fin">Fin</button></dialog>
+<input id="fichier" type="file" accept="application/json,.json" hidden>
+<p id="charge">…</p>
 <p id="error" role="alert" hidden></p>
 <script type="module" src="./main.js"></script>
 </body>

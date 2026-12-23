@@ -36,7 +36,7 @@ export const CINEMATIQUES = {
     plan(15, 22, 'Maud, toute petite au bord, a baissé son parapluie. Elle est trempée.', 'pudeur', 'zoom arrière', [1.6, 1.1], [[120, 130], [190, 112]], [c('S06.fond', .9), c('lueurIle', .8), c('S06.pont', .45), c('petite:maud', .44, 120, 81)], { effet: 'pluie' }),
   ]),
   C07: film('Le message de Colette', 'voix', [
-    plan(0, 9, 'Une femme de dos, assise, une lampe posée près d’elle. Elle recommence le même signe.', 'obstination', 'zoom avant', [1.05, 1.25], [[200, 112], [210, 120]], [c('S07.fond', .9), c('dos:colette', .5, 200, 190)], { musique: 'une corde', effet: 'vent dans l’herbe' }),
+    plan(0, 9, 'Une femme de dos, assise, une lampe posée près d’elle. Elle recommence le même signe.', 'obstination', 'zoom avant', [1.05, 1.25], [[200, 112], [210, 120]], [c('S07.fond', .9), c('dos:colette', .5, 100, 70)], { musique: 'une corde', effet: 'vent dans l’herbe' }),
     plan(9, 17, 'La lampe est toujours là. La chaise est vide.', 'absence', 'fixe', [1.25, 1.25], [[210, 120], [210, 120]], [c('S07.fond', .9), c('chaiseVide', .5)], { musique: 'silence' }),
     plan(17, 26, 'La créature, seule, redit la phrase à la pluie.', 'fidélité', 'zoom arrière', [1.3, 1.1], [[190, 88], [200, 108]], [c('S03.fond', .9), c('S03.creature', .5)], { effet: 'pluie' }),
   ]),
