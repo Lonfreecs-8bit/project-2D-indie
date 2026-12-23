@@ -23,7 +23,8 @@ python3 tools/pluie.py pluie.wav   # refait la boucle de pluie (ffmpeg)
 |---|---|
 | `game.js` | Règles : déplacement, réaction de la créature, tour de parole |
 | `langue.js` | Mots, signes, phrases, rythme des éclats |
-| `carnet.js` | Sens choisis, confirmation par trois |
+| `carnet.js` | Sens choisis, confirmation par trois, phrases en français |
+| `sauvegarde.js` | Deux emplacements vérifiés, l'un remplace l'autre s'il est abîmé |
 | `main.js` | Affichage, clavier, tactile |
 | `assets/` | Calques et planches de poses |
 | `sw.js` | Hors-ligne |

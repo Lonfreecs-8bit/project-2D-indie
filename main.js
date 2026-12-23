@@ -1,13 +1,14 @@
-import { start, step, pose, phrase } from './game.js';
-import { FORMES, MOTS, PHRASES, duree, eclat, motDit } from './langue.js';
-import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis } from './carnet.js';
+import { start, step, pose, phrase, auPilier } from './game.js';
+import { AVEU, FORMES, MOTS, PHRASES, duree, eclat, motDit } from './langue.js';
+import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis, lecture, nettoyer } from './carnet.js';
+import { charger, sauver, effacer } from './sauvegarde.js';
 
 const CELL = 4, PAD = 10, HOME = 83;   // HOME : position du personnage dans le dessin d'origine
 const W = 35, H = 53, LEFT = 66, TOP = 101;   // case d'une pose et sa place quand x = HOME
 const AXIS = 2 * LEFT + 41;                   // 2 x le milieu des pieds : le demi-tour ne la décale pas
 const ctx = document.getElementById('game').getContext('2d');
 const VISAGE = { x: 107, y: 96 };              // centre du creux du visage quand elle observe
-const input = { left: false, right: false, signal: false };
+const input = { left: false, right: false, signal: false, clair: false };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 let img, poses, state = start();
 
@@ -54,14 +55,14 @@ function geste(k, dx, tete) {
     }
   }
 }
-function mot(k, dx) {
+function mot(k, dx, clair) {
   const { x, y } = VISAGE, lit = k.phase === 'parle' && eclat(phrase(k), k.t);
   if (k.phase === 'compris') { disc(x + dx, y, 13, '#ffb84a40'); disc(x + dx, y, 11, '#ffd98066'); }
   if (!lit) return;
   disc(x + dx, y, 13, '#e8701a59'); disc(x + dx, y, 10, '#2a1408');
   ctx.fillStyle = '#ffe9a8';
-  // la pluie brouille le second éclat de keso : on ne peut pas jurer que ce n'est pas kewi
-  const pluie = lit === 'so' ? (i, j) => (i * 7 + j * 3 + Math.floor(k.t / 60) * 5) % 11 < 4 : undefined;
+  // la pluie brouille le second éclat de keso, jusqu'à ce que le joueur ait compris ce qu'il lisait
+  const pluie = lit === 'so' && !clair ? (i, j) => (i * 7 + j * 3 + Math.floor(k.t / 60) * 5) % 11 < 4 : undefined;
   tracer(ctx, FORMES[lit], x + dx - 6, y - 6, CELL, pluie);
 }
 function rayon(dx) {                          // le feu, que la toile ne cache plus, éclaire jusqu'à la créature
@@ -82,8 +83,12 @@ function draw(s) {
   layer('ruine', shift(2));
   sprite('creature', s.frame, shift(4));
   if (s.mode === 'observe' && s.talk.phase === 'parle' && motDit(phrase(s.talk), s.talk.t) === 'na') sprite('claire', s.frame, shift(4));
-  if (s.mode === 'observe') mot(s.talk, shift(4));
+  if (s.mode === 'observe') mot(s.talk, shift(4), s.clair);
   layer('sol', shift(6));
+  const eclairee = s.signal && auPilier(s);   // la plaque du pilier
+  for (const [x, y, l, h, c] of [[40, 127, 7, 7, '#07080b'], [41, 128, 5, 5, eclairee ? '#ffe9a8' : '#34413f'], [42, 131, 3, 1, eclairee ? '#8a3d0e' : '#1b2322'], [41, 128, 1, 1, eclairee ? '#ffc35a' : '#5d6f68']]) {
+    ctx.fillStyle = c; ctx.fillRect((x + shift(6)) * CELL, y * CELL, l * CELL, h * CELL);
+  }
   sprite('flaque', s.frame, shift(6));
   sprite('feu', s.light, shift(6));
   if (s.signal) rayon(shift(6));
@@ -106,7 +111,14 @@ function draw(s) {
 }
 
 // Carnet. Page de gauche : les signes. Page de droite : le croquis du signe choisi et les mots possibles.
-const $ = (id) => document.getElementById(id), carnet = $('carnet'), choix = { ...IMPRIMES }, vus = new Set(Object.keys(IMPRIMES)), fiches = {}, etiquettes = {};
+const $ = (id) => document.getElementById(id), carnet = $('carnet'), plaque = $('plaque'), fiches = {}, etiquettes = {};
+const essai = new URLSearchParams(location.search).has('test');
+const store = (() => { try { return localStorage; } catch { return null; } })();   // navigation privée stricte : on joue sans sauvegarde
+const reprise = nettoyer(store && !essai ? charger(store) : null, PHRASES.length - 1);
+const choix = reprise.choix, vus = new Set(reprise.vus);
+let gravure = reprise.gravure, enregistre = '';
+state.talk.i = reprise.i;
+const fige = (m) => (m in IMPRIMES && !(m === 'keso' && gravure)) || confirmes(choix).includes(m);
 let actif = 'keso';
 function mots(noms, encre) {
   const syllabes = noms.map((n) => MOTS[n]), c = document.createElement('canvas');
@@ -125,36 +137,54 @@ function bouton(parent, action) {
 for (const m of Object.keys(NOTES)) {
   const b = fiches[m] = bouton($('fiches'), () => { actif = m; relire(); });
   b.append(mots([m], '#12181f'), document.createElement('span'));
-  b.classList.toggle('imprime', m in IMPRIMES);
 }
 for (const s of SENS) {
   const b = etiquettes[s] = bouton($('mots'), () => { choix[actif] = choix[actif] === s ? '' : s; relire(); if (b.disabled) fiches[actif].focus(); });   // garder les flèches actives
   b.textContent = s;
 }
-const phraseAveu = PHRASES.at(-1);
-$('aveu').prepend(mots(phraseAveu, '#8a3d0e'));
+const dites = PHRASES.map((p, i) => {          // ce qu'elle a dit, à partir de sa première vraie question
+  if (i < 2) return null;
+  const li = document.createElement('li');
+  li.append(mots(p, '#8a3d0e'), document.createElement('span'));
+  $('dites').append(li);
+  return li;
+});
 function relire() {
-  const surs = confirmes(choix), fige = actif in IMPRIMES || surs.includes(actif);
+  const surs = confirmes(choix), note = actif === 'keso' && gravure ? 'Le même signe, sous la gravure.' : NOTES[actif];
+  input.clair = choix.keso === 'porter';
   for (const [m, b] of Object.entries(fiches)) {
     b.hidden = !vus.has(m);
     b.lastChild.textContent = choix[m] || '?';
     b.classList.toggle('sur', surs.includes(m));
+    b.classList.toggle('imprime', m in IMPRIMES && choix[m] === IMPRIMES[m]);
+    b.classList.toggle('raye', m === 'keso' && choix[m] !== IMPRIMES[m]);
     b.setAttribute('aria-pressed', m === actif);
     b.setAttribute('aria-label', `${choix[m] || 'Signe sans mot'}. ${NOTES[m]}`);
   }
   for (const [s, b] of Object.entries(etiquettes)) {
-    b.disabled = fige || surs.some((m) => choix[m] === s);
+    b.disabled = fige(actif) || surs.some((m) => choix[m] === s);
     b.setAttribute('aria-pressed', choix[actif] === s);
   }
-  $('mots').hidden = actif in IMPRIMES;
-  $('note').textContent = NOTES[actif];
+  $('mots').hidden = actif in IMPRIMES && fige(actif);
+  $('note').textContent = note;
   $('avis').textContent = avis(choix);
-  $('aveu').hidden = !vus.has('sira');
-  $('lu').textContent = aveuLu(choix) ? '« J’ai pris des gens. » Un aveu. La mairie voudra l’écrire au procès-verbal.' : phraseAveu.map((m) => choix[m] || '…').join(' · ');
+  const { i, phase } = state.talk;
+  dites.forEach((li, n) => {
+    if (!li) return;
+    li.hidden = !(n < i || (n === AVEU && vus.has('sira')) || (n === i && phase === 'fini'));
+    li.lastChild.textContent = lecture(n, PHRASES[n], choix);
+  });
 }
 // Le croquis rejoue la vraie scène, avec le seul mot choisi. Dessiné avant l'image du jeu, qui le recouvre aussitôt.
 const croquis = $('croquis').getContext('2d');
 function dessinerCroquis(maintenant) {
+  if (actif === 'keso' && gravure) {
+    croquis.globalCompositeOperation = 'source-over';
+    croquis.fillStyle = '#c4ba9a';
+    croquis.fillRect(0, 0, 448, 344);
+    croquis.drawImage(img.gravure, 0, 32, 448, 280);
+    return;
+  }
   const seul = [actif];
   draw({ ...start(), x: 78, mode: 'observe', near: true, frame: 45, idle: 10, talk: { mots: seul, phase: 'parle', t: maintenant % (duree(seul) + 500) } });
   croquis.globalCompositeOperation = 'source-over';
@@ -163,16 +193,31 @@ function dessinerCroquis(maintenant) {
   croquis.fillStyle = '#c9a56a';
   croquis.fillRect(0, 0, 448, 344);
 }
+let entendu = 0;
 function entendre({ i, phase }) {
-  const dites = PHRASES.slice(0, phase === 'fini' || phase === 'ecoute' ? i + 1 : i).flat();
-  if (dites.every((m) => vus.has(m))) return;
-  for (const m of dites) vus.add(m);
+  const n = phase === 'fini' || phase === 'ecoute' ? i + 1 : i;
+  if (n === entendu) return;
+  entendu = n;
+  for (const m of PHRASES.slice(0, n).flat()) vus.add(m);
   relire();
 }
+function enregistrer() {
+  const partie = { i: state.talk.i, choix, vus: [...vus], gravure }, texte = JSON.stringify(partie);
+  if (texte === enregistre || !store) return;
+  enregistre = texte; depuis = performance.now();
+  try { sauver(store, partie); } catch (err) { console.error('Sauvegarde impossible', err); }
+}
+$('effacer').addEventListener('click', () => {
+  if ($('effacer').textContent !== 'Tout effacer ?') { $('effacer').textContent = 'Tout effacer ?'; return; }
+  effacer(store ?? { removeItem() {} });
+  location.reload();
+});
 function ouvrir() {
+  if (plaque.open) return plaque.close();
   if (carnet.open) return carnet.close();
   release();
-  actif = Object.keys(NOTES).find((m) => vus.has(m) && !(m in IMPRIMES) && !confirmes(choix).includes(m)) ?? actif;
+  $('effacer').textContent = 'Recommencer';
+  actif = Object.keys(NOTES).find((m) => vus.has(m) && !fige(m)) ?? actif;
   relire();
   carnet.showModal();
   fiches[actif].focus();
@@ -190,16 +235,25 @@ carnet.addEventListener('keydown', (e) => {
   b.focus();
   if (vertical) b.click();
 });
-carnet.addEventListener('close', () => document.activeElement?.blur());   // sinon Espace rouvrirait le carnet
+for (const d of [carnet, plaque]) d.addEventListener('close', () => document.activeElement?.blur());   // sinon Espace rouvrirait le carnet
 $('ouvrir').addEventListener('click', ouvrir);
 $('fermer').addEventListener('click', ouvrir);
+$('refermer').addEventListener('click', ouvrir);
+$('signature').append(mots(['keso'], '#181614'));
 addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'c' && !e.repeat && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ouvrir(); } });
 relire();
 
 const aide = document.getElementById('aide');
-function conseil({ i, phase, errors }) {
-  if (aveuLu(choix)) return '« J’ai pris des gens. » Fin de l’essai du jour 2. Son de pluie : bmccoy2, Freesound, CC BY 4.0.';
-  if (phase === 'fini') return 'Qu’a-t-elle dit ? Ouvre ton carnet (C). Un coup de parapluie, et elle répète.';
+let depuis = performance.now();                // dernier progrès : les coups de pouce n'arrivent qu'après deux minutes sans avancer
+function conseil(s) {
+  const { i, phase, errors } = s.talk, bloque = performance.now() - depuis > 120000;
+  if (i > AVEU) return phase === 'fini' ? `${lecture(i, phrase(s.talk), choix)} Fin du prototype. Son de pluie : bmccoy2, Freesound, CC BY 4.0.` : '';
+  if (aveuLu(choix) && !gravure) {
+    if (auPilier(s)) return 'Une plaque, sur le pilier. Trop sombre pour lire.';
+    return bloque ? 'Quelque chose brille sur le premier pilier.' : phase === 'fini' ? 'Un aveu. Pourtant, elle se penche si doucement.' : '';
+  }
+  if (gravure) return bloque && !input.clair ? 'Ce signe, sous la gravure. Je l’ai déjà vu.' : '';
+  if (phase === 'fini') return 'Qu’a-t-elle dit ? (C : carnet)';
   if (phase === 'loin') return i ? '' : 'Approche-toi d’elle.';
   if (errors) return 'Rends-lui autant d’éclats qu’elle t’en donne.';
   return phase === 'ecoute' && !i ? 'Réponds-lui : ferme et rouvre ton parapluie (Espace ou le bouton parapluie).' : '';
@@ -209,7 +263,7 @@ const KEYS = { Space: 'signal', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'ri
 const buttons = { left: document.getElementById('left'), right: document.getElementById('right'), signal: document.getElementById('signal') };
 const set = (side, on) => { input[side] = on; buttons[side].classList.toggle('on', on); };
 const release = () => { set('left', false); set('right', false); set('signal', false); };
-addEventListener('keydown', (e) => { if (!carnet.open && KEYS[e.code] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); document.body.classList.add('clavier'); set(KEYS[e.code], true); } });
+addEventListener('keydown', (e) => { if (!carnet.open && !plaque.open && KEYS[e.code] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); document.body.classList.add('clavier'); set(KEYS[e.code], true); } });
 addEventListener('keyup', (e) => { if (KEYS[e.code]) set(KEYS[e.code], false); else if (e.key === 'Meta') release(); });
 for (const type of ['pointermove', 'pointerdown']) addEventListener(type, () => document.body.classList.remove('clavier'));
 addEventListener('blur', release);
@@ -241,11 +295,11 @@ async function pluie() {
 function couper() { muet = !muet; son.setAttribute('aria-pressed', muet); regler(); }
 for (const type of ['keydown', 'pointerup']) addEventListener(type, pluie);
 document.addEventListener('visibilitychange', regler);
-addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'm' && !carnet.open && !e.repeat && !e.metaKey && !e.ctrlKey) couper(); });
+addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'm' && !e.repeat && !e.metaKey && !e.ctrlKey) couper(); });
 son.addEventListener('click', () => { couper(); son.blur(); });   // sinon Espace recouperait le son
 
 try {
-  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur', 'note-1', 'note-2'];
+  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur', 'note-1', 'note-2', 'gravure'];
   const res = await fetch('./assets/poses.json');
   if (!res.ok) throw new Error('Fichier introuvable : poses.json');
   poses = await res.json();
@@ -259,20 +313,25 @@ try {
   img.claire = claire; poses.claire = poses.creature;
   let last = performance.now();
   const loop = (now) => {
+    const tenu = state.signal;
     state = step(state, input, Math.max(0, now - last)); last = now;
+    // la plaque s'ouvre quand le parapluie se rouvre : on l'a d'abord vue s'éclairer
+    if (tenu && !state.signal && auPilier(state) && aveuLu(choix) && !carnet.open) { gravure = true; relire(); release(); plaque.showModal(); }
     entendre(state.talk);
+    enregistrer();
     if (carnet.open) dessinerCroquis(now);
     draw(state);
-    const texte = conseil(state.talk);
+    const texte = conseil(state);
     if (aide.textContent !== texte) aide.textContent = texte;
     aide.dataset.noir = Math.min(2, state.talk.errors);   // plus elle est mal comprise, plus la note noircit
     requestAnimationFrame(loop);
   };
-  if (new URLSearchParams(location.search).has('test')) Object.assign(window, { draw, start });
+  if (essai) Object.assign(window, { draw, start });
   else requestAnimationFrame(loop);
 } catch (err) {
   const p = document.getElementById('error');
   p.textContent = `Le jeu n’a pas pu se charger. ${err.message}. Recharge la page.`;
   p.hidden = false;
 }
+navigator.storage?.persist?.().catch(console.error);   // demande au navigateur de ne pas effacer la partie
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error);

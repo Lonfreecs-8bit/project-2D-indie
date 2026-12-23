@@ -1,11 +1,11 @@
 // Règles du jeu, sans affichage. Unités : cellules de la grille 200 x 200 et millisecondes.
-import { ECHANGES, PHRASES, duree, eclats } from './langue.js';
+import { AVEU, ECHANGES, PHRASES, duree, eclats } from './langue.js';
 
 export const MIN_X = 30, MAX_X = 88, FRAME_MS = 70;
 const SPEED = 24, NEAR = 68, FAR = 60;   // deux seuils : la créature n'hésite pas à la limite
 
 export const start = () => ({ x: 45, facing: 1, walking: 0, idle: 0, near: false, mode: 'repos', frame: 0, t: 0, light: 0,
-  signal: false, talk: { i: 0, phase: 'loin', t: 0, n: 0, errors: 0 } });
+  signal: false, clair: false, talk: { i: 0, phase: 'loin', t: 0, n: 0, errors: 0 } });
 
 // Images du GIF : 0-29 debout, 30-38 se penche, 39-71 observe, 72-78 se redresse.
 function advance(mode, frame, near) {
@@ -28,7 +28,7 @@ function advance(mode, frame, near) {
 export const phrase = (talk) => talk.mots ?? PHRASES[talk.i];   // mots : le croquis du carnet n'en montre qu'un
 
 // Tour de parole : loin → parle → ecoute → compris → parle… → fini. n : éclats rendus par Maud. Après les échanges, elle parle sans attendre d'écho.
-function converse(k, there, signal, rise, dt) {
+function converse(k, there, signal, rise, clair, dt) {
   if (!there) return { ...k, phase: 'loin', t: 0, n: 0 };
   const t = k.t + dt, to = (phase, more) => ({ ...k, phase, t: 0, n: 0, ...more });
   switch (k.phase) {
@@ -36,6 +36,7 @@ function converse(k, there, signal, rise, dt) {
     case 'parle':
       if (t < duree(phrase(k))) return { ...k, t };
       if (k.i < ECHANGES.length) return to('ecoute');
+      if (k.i === AVEU && !clair) return to('fini');              // elle attend d'être comprise
       return k.i < PHRASES.length - 1 ? to('compris', { i: k.i + 1 }) : to('fini');
     case 'ecoute':
       if (rise) return { ...k, t: 0, n: k.n + 1 };
@@ -48,6 +49,9 @@ function converse(k, there, signal, rise, dt) {
   }
 }
 
+// Au pilier gravé, la lumière du feu ne passe que si Maud ferme son parapluie.
+export const auPilier = (s) => s.x >= 50 && s.x < FAR;
+
 export function step(s, input, dtMs) {
   const dt = Math.min(dtMs, 100);
   const signal = !!input.signal;            // parapluie fermé : le feu passe. Maud s'arrête et fait face pour parler
@@ -59,10 +63,11 @@ export function step(s, input, dtMs) {
     [mode, frame] = advance(mode, frame, near);
     light = (light + 1) % 79;
   }
-  const talk = converse(s.talk, near && mode === 'observe', signal, signal && !s.signal, dt);
+  const clair = !!input.clair;              // le joueur a écrit « porter » : la pluie ne brouille plus le mot
+  const talk = converse(s.talk, near && mode === 'observe', signal, signal && !s.signal, clair, dt);
   // walking : cellules parcourues depuis le dernier arrêt ; idle : ms sans bouger
   const moved = Math.abs(x - s.x);
-  return { x, facing: signal ? 1 : dir || s.facing, walking: moved ? s.walking + moved : 0, idle: moved ? 0 : s.idle + dt, near, mode, frame, t, light, signal, talk };
+  return { x, facing: signal ? 1 : dir || s.facing, walking: moved ? s.walking + moved : 0, idle: moved ? 0 : s.idle + dt, near, mode, frame, t, light, signal, clair, talk };
 }
 
 // Pose du personnage : 0 à 5 marche, 6 à 9 idle.

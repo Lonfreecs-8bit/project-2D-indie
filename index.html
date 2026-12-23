@@ -55,12 +55,22 @@
   #carnet button[hidden] { display: none; }
   #carnet :focus-visible { outline: 3px dashed #8a3d0e; outline-offset: 0; }
   #fiches button { display: grid; grid-template-columns: 96px 1fr; align-items: center; width: 100%; min-height: 50px; padding: 0 10px; border-bottom: 2px dotted #7a7868; text-align: left; }
-  #fiches canvas, #aveu canvas { width: calc(var(--l) * 3px); height: 39px; }
+  #fiches canvas { width: calc(var(--l) * 3px); height: 39px; }
   #fiches [aria-pressed=true] { background: #12181f1f; box-shadow: inset 6px 0 #8a3d0e; }
   #fiches .sur span { color: #8a3d0e; }
   #fiches .imprime span { font: 25px/1 VT323, monospace; letter-spacing: .1em; text-transform: uppercase; }
-  #aveu { display: grid; gap: 6px; margin-top: auto; }
-  #aveu[hidden] { display: none; }
+  #dites { display: grid; gap: 4px; margin: auto 0 0; padding: 0; list-style: none; }
+  #dites li { display: grid; grid-template-columns: 124px 1fr; align-items: center; gap: 12px; font: 600 24px/1 Caveat, cursive; }
+  #dites li[hidden] { display: none; }
+  #dites canvas { width: calc(var(--l) * 1.5px); height: 19.5px; }
+  #fiches .raye span::before { content: 'PRENDRE'; margin-right: 10px; font: 25px/1 VT323, monospace; letter-spacing: .1em; text-decoration: line-through 3px #8a3d0e; opacity: .7; }
+  #carnet #effacer { align-self: flex-start; min-height: 32px; font: 20px/1 VT323, monospace; opacity: .75; text-decoration: underline; }
+  #plaque { position: fixed; inset: 0; box-sizing: border-box; margin: auto; padding: 14px; width: min(860px, 100vw - 24px, 138dvh - 130px); max-width: none; border: 6px solid #07080b; outline: 6px solid #34413f; background: #c4ba9a; color: #181614; text-align: center; }
+  #plaque::backdrop { background: #07080be0; }
+  #plaque img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  #signature { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 26px; padding: 12px 0 2px; font: 27px/1 VT323, monospace; letter-spacing: .14em; }
+  #signature canvas { width: calc(var(--l) * 2px); height: 26px; }
+  #plaque button { min-height: 44px; margin-top: 4px; padding: 0 16px; border: 0; background: none; color: inherit; font: 24px/1 VT323, monospace; text-decoration: underline; }
   .photo { position: relative; align-self: center; width: min(100%, 330px); flex: none; padding: 9px 9px 12px; box-sizing: border-box; background: #c9c5b2; box-shadow: 0 0 0 3px #12181f, 6px 6px 0 #12181f40; transform: rotate(-1.2deg); }
   .photo::before, .photo::after { content: ''; position: absolute; top: -10px; width: 66px; height: 21px; background: #d8d2b0b8; box-shadow: inset 0 0 0 3px #8f8b7466; }
   .photo::before { left: -18px; transform: rotate(-24deg); } .photo::after { right: -18px; transform: rotate(22deg); }
@@ -98,7 +108,8 @@
 <h1 id="titre">Carnet de Maud</h1>
 <p class="main">Que veut dire chaque signe ? Flèches puis Entrée, ou touche un mot.</p>
 <div id="fiches"></div>
-<div id="aveu" hidden><p id="lu" class="main" role="status"></p></div>
+<ul id="dites" aria-label="Ce qu’elle a dit"></ul>
+<button id="effacer">Recommencer</button>
 </section>
 <section class="page">
 <div class="photo"><canvas id="croquis" width="448" height="344" aria-hidden="true"></canvas></div>
@@ -107,6 +118,11 @@
 <p id="avis" class="main" role="status"></p>
 <button id="fermer">Fermer (C)</button>
 </section>
+</dialog>
+<dialog id="plaque" aria-label="Gravure du pilier">
+<img src="./assets/gravure.png" width="640" height="400" alt="Une gravure ancienne. Une créature immense traverse la rivière. Des hommes, des femmes et des enfants, avec leurs valises, se tiennent debout sur son dos.">
+<div id="signature"><span>LE BAC DE SAINTE-ONDÉE.</span></div>
+<button id="refermer">Fermer</button>
 </dialog>
 <p id="aide" aria-live="polite"></p>
 <p id="error" role="alert" hidden></p>

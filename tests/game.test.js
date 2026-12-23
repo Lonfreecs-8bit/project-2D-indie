@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { start, step, pose, phrase, MIN_X, MAX_X } from '../game.js';
-import { MOTS, FORMES, ECHANGES, PHRASES, eclat, motDit, eclats, duree } from '../langue.js';
-import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis } from '../carnet.js';
+import { start, step, pose, phrase, auPilier, MIN_X, MAX_X } from '../game.js';
+import { AVEU, MOTS, FORMES, ECHANGES, PHRASES, eclat, motDit, eclats, duree } from '../langue.js';
+import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis, lecture, nettoyer } from '../carnet.js';
+import { charger, sauver, effacer } from '../sauvegarde.js';
 
 const R = { left: false, right: true }, L = { left: true, right: false }, NONE = { left: false, right: false };
 const run = (s, input, ms, each = () => {}) => { for (let t = 0; t < ms; t += 10) { s = step(s, input, 10); each(s); } return s; };
@@ -93,7 +94,11 @@ test('bonnes réponses : l’échange va jusqu’au bout', () => {
   s = until(s, 'fini');
   assert.equal(phrase(s.talk).at(-1), 'keso');
   s = until(run(s, S, 100), 'fini');         // un signal : elle répète l'aveu
-  assert.equal(s.talk.i, PHRASES.length - 1);
+  assert.equal(s.talk.i, AVEU);
+  // comprise, elle va plus loin ; mal comprise, elle répète
+  s = until(run(s, { ...S, clair: true }, 100), 'parle');
+  for (let t = 0; t < 12000; t += 10) s = step(s, { ...NONE, clair: true }, 10);
+  assert.deepEqual([s.talk.i, s.talk.phase], [PHRASES.length - 1, 'fini']);
 });
 test('trop ou pas assez d’éclats : elle répète la même phrase', () => {
   for (const n of [1, 3]) {
@@ -115,7 +120,7 @@ test('parapluie fermé : Maud s’arrête et fait face', () => {
   assert.deepEqual([s.x, s.facing, s.signal], [45, 1, true]);
 });
 test('le geste montré est celui du mot en cours', () => {
-  const p = PHRASES.at(-1), seen = [];
+  const p = PHRASES[AVEU], seen = [];
   for (let t = 0; t < duree(p); t += 10) if (seen.at(-1) !== motDit(p, t)) seen.push(motDit(p, t));
   assert.deepEqual(seen, p);
 });
@@ -138,5 +143,39 @@ test('carnet : l’avis signale une erreur sans dire laquelle', () => {
   assert.match(avis({ na: 'moi', su: 'toi', shuru: 'prendre' }), /au moins une erreur/);
   assert.match(avis({ na: 'moi', su: 'toi', sira: 'gens' }), /séché\.$/);
   assert.match(avis({ na: 'moi', su: 'toi', sira: 'gens', shuru: 'prendre' }), /dernier est faux/);
-  assert.match(avis({ na: 'moi', su: 'toi', sira: 'gens', shuru: 'entendre' }), /quatre/);
+  assert.match(avis({ na: 'moi', su: 'toi', sira: 'gens', shuru: 'entendre' }), /^Quatre/);
+});
+test('le pilier se lit entre le départ et la créature, jamais au départ', () => {
+  assert.ok(!auPilier(start()) && auPilier({ x: 55 }) && !auPilier({ x: 60 }));
+});
+test('même phrase, sens nouveau quand keso devient porter', () => {
+  const surs = { na: 'moi', su: 'toi', sira: 'gens' }, p = PHRASES[AVEU];
+  assert.equal(lecture(AVEU, p, { ...surs, keso: 'prendre' }), '« J’ai pris des gens. »');
+  assert.equal(lecture(AVEU, p, { ...surs, keso: 'porter' }), '« J’ai porté des gens. »');
+  assert.equal(lecture(AVEU, p, { na: 'moi', keso: 'prendre' }), 'moi · … · prendre');
+  assert.equal(lecture(AVEU, p, { ...surs, keso: 'eau' }), 'moi · gens · eau');
+});
+const memoire = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), m }; };
+test('sauvegarde : la dernière partie revient, et un emplacement abîmé est remplacé par l’autre', () => {
+  const s = memoire();
+  assert.equal(charger(s), null);
+  for (const i of [1, 2, 3]) sauver(s, { i });
+  assert.deepEqual(charger(s), { i: 3 });
+  const [recente] = [...s.m].sort((a, b) => JSON.parse(b[1]).n - JSON.parse(a[1]).n)[0];
+  for (const abime of ['', '{"n":9', s.m.get(recente).replace('i\\":3', 'i\\":4')]) {
+    const t = memoire(); for (const [k, v] of s.m) t.setItem(k, v);
+    t.setItem(recente, abime);
+    assert.deepEqual(charger(t), { i: 2 }, abime);
+    sauver(t, { i: 5 });
+    assert.deepEqual(charger(t), { i: 5 });
+  }
+  effacer(s); assert.equal(charger(s), null);
+});
+test('sauvegarde : une partie étrange donne toujours une partie jouable', () => {
+  for (const p of [null, 3, {}, { i: 99, choix: { na: 'x', keso: 'porter' }, vus: 4 }, { i: -1.5, vus: ['zz', 'na'] }]) {
+    const r = nettoyer(p, 5);
+    assert.ok(r.i >= 0 && r.i <= 5 && r.vus.includes('keso') && !r.vus.includes('zz'));
+    assert.equal(r.choix.keso, 'prendre', 'pas de correction sans la gravure');
+    assert.equal(r.choix.na, undefined);
+  }
 });

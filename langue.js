@@ -23,8 +23,10 @@ export const FORMES = Object.fromEntries(['na', 'su', 'si', 'ra', 'shu', 'ru', '
 export const MOTS = { na: ['na'], su: ['su'], sira: ['si', 'ra'], shuru: ['shu', 'ru'], keso: ['ke', 'so'], kewi: ['ke', 'wi'] };
 
 // Trois échanges : entendre ; moi, entendre ; toi, moi, entendre. Puis elle dit : je t'entends. Puis l'aveu : j'ai porté des gens.
+// La dernière reprend les signes de la question, mais ce n'en est plus une : tu m'entends.
 export const ECHANGES = [['shuru'], ['na', 'shuru'], ['su', 'na', 'shuru']];
-export const PHRASES = [...ECHANGES, ['na', 'su', 'shuru'], ['na', 'sira', 'keso']];
+export const PHRASES = [...ECHANGES, ['na', 'su', 'shuru'], ['na', 'sira', 'keso'], ['su', 'na', 'shuru']];
+export const AVEU = 4;
 
 const ON = 520, OFF = 260, MOT = 420;   // moins de 3 éclats par seconde : sans risque pour les personnes photosensibles
 export const eclats = (phrase) => phrase.flatMap((m) => MOTS[m]).length;
