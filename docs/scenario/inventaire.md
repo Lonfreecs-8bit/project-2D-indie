@@ -7,7 +7,7 @@ Fabriqué par `tools/inventaire.mjs` à partir des données du jeu. Tailles en c
 | Lieu | Quand | Taille | Ce qu’on réutilise | Qui |
 |---|---|---|---|---|
 | `pont` | Prologue, Soir 1, Soir 2 | 200 × 145 | Tout : c’est le prototype | Fait |
-| `place` | Prologue | 330 × 145 | Le fond de l’opening (S10) | Provisoire fait par code, puis Gemini et Rayan |
+| `place` | Prologue | 330 × 145 | Le fond de l’opening (S10) | Fait |
 | `bureau` | Prologue, Soir 1, Soir 3 | 230 × 145 | Une seule pièce pour les trois soirs | Provisoire fait par code, puis Gemini et Rayan |
 | `chambre` | Prologue, Soir 1, Soir 2, Soir 3 | 215 × 145 | Une seule pièce, la fenêtre change | Provisoire fait par code, puis Gemini et Rayan |
 | `quai` | Soir 1 | 420 × 145 | Le fond de l’opening (S09) | Provisoire fait par code, puis Gemini et Rayan |
@@ -45,7 +45,6 @@ Maud et la créature sont faites. Les autres sont des silhouettes provisoires.
 | Objet | Quand | Réemploi | Qui le fait |
 |---|---|---|---|
 | `affiche` | Prologue, Soir 2, Soir 3 | Sert 4 fois | Provisoire, `decors.js` |
-| `porte` | Prologue, Soir 1, Soir 2, Soir 3, Soir 4, Soir 5 | Sert 12 fois | Provisoire, `decors.js` |
 | `cadres` | Prologue, Soir 4 | Sert 2 fois | Provisoire, `decors.js` |
 | `bureau` | Prologue, Soir 1, Soir 3 | Sert 3 fois | Provisoire, `decors.js` |
 | `valise` | Prologue, Épilogue | Sert 2 fois | Provisoire, `decors.js` |
@@ -57,6 +56,7 @@ Maud et la créature sont faites. Les autres sont des silhouettes provisoires.
 | `caisse` | Soir 1, Soir 3 | Sert 2 fois | Provisoire, `decors.js` |
 | `botte` | Soir 1, Soir 4 | Sert 2 fois | Provisoire, `decors.js` |
 | `chaises` | Soir 1 |  | Provisoire, `decors.js` |
+| `porte` | Soir 1, Soir 2, Soir 3, Soir 4, Soir 5 | Sert 11 fois | Provisoire, `decors.js` |
 | `tampons` | Soir 1, Soir 3 | Sert 2 fois | Provisoire, `decors.js` |
 | `stele` | Soir 2, Épilogue | Sert 2 fois | Provisoire, `decors.js` |
 | `gerbe` | Soir 2 |  | Provisoire, `decors.js` |

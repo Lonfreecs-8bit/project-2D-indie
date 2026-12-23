@@ -14,10 +14,10 @@ const VITESSE = 32, PORTEE = 20, borne = (v, a, b) => Math.min(b, Math.max(a, v)
 let bord = 14, lieu = null, scene = null, ici = '', partie = null, x = 0, sens = 1, marche = 0, repos = 0, actif = false, avant = 0, cible = null, choisir = null, garde = null, bete = null, pas = 0, vw = 258, vh = 145, cam = 0, leve = 0;
 
 async function fond(nom) {
-  if (!fonds[nom]) { const i = new Image(); i.src = `./assets/opening/${nom}.png`; await i.decode(); fonds[nom] = i; }
+  if (!fonds[nom]) { const i = new Image(); i.src = `./assets/${nom.includes('-') ? 'decors' : 'opening'}/${nom}.png`; await i.decode(); fonds[nom] = i; }
   return fonds[nom];
 }
-const FONDS = { place: ['s10'], memorial: ['s10', 's07'], rue: ['s10'], quai: ['s09'], quaiFoule: ['s09', 's02'], epilogue: ['s10'], pontLarge: ['s10'], pontNuit: ['s05'], pontCrue: ['s09'], travee: ['s06'] };
+const FONDS = { place: ['s1-place'], memorial: ['s10', 's07'], rue: ['s10'], quai: ['s09'], quaiFoule: ['s09', 's02'], epilogue: ['s10'], pontLarge: ['s10'], pontNuit: ['s05'], pontCrue: ['s09'], travee: ['s06'] };
 function cadrer() {
   const r = innerWidth / innerHeight;
   vh = r >= 1.2 ? HAUT : Math.round(borne(170 / r, HAUT, 290)); vw = Math.round(vh * r);
@@ -89,7 +89,7 @@ function dessiner(now, la, creature) {
   c.imageSmoothingEnabled = false; c.setTransform(1, 0, 0, 1, 0, 0);
   c.fillStyle = lieu.haut ?? '#374c5a'; c.fillRect(0, 0, vw, vh);
   c.translate(0, dy);
-  if (dy > 0 && !lieu.dedans) c.drawImage(lieu.ciel, -Math.round(cx * .15), -lieu.ciel.height);   // en portrait, le ciel continue
+  if (dy > 0 && !lieu.dedans) c.drawImage(lieu.ciel, -Math.round(cx * (lieu.dessine ? 1 : .15)), -lieu.ciel.height);   // en portrait, le ciel continue
   const plan = (o) => {
     if (o.dessin && o.dessin !== 'creature') objet(c, o.dessin, o.x - cx, { ...img, ...fonds }, scene, now, partie.d);
     if (o.qui) figure(c, o.qui, o.x - cx + (o.dessin ? 26 : 0), SOL, now + o.x * 7, 1, x > o.x ? 1 : -1);

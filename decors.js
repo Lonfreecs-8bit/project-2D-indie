@@ -89,8 +89,10 @@ function vitre(c, x, y, w = 34, h = 40) {
 
 // prof : part du déplacement de la caméra (0 : immobile, 1 : le sol, plus : devant).
 const dehors = (img, planche, dy, extra) => (s) => ({ couches: [[fond(img, planche, dy, 700), .25], ...extra(s)] });
+// Un décor dessiné par Rayan, déjà ramené à la grille : une seule couche, qui suit le sol.
+const dessin = (im) => { const c = toile(im.width, HAUT); c.drawImage(im, 0, 0); return { dessine: true, couches: [[c.canvas, 1]] }; };
 const LIEUX = (img, s) => ({
-  place: () => dehors(img, 's10', 24, () => [[facades(s.largeur, 3, 52), .6], [paves(s.largeur), 1]])(s),
+  place: () => dessin(img['s1-place']),
   memorial: () => dehors(img, 's10', 30, () => [[paves(s.largeur), 1]])(s),
   rue: () => dehors(img, 's10', 24, () => [[facades(s.largeur, 21, 74), 1], [paves(s.largeur), 1]])(s),
   quai: () => dehors(img, 's09', 42, () => [[paves(s.largeur), 1]])(s),
@@ -135,6 +137,8 @@ function obstacles(s) {                              // les cachettes : devant M
   } else { rects(c, x - 12, SOL, [[0, -40, 24, 40, N2], [0, -40, 24, 2, S2], [3, -34, 18, 12, N1], [-2, -4, 28, 4, N1]]); }
   return c.canvas;
 }
+// Au-dessus d'un décor dessiné : ses murs et son ciel montent tout droit.
+const prolonger = (im) => { const c = toile(im.width, 160); c.imageSmoothingEnabled = false; c.drawImage(im, 0, 0, im.width, 1, 0, 0, im.width, 160); return c.canvas; };
 // Le ciel au-dessus du dessin, pour les écrans en hauteur : un aplat de la même couleur, quelques nuages plats, un bord irrégulier.
 function ciel(fond) {
   const c = toile(700, 160), p = fond.getContext('2d').getImageData(0, 0, fond.width, 1).data, n = {};
@@ -145,7 +149,7 @@ function ciel(fond) {
 }
 export function construire(img, scene) {
   const l = LIEUX(img, scene)[scene.lieu]();
-  return { ...l, ciel: l.dedans ? null : ciel(l.couches[0][0]), couches: l.couches.map(([t, prof]) => ({ toile: t, prof })), haut: l.dedans ? N0 : null };
+  return { ...l, ciel: l.dedans ? null : (l.dessine ? prolonger : ciel)(l.couches[0][0]), couches: l.couches.map(([t, prof]) => ({ toile: t, prof })), haut: l.dedans ? N0 : null };
 }
 
 // Objets : des rectangles, posés au sol (y = 0) à la place de l'objet.

@@ -40,7 +40,7 @@ Sert : prologue, soir 5 et place du soir 2. Fichier : `s1-place.png`.
 }
 ```
 
-Puis : `python3 tools/ramener.py s1-place.png assets/decors/s1-place.png 330x145`
+Puis : `python3 tools/ramener.py s1-place.png assets/decors/s1-place.png 330x145 --monter=7`
 
 ### 2. Bureau du maire
 

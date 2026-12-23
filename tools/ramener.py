@@ -1,7 +1,8 @@
 """Ramène une image générée sur la grille et dans la palette du jeu :
-  python3 tools/ramener.py entree.png sortie.png LARGEURxHAUTEUR [--orange] [--perso]
+  python3 tools/ramener.py entree.png sortie.png LARGEURxHAUTEUR [--orange] [--perso] [--monter=N]
   python3 tools/ramener.py --test
 --orange : autorise l'orange (créature, feux du pont, reflets). --perso : le fond magenta #FF00FF devient transparent.
+--monter=N : remonte le dessin de N cases et prolonge le sol, pour que Maud (pieds à la case 122) marche dessus.
 Chaque case prend la médiane de son cœur (les bords flous sont ignorés), puis la couleur la plus proche en Lab. Aucun tramage."""
 import sys
 import numpy as np
@@ -38,6 +39,11 @@ def ramener(im, w, h, orange=False, perso=False):
     return Image.fromarray(np.dstack([res, alpha]).astype("uint8"), "RGBA")
 
 
+def monter(im, n):
+    a = np.asarray(im)
+    return Image.fromarray(np.vstack([a[n:], np.repeat(a[-1:], n, 0)]))
+
+
 def test():                                  # une image connue, agrandie et abîmée, doit revenir identique
     rng = np.random.default_rng(4); pal = rgb(FROIDES + " " + CHAUDES); vrai = pal[rng.integers(0, len(pal), (30, 40))]
     gros = np.asarray(Image.fromarray(vrai.astype("uint8")).resize((400, 300), Image.NEAREST), float) + rng.normal(0, 3, (300, 400, 3))
@@ -46,11 +52,12 @@ def test():                                  # une image connue, agrandie et ab�
     froid = np.asarray(ramener(Image.new("RGB", (80, 60), "#f59a34"), 8, 6))[0, 0, :3]
     assert "%02x%02x%02x" % tuple(froid) in FROIDES
     assert np.asarray(ramener(Image.new("RGB", (80, 60), "#ff00ff"), 8, 6, perso=True))[..., 3].max() == 0
-    print("outil d'image : 3 vérifications passées")
+    assert monter(Image.new("RGB", (4, 9)), 3).size == (4, 9)
+    print("outil d'image : 4 vérifications passées")
 
 
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     if "--test" in sys.argv: test()
     elif len(a) != 3: sys.exit(__doc__)
-    else: ramener(Image.open(a[0]), *map(int, a[2].split("x")), "--orange" in sys.argv, "--perso" in sys.argv).save(a[1]); print("écrit :", a[1])
+    else: monter(ramener(Image.open(a[0]), *map(int, a[2].split("x")), "--orange" in sys.argv, "--perso" in sys.argv), next((int(x[9:]) for x in sys.argv if x.startswith("--monter=")), 0)).save(a[1], optimize=True); print("écrit :", a[1])
