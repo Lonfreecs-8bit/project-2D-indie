@@ -83,7 +83,7 @@ function draw(s) {
 
 const aide = document.getElementById('aide');
 function conseil({ i, phase, errors }) {
-  if (phase === 'fini') return 'Elle sait que tu l’entends. Fin de l’essai du jour 1.';
+  if (phase === 'fini') return 'Elle sait que tu l’entends. Fin de l’essai du jour 1. Son de pluie : bmccoy2, Freesound, CC BY 4.0.';
   if (phase === 'loin') return i ? '' : 'Approche-toi d’elle.';
   if (errors) return 'Rends-lui autant d’éclats qu’elle t’en donne.';
   return phase === 'ecoute' && !i ? 'Réponds-lui : ferme et rouvre ton parapluie (Espace ou le bouton du milieu).' : '';
@@ -103,6 +103,29 @@ for (const side of Object.keys(buttons)) {
   b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.releasePointerCapture?.(e.pointerId); set(side, true); });
   for (const type of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(type, () => set(side, false));
 }
+
+// Pluie : le navigateur n'autorise le son qu'après un geste. Le jeu continue sans elle si elle manque.
+const son = document.getElementById('son');
+let audio, muet = false;
+const regler = () => (muet || document.hidden ? audio?.suspend() : audio?.resume())?.catch(console.error);
+async function pluie() {
+  if (audio) { if (audio.state !== 'running') regler(); return; }
+  audio = new AudioContext();
+  regler();
+  try {
+    const res = await fetch('./assets/pluie.mp3');
+    if (!res.ok) throw new Error('Son introuvable : pluie.mp3');
+    const volume = new GainNode(audio, { gain: .5 });
+    const boucle = new AudioBufferSourceNode(audio, { buffer: await audio.decodeAudioData(await res.arrayBuffer()), loop: true, loopStart: .2, loopEnd: 24.2 });
+    boucle.connect(volume).connect(audio.destination);
+    boucle.start(0, .2);
+  } catch (err) { console.error(err); }
+}
+function couper() { muet = !muet; son.setAttribute('aria-pressed', muet); regler(); }
+for (const type of ['keydown', 'pointerup']) addEventListener(type, pluie);
+document.addEventListener('visibilitychange', regler);
+addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'm' && !e.repeat && !e.metaKey && !e.ctrlKey) couper(); });
+son.addEventListener('click', () => { couper(); son.blur(); });   // sinon Espace recouperait le son
 
 try {
   const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur'];

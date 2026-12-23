@@ -2,7 +2,7 @@
 
 Petit jeu 2,5D en pixel art : approche-toi, la créature se penche vers toi. Éloigne-toi, elle se redresse. Elle parle en éclats de lumière ; réponds-lui en fermant et rouvrant ton parapluie.
 
-**Jouer :** flèches gauche et droite, ou Q et D ; Espace pour le parapluie. Sur écran tactile, les trois boutons.
+**Jouer :** flèches gauche et droite, ou Q et D ; Espace pour le parapluie, M pour le son. Sur écran tactile, les trois boutons.
 
 **Installer sur iPad :** ouvrir la page dans Safari, puis Partager → Sur l'écran d'accueil. Le jeu marche ensuite hors-ligne.
 
@@ -15,6 +15,7 @@ python3 -m http.server     # puis http://localhost:8000
 npm test                   # règles du jeu
 python3 tools/extract.py creature.gif   # refait les calques (Pillow, NumPy, SciPy)
 python3 tools/perso.py marche.jpg idle.jpg   # refait le personnage et sa lueur
+python3 tools/pluie.py pluie.wav   # refait la boucle de pluie (ffmpeg)
 ```
 
 | Fichier | Rôle |
@@ -30,3 +31,5 @@ Un fichier ajouté au jeu doit aussi être ajouté à la liste `FILES` de `sw.js
 ## Droits
 
 © 2026 @fedofeed_pixel. Tous droits réservés : code et images. Voir `LICENSE`.
+
+Exception, le son de pluie `assets/pluie.mp3` : [RainFallsonUmbrellaMcCoy.WAV](https://freesound.org/s/128524/) de bmccoy2 (Freesound), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), raccourci, mis en boucle et baissé.

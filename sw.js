@@ -1,6 +1,6 @@
 // Réseau d'abord : une mise à jour arrive sans changer de version. Hors-ligne : copie en cache.
-const CACHE = 'sous-la-brume-v4';
-const FILES = ['./', './index.html', './main.js', './game.js', './langue.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './assets/poses.json',
+const CACHE = 'sous-la-brume-v5';
+const FILES = ['./', './index.html', './main.js', './game.js', './langue.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './assets/poses.json', './assets/pluie.mp3',
   ...['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur'].map((n) => `./assets/${n}.png`)];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
