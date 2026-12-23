@@ -30,8 +30,8 @@ writeFileSync(new URL(`${nom}.html`, dossier), `<!DOCTYPE html>
 <h1>Images Gemini, ${nom.replace('-', ' ')}</h1>
 <p>${objets.length} images. Une seule conversation Gemini pour toutes.</p>
 <h2>D’abord, une seule fois</h2>
-<section><h3>Les deux images à joindre</h3><p class="info">Appui long sur chaque image, puis « Enregistrer ».</p><img src="${image('reference-style.png')}" alt="Le style du jeu"><img src="${image('reference-maud.png')}" alt="Maud, planche de poses"></section>
-<section><h3>Le message de départ</h3><p class="info">Colle-le avec les deux images. Gemini répond « prêt ».</p>${bloc(cite(partie(2)))}</section>
+<section><h3>Les trois images à joindre</h3><p class="info">Appui long sur chaque image, puis « Enregistrer ».</p><img src="${image('reference-style.png')}" alt="Le style du jeu"><img src="${image('reference-maud.png')}" alt="Maud, planche de poses"><img src="${image('reference-decor.png')}" alt="La richesse de décor voulue"></section>
+<section><h3>Le message de départ</h3><p class="info">Colle-le avec les trois images. Gemini répond « prêt ».</p>${bloc(cite(partie(2)))}</section>
 <h2>Ensuite, une image à la fois</h2>
 ${objets.map((o, i) => `<section><h3>${i + 1}. ${html(o.nom)}</h3><p class="info">Sert : ${html(o.sert)}</p><p>Format <b>${o.format}</b>, nom du fichier <b>${o.fichier}</b></p>${bloc(o.texte)}</section>`).join('\n')}
 <h2>Si l’image ne va pas</h2>

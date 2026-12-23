@@ -1,6 +1,6 @@
 # Charte
 
-**Beaucoup de noir, peu de détails, une seule lumière.**
+**De grandes formes sombres, une matière discrète, une seule lumière qui se pose sur les choses.**
 
 ## Palette
 
@@ -41,10 +41,18 @@
 4. Laisser un tiers de l'écran vide.
 5. Donner un mouvement à ce qui vit : pluie, eau, souffle, lumière.
 
+## Décors, demandé par Rayan le 23 décembre 2026
+
+1. **Lumière :** croisillons, halo en paliers, tache au sol, trait clair sur les arêtes.
+2. **Matière :** les murs aussi travaillés que le sol.
+3. **Profondeur :** portes et fenêtres en creux. Aucune façade qui forme un visage.
+4. **Ancrage :** soubassement, salissures, ombre de contact. Un ton par plan.
+5. **Vie et air :** quelques objets, un plan intermédiaire, de la brume jusqu'au sol.
+
 ## À éviter
 
 1. De l'orange pour décorer.
-2. Des traits ou des textures à l'intérieur des silhouettes.
+2. Une matière qui attire l'œil : un seul ton d'écart sur les murs, par petits paquets.
 3. Un cadre, un badge, une icône, un coin arrondi.
 4. Un dégradé lisse, un flou, un tramage.
 5. Un texte qui explique ce que l'image montre déjà.

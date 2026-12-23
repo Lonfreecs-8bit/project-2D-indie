@@ -22,3 +22,4 @@
 | 2026-12-23 | Les prompts d'images ont une page à boutons « Copier » | Le Markdown se lit mal sur iPad | `tools/gemini.mjs`, à relancer après chaque changement du `.md` |
 | 2026-12-23 | Première image de la place refusée : Maud y est trois fois plus haute que la porte. Gardée pour un fond lointain | Les prompts ne donnaient pas d'échelle, elle est ajoutée aux cinq décors | `docs/gemini/recues/s1-place.jpg` |
 | 2026-12-23 | Place de la mairie : premier décor de Rayan dans le jeu. Porte et affiche déplacées pour coller au dessin | Deuxième version, échelle juste | `docs/gemini/recues/s1-place-2.jpg` |
+| 2026-12-23 | Décors plus riches : lumière, matière, profondeur, ancrage, brume. La règle « rien à l'intérieur des silhouettes » disparaît | Demandé par Rayan après la place de la mairie. L'introduction a déjà cette richesse | `docs/da/charte.md`, `docs/gemini/soir-1.md` |
