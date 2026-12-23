@@ -1,5 +1,5 @@
 // Réseau d'abord : une mise à jour arrive sans changer de version. Hors-ligne : copie en cache.
-const CACHE = 'sous-la-brume-v9';
+const CACHE = 'sous-la-brume-v10';
 const FILES = ['./', './index.html', './main.js', './game.js', './langue.js', './carnet.js', './sauvegarde.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './assets/poses.json', './assets/pluie.mp3', './assets/vt323.woff2', './assets/caveat.woff2',
   ...['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur', 'note-0', 'note-1', 'note-2', 'touches', 'couverture', 'papier', 'tache', 'gravure'].map((n) => `./assets/${n}.png`)];
 

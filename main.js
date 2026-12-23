@@ -65,6 +65,19 @@ function mot(k, dx, clair) {
   const pluie = lit === 'so' && !clair ? (i, j) => (i * 7 + j * 3 + Math.floor(k.t / 60) * 5) % 11 < 4 : undefined;
   tracer(ctx, FORMES[lit], x + dx - 6, y - 6, CELL, pluie);
 }
+// Après l'aveu, elle éclaire le pilier toutes les 6 s, sans un mot. 0 : éteint, 1 : plein éclat.
+function designe(s) {
+  if (gravure || !aveuLu(choix) || s.talk.i !== AVEU || s.talk.phase !== 'fini') return 0;
+  const t = (performance.now() - depuis) % 6000 - 700;
+  return Math.max(0, Math.min(1, t / 400, (2200 - t) / 400));
+}
+function regard(force, dx) {                  // de son visage à la plaque
+  for (let x = VISAGE.x - 8; x > 44; x--) {
+    const p = (VISAGE.x - x) / (VISAGE.x - 44), h = 7 - Math.round(3 * p);
+    ctx.fillStyle = `rgba(255, 190, 90, ${(.36 * force).toFixed(2)})`;
+    ctx.fillRect((x + dx) * CELL, (Math.round(VISAGE.y + 34 * p) - h) * CELL, CELL, 2 * h * CELL);
+  }
+}
 function rayon(dx) {                          // le feu, que la toile ne cache plus, éclaire jusqu'à la créature
   for (let x = 30; x < VISAGE.x; x++) {
     const h = 3 + Math.round((x - 30) / 7);
@@ -85,9 +98,17 @@ function draw(s) {
   if (s.mode === 'observe' && s.talk.phase === 'parle' && motDit(phrase(s.talk), s.talk.t) === 'na') sprite('claire', s.frame, shift(4));
   if (s.mode === 'observe') mot(s.talk, shift(4), s.clair);
   layer('sol', shift(6));
-  const eclairee = s.signal && auPilier(s);   // la plaque du pilier
+  const force = designe(s);
+  if (force) regard(force, shift(6));
+  const eclairee = (s.signal && auPilier(s)) || force > .5;   // la plaque du pilier
   for (const [x, y, l, h, c] of [[40, 127, 7, 7, '#07080b'], [41, 128, 5, 5, eclairee ? '#ffe9a8' : '#34413f'], [42, 131, 3, 1, eclairee ? '#8a3d0e' : '#1b2322'], [41, 128, 1, 1, eclairee ? '#ffc35a' : '#5d6f68']]) {
     ctx.fillStyle = c; ctx.fillRect((x + shift(6)) * CELL, y * CELL, l * CELL, h * CELL);
+  }
+  const eclat = Math.floor(performance.now() / 70) % 40;       // reflet orange qui glisse dessus, toutes les 3 s
+  if (!eclairee && !gravure && aveuLu(choix) && eclat < 6) {
+    ctx.fillStyle = '#ffb04a';
+    for (let j = 0; j < 5; j++) if (eclat - j >= 0 && eclat - j < 5) ctx.fillRect((41 + eclat - j + shift(6)) * CELL, (128 + j) * CELL, CELL, CELL);
+    ctx.fillRect((41 + eclat - 1 + shift(6)) * CELL, 126 * CELL, CELL, CELL);
   }
   sprite('flaque', s.frame, shift(6));
   sprite('feu', s.light, shift(6));
@@ -182,7 +203,7 @@ function dessinerCroquis(maintenant) {
     croquis.globalCompositeOperation = 'source-over';
     croquis.fillStyle = '#c4ba9a';
     croquis.fillRect(0, 0, 448, 344);
-    croquis.drawImage(img.gravure, 0, 32, 448, 280);
+    croquis.drawImage(img.gravure, 0, 24, 448, 295);
     return;
   }
   const seul = [actif];
@@ -250,7 +271,7 @@ function conseil(s) {
   if (i > AVEU) return phase === 'fini' ? `${lecture(i, phrase(s.talk), choix)} Fin du prototype. Son de pluie : bmccoy2, Freesound, CC BY 4.0.` : '';
   if (aveuLu(choix) && !gravure) {
     if (auPilier(s)) return 'Une plaque, sur le pilier. Trop sombre pour lire.';
-    return bloque ? 'Quelque chose brille sur le premier pilier.' : phase === 'fini' ? 'Un aveu. Pourtant, elle se penche si doucement.' : '';
+    return bloque ? 'Quelque chose brille sur le premier pilier.' : phase === 'fini' ? 'Un aveu. Alors pourquoi éclaire-t-elle ce pilier ?' : '';
   }
   if (gravure) return bloque && !input.clair ? 'Ce signe, sous la gravure. Je l’ai déjà vu.' : '';
   if (phase === 'fini') return 'Qu’a-t-elle dit ? (C : carnet)';

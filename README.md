@@ -16,6 +16,7 @@ npm test                   # règles du jeu
 python3 tools/extract.py creature.gif   # refait les calques (Pillow, NumPy, SciPy)
 python3 tools/perso.py marche.jpg idle.jpg   # refait le personnage et sa lueur
 python3 tools/interface.py   # refait le cadre de la note et les touches
+python3 tools/gravure.py gemini.jpg   # refait la gravure du pilier
 python3 tools/pluie.py pluie.wav   # refait la boucle de pluie (ffmpeg)
 ```
 

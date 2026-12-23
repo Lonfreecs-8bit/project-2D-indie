@@ -1,12 +1,10 @@
-"""Cadre de la note et touches -> assets/note-0.png à note-2.png, couverture.png, papier.png, tache.png, gravure.png et touches.png (Pillow, NumPy, SciPy).
+"""Cadre de la note et touches -> assets/note-0.png à note-2.png, couverture.png, papier.png, tache.png et touches.png (Pillow).
 python3 tools/interface.py
 note-N.png : cadre de 32 x 32, bords de 8 (11 en bas, avec les coulures). Plus la créature est mal comprise, plus le noir gagne.
 touches.png : 7 touches de 16 x 16 : gauche, gauche tenue, parapluie ouvert, fermé, son, son coupé, carnet."""
 import random
 from pathlib import Path
-import numpy as np
-from PIL import Image, ImageDraw
-from scipy.ndimage import binary_dilation, binary_erosion, gaussian_filter
+from PIL import Image
 
 OUT = Path(__file__).parent.parent / "assets"
 NOIR, FER, FER_CLAIR, FER_SOMBRE = (7, 8, 11), (38, 50, 62), (75, 99, 116), (22, 30, 39)
@@ -105,68 +103,6 @@ def tache():
     return im
 
 
-def voyageur(d, x, bas, n):
-    """Un voyageur, les pieds en (x, bas). Adultes de 46 pixels, enfants de 28."""
-    enfant = n % 3 == 1; k = .84 if enfant else 1.35 - .07 * (n % 2); p = lambda i, j: (x + i * k, bas - j * k)
-    d.ellipse([*p(-3, 34), *p(3, 27)], fill=1); d.line([p(0, 28), p(0, 23)], fill=1, width=3)
-    if n % 3 == 2: d.polygon([p(-3.6, 25), p(3.6, 25), p(2.6, 18), p(7.5, 6), p(-7.5, 6), p(-2.6, 18)], fill=1)                  # robe
-    else: d.polygon([p(-4.6, 25), p(4.6, 25), p(4.6, 10), p(-4.6, 10)], fill=1)                    # manteau
-    for i in (-3.4, 3.4): d.line([p(i, 12), p(i * 1.25, 0)], fill=1, width=3 if not enfant else 2)
-    if n % 4 == 0: d.line([p(-7, 32.5), p(7, 32.5)], fill=1, width=2); d.rectangle([*p(-3.4, 38), *p(3.4, 32)], fill=1)
-    if n % 3 == 0: d.line([p(5, 24), p(10, 13)], fill=1, width=2); d.rectangle([*p(6, 13), *p(16, 4)], fill=1)   # valise
-    if enfant: d.line([p(-4, 23), p(-17, 27)], fill=1, width=2)                                 # donne la main
-
-
-def gravure():
-    """Gravure du pilier, 640 x 400 : des gens traversent la rivière debout sur son dos. Aucun bateau.
-    Une image en tons de gris, puis des lignes dont l'épaisseur suit l'ombre, comme sur un bois gravé."""
-    L, H, EAU = 640, 400, 142; r = np.random.default_rng(5)
-    y, x = np.mgrid[:H, :L] / 2.0                                                  # dessin pensé en 320 x 200
-    bruit = lambda n, m: gaussian_filter(r.standard_normal((H, L)), (2 * n, 2 * m), mode="wrap")
-    norme = lambda a: (a - a.min()) / (a.max() - a.min())
-    ton = .3 + .55 * norme(bruit(5, 26)) - .16 * y / EAU                          # nuages ; 0 = papier, 1 = encre
-    ton -= .5 * np.exp(-((x - 84) ** 2 / 2600 + (y - 58) ** 2 / 1500))             # sa lumière éclaire la brume
-    for x0, large, haut in ((0, 74, 34), (40, 40, 15), (320, 66, 38), (270, 42, 16)):   # collines des deux rives
-        crete = EAU - haut * np.exp(-((x - x0) / large * 1.6) ** 2) - 3 * norme(bruit(1, 3))
-        ton = np.where((y > crete) & (y < EAU), .5 + .35 * norme(bruit(2, 3)) + .2 * (y < crete + 1.5), ton)
-    for x0, l, h in ((8, 13, 26), (24, 10, 18), (37, 12, 23), (282, 11, 19), (297, 14, 29)):   # maisons
-        m = (abs(x - x0 - l / 2) < l / 2) & (y > EAU - h) & (y < EAU)
-        toit = (y > EAU - h - 7 + abs(x - x0 - l / 2) * 1.1) & (y <= EAU - h) & (abs(x - x0 - l / 2) < l / 2 + 1.5)
-        ton = np.where(m, .22 + .45 * (x > x0 + l * .6), np.where(toit, .9, ton))
-        ton = np.where(m & ((x - x0 - 1) % 4 < 1.6) & ((y - EAU + h - 2) % 7 < 3), 1.1, ton)
-    vagues = norme(bruit(1.1, 7))
-    eau = .5 + .3 * (y - EAU) / (H / 2 - EAU) + .8 * (vagues - .5)
-    eau -= .8 * np.exp(-((x - 84 - 5 * np.sin(y / 3)) / (14 + np.maximum(y - EAU, 0) * .35)) ** 2) * (vagues > .4)   # reflet de son visage
-    ton = np.where(y >= EAU, eau, ton)
-
-    bete = np.array(Image.open(OUT / "creature.png").convert("RGBA").crop((15 * 117, 0, 16 * 117, 127))).astype(float)
-    u, v = x - 66, y + 96
-    v = v - np.where(u >= 190, np.maximum(u - 190, 0) ** 1.55 / 5, 0)              # le dos redescend dans l'eau
-    dedans = (u >= 0) & (u < 234) & (v >= 0) & (v < 254)
-    vu = bete[np.clip(v / 2, 0, 126).astype(int), np.clip(u / 2, 0, 116).astype(int)]
-    feu = dedans & (vu[..., 3] > 128) & (vu[..., 0] > 170)
-    corps = gaussian_filter((dedans & (vu[..., 3] > 128)).astype(float), 1.6) > .5   # arrondit les marches du dessin d'origine
-    corps |= feu; corps &= y < EAU + 2 + 7 * vagues
-    dos = np.where(corps.any(0), corps.argmax(0), H)
-    creux = np.exp(-(((x - 104) / 24) ** 2 + ((y - 62) / 30) ** 2))                # la capuche s'ouvre sur la lumière
-    lisere = np.clip(1 - (y - dos / 2) / 16, 0, 1) * np.clip((x - 112) / 22, 0, 1)                                 # le ciel accroche l'échine
-    ton = np.where(corps, .93 - .42 * lisere + .1 * np.sin(x / 9 + y / 6) - .2 * creux, ton)
-    dessin = Image.new("1", (L, H)); d = ImageDraw.Draw(dessin)
-    for n, x0 in enumerate(range(268, 502, 28)): voyageur(d, x0, int(dos[x0 - 4:x0 + 5].max()) + 2, n)
-    encre = np.array(dessin)
-    halo = binary_dilation(encre, iterations=2) & ~encre & ~corps
-    bord_corps = corps & ~binary_erosion(corps, iterations=2)
-
-    onde = np.where(y >= EAU, 1.8 * np.sin(x / 11 + y / 5) + 6 * vagues, np.where(corps, 26 * np.sin(x / 58) + x * .12, 1.2 * np.sin(x / 23)))
-    trait = (((2 * y + onde) % 5) / 5 < np.clip(ton, 0, 1)) | encre | bord_corps
-    trait &= ~halo & ~feu
-    a = np.where(trait[..., None], (24, 22, 20), (196, 186, 154)).astype(np.uint8)
-    a[feu] = (238, 218, 158)
-    cx, cy = np.mgrid[:H, :L][::-1]; bord = np.minimum(np.minimum(cx, L - 1 - cx), np.minimum(cy, H - 1 - cy))
-    a[bord < 12] = (196, 186, 154); a[(bord >= 10) & (bord < 12) | (bord == 6)] = (24, 22, 20)
-    return Image.fromarray(a)
-
-
 # Safari lisse les images des cadres : on les agrandit 8 fois pour que les pixels restent nets.
 def cadre(im, nom): im.resize((im.width * 8, im.height * 8), Image.NEAREST).save(OUT / nom)
 
@@ -175,7 +111,6 @@ for i in range(3): cadre(note(i), f"note-{i}.png")
 cadre(couverture(), "couverture.png")
 papier().save(OUT / "papier.png")
 tache().save(OUT / "tache.png")
-gravure().save(OUT / "gravure.png")
 t = Image.new("RGBA", (112, 16))
 for i, k in enumerate([touche(FLECHE, 0), touche(FLECHE, 1), touche(OUVERT, 0), touche(FERME, 1), touche(SON, 0, False), touche(MUET, 0, False), touche(CARNET, 0, False)]): t.paste(k, (16 * i, 0))
 t.save(OUT / "touches.png")
