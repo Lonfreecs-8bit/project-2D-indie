@@ -20,3 +20,4 @@
 | 2026-12-23 | Les points de `a-trancher.md` sont tranchés par délégation de Rayan, sauf jouer et mettre en ligne | Il l'a demandé. La mise en ligne touche le jeu public : elle attend un oui clair | Rouvrir le point dans `a-trancher.md` |
 | 2026-12-23 | Un prototype déjà fini reprend à l'aveu, avec « prendre » | Sinon « porter » était connu dès le soir 1 | `ouvrir` dans `recit.js` |
 | 2026-12-23 | Les prompts d'images ont une page à boutons « Copier » | Le Markdown se lit mal sur iPad | `tools/gemini.mjs`, à relancer après chaque changement du `.md` |
+| 2026-12-23 | Première image de la place refusée : Maud y est trois fois plus haute que la porte. Gardée pour un fond lointain | Les prompts ne donnaient pas d'échelle, elle est ajoutée aux cinq décors | `docs/gemini/recues/s1-place.jpg` |

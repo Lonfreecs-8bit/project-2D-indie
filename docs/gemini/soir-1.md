@@ -27,10 +27,13 @@ Sert : prologue, soir 5 et place du soir 2. Fichier : `s1-place.png`.
 
 ```json
 {
-  "idee": "Une place vide sous la pluie. La mairie est plus haute que les autres maisons.",
-  "camera": "De face, à hauteur d'homme, très large, format 330:145",
+  "idee": "Une place vide sous la pluie. La mairie est si haute qu'elle sort du cadre.",
+  "camera": "De face, à hauteur d'homme, proche des murs, format 330:145",
+  "echelle": "Un adulte debout fait un gros tiers de la hauteur de l'image. La porte mesure presque la moitié de la hauteur de l'image. La façade est coupée en haut : on ne voit pas son toit",
+  "sol": "Une bande sombre et plate, le sixième du bas de l'image",
+  "contraste": "Les murs derrière les personnages sont en #212b33 ou #293845, jamais noirs : les personnages, eux, sont noirs",
   "premier_plan": "Des pavés mouillés, une bande sombre en bas, 23 cases",
-  "sujet": "Une façade municipale noire, une seule porte, deux fenêtres allumées couleur papier",
+  "sujet": "Le bas de la façade de la mairie, à droite, avec une seule grande porte et deux fenêtres allumées couleur papier. À gauche, le bas de deux maisons fermées",
   "fond": "Toits et clocher perdus dans la brume, trois tons de bleu",
   "lumiere": "Grise, par derrière. Aucun orange",
   "interdits": "texte, logo, dégradé lisse, flou, contour intérieur, orange, passants, voitures"
@@ -49,6 +52,9 @@ Sert : prologue, soirs 1 et 3. Fichier : `s1-bureau.png`.
 {
   "idee": "Un bureau où rien ne dépasse, sauf l'eau derrière la vitre.",
   "camera": "Mur du fond de face, format 230:145",
+  "echelle": "Un adulte debout fait un gros tiers de la hauteur de l'image. Le bureau arrive au quart de la hauteur de l'image, la fenêtre monte presque au plafond",
+  "sol": "Une bande sombre et plate, le sixième du bas de l'image",
+  "contraste": "Les murs derrière les personnages sont en #212b33 ou #293845, jamais noirs : les personnages, eux, sont noirs",
   "premier_plan": "Un parquet noir",
   "sujet": "Un long bureau noir à droite du centre, une haute fenêtre à petits carreaux au milieu, trois cadres au mur",
   "fond": "La pluie et la ville derrière la vitre",
@@ -69,6 +75,9 @@ Sert : tous les soirs. Fichier : `s1-chambre.png`.
 {
   "idee": "Une chambre louée au mois. On y dort, on n'y habite pas.",
   "camera": "Mur du fond de face, format 215:145",
+  "echelle": "Un adulte debout fait un gros tiers de la hauteur de l'image. La table arrive au quart de la hauteur de l'image",
+  "sol": "Une bande sombre et plate, le sixième du bas de l'image",
+  "contraste": "Les murs derrière les personnages sont en #212b33 ou #293845, jamais noirs : les personnages, eux, sont noirs",
   "premier_plan": "Un plancher noir",
   "sujet": "Une table étroite, une fenêtre à droite d'où l'on voit le pont",
   "fond": "Le pont rompu, minuscule, dans la vitre. Laisser vide la place du feu, le jeu le dessine",
@@ -89,6 +98,9 @@ Sert : soirs 1, 2, 3 et 5. Fichier : `s1-loge.png`.
 {
   "idee": "Une cabane de planches où quelqu'un attend depuis dix-neuf ans.",
   "camera": "Mur du fond de face, format 240:145",
+  "echelle": "Un adulte debout fait un gros tiers de la hauteur de l'image. La fenêtre est à hauteur de visage, au milieu de l'image",
+  "sol": "Une bande sombre et plate, le sixième du bas de l'image",
+  "contraste": "Les murs derrière les personnages sont en #212b33 ou #293845, jamais noirs : les personnages, eux, sont noirs",
   "premier_plan": "Un sol de bois mouillé",
   "sujet": "Des planches verticales, une fenêtre carrée au centre, une étagère vide à gauche",
   "fond": "Le fleuve derrière la vitre",
@@ -109,6 +121,9 @@ Sert : soir 1. Fichier : `s1-quai.png`.
 {
   "idee": "Le fleuve est plus haut que la rue ne le voudrait.",
   "camera": "De côté, à hauteur d'homme, format 420:145",
+  "echelle": "Un adulte debout fait un gros tiers de la hauteur de l'image. La porte de la loge mesure presque la moitié de la hauteur de l'image, son toit sort du cadre",
+  "sol": "Une bande sombre et plate, le sixième du bas de l'image",
+  "contraste": "Les murs derrière les personnages sont en #212b33 ou #293845, jamais noirs : les personnages, eux, sont noirs",
   "premier_plan": "Un quai de pierre, presque noir",
   "sujet": "Une échelle de crue graduée contre le mur, la loge en bois à droite",
   "fond": "L'eau large, l'autre rive à peine visible, sans lumière",
@@ -197,6 +212,7 @@ Puis : `python3 tools/ramener.py p-basile.png assets/decors/p-basile.png 140x53 
 
 ## 5. Corrections prêtes à coller
 
+- **Trop loin, trop petit :** « La caméra est trop loin. Garde le même style et les mêmes couleurs, mais rapproche-toi : un adulte debout doit faire un gros tiers de la hauteur de l'image, et une porte presque la moitié. »
 - **Trop lisse :** « Trop lisse. Refais avec de gros pixels carrés visibles et des aplats francs, sans aucun dégradé. »
 - **Trop de détails :** « Trop de détails. Retire tout ce qui est à l'intérieur des silhouettes. Garde seulement les contours et une source de lumière. »
 - **Orange partout :** « Il y a de l'orange. Remplace-le par du bleu #6b8596 ou du papier #c4ba9a. »
