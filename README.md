@@ -15,6 +15,7 @@ python3 -m http.server     # puis http://localhost:8000
 npm test                   # règles du jeu
 python3 tools/extract.py creature.gif   # refait les calques (Pillow, NumPy, SciPy)
 python3 tools/perso.py marche.jpg idle.jpg   # refait le personnage et sa lueur
+python3 tools/interface.py   # refait le cadre de la note et les touches
 python3 tools/pluie.py pluie.wav   # refait la boucle de pluie (ffmpeg)
 ```
 
@@ -32,4 +33,4 @@ Un fichier ajouté au jeu doit aussi être ajouté à la liste `FILES` de `sw.js
 
 © 2026 @fedofeed_pixel. Tous droits réservés : code et images. Voir `LICENSE`.
 
-Exception, le son de pluie `assets/pluie.mp3` : [RainFallsonUmbrellaMcCoy.WAV](https://freesound.org/s/128524/) de bmccoy2 (Freesound), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), raccourci, mis en boucle et baissé.
+Exceptions. La police `assets/vt323.woff2` : VT323, licence SIL OFL 1.1, voir `assets/vt323-licence.txt`. Le son de pluie `assets/pluie.mp3` : [RainFallsonUmbrellaMcCoy.WAV](https://freesound.org/s/128524/) de bmccoy2 (Freesound), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), raccourci, mis en boucle et baissé.

@@ -1,7 +1,7 @@
 // Réseau d'abord : une mise à jour arrive sans changer de version. Hors-ligne : copie en cache.
-const CACHE = 'sous-la-brume-v5';
-const FILES = ['./', './index.html', './main.js', './game.js', './langue.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './assets/poses.json', './assets/pluie.mp3',
-  ...['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur'].map((n) => `./assets/${n}.png`)];
+const CACHE = 'sous-la-brume-v6';
+const FILES = ['./', './index.html', './main.js', './game.js', './langue.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './assets/poses.json', './assets/pluie.mp3', './assets/vt323.woff2',
+  ...['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur', 'note-0', 'note-1', 'note-2', 'touches'].map((n) => `./assets/${n}.png`)];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 // les autres jeux du même domaine github.io partagent les caches : ne supprimer que les nôtres

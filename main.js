@@ -93,8 +93,9 @@ const KEYS = { Space: 'signal', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'ri
 const buttons = { left: document.getElementById('left'), right: document.getElementById('right'), signal: document.getElementById('signal') };
 const set = (side, on) => { input[side] = on; buttons[side].classList.toggle('on', on); };
 const release = () => { set('left', false); set('right', false); set('signal', false); };
-addEventListener('keydown', (e) => { if (KEYS[e.code] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); set(KEYS[e.code], true); } });
+addEventListener('keydown', (e) => { if (KEYS[e.code] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); document.body.classList.add('clavier'); set(KEYS[e.code], true); } });
 addEventListener('keyup', (e) => { if (KEYS[e.code]) set(KEYS[e.code], false); else if (e.key === 'Meta') release(); });
+for (const type of ['pointermove', 'pointerdown']) addEventListener(type, () => document.body.classList.remove('clavier'));
 addEventListener('blur', release);
 document.addEventListener('visibilitychange', release);
 addEventListener('contextmenu', (e) => e.preventDefault());
@@ -128,7 +129,7 @@ addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'm' && !e.repea
 son.addEventListener('click', () => { couper(); son.blur(); });   // sinon Espace recouperait le son
 
 try {
-  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur'];
+  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ferme', 'ombre', 'lueur', 'note-1', 'note-2'];
   const res = await fetch('./assets/poses.json');
   if (!res.ok) throw new Error('Fichier introuvable : poses.json');
   poses = await res.json();
@@ -139,6 +140,7 @@ try {
     draw(state);
     const texte = conseil(state.talk);
     if (aide.textContent !== texte) aide.textContent = texte;
+    aide.dataset.noir = Math.min(2, state.talk.errors);   // plus elle est mal comprise, plus la note noircit
     requestAnimationFrame(loop);
   };
   if (new URLSearchParams(location.search).has('test')) Object.assign(window, { draw, start });

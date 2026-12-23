@@ -11,29 +11,41 @@
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1016; color: #c9d6e2; font: 16px system-ui, sans-serif; }
+  @font-face { font-family: VT323; src: url(./assets/vt323.woff2) format('woff2'); font-display: block; }
+  /* --cote : côté du décor. En paysage on rogne le ciel et le sol, jamais la créature ni ses reflets : 145 cellules restent visibles.
+     --p : une cellule du dessin, avec un minimum lisible sur petit écran. */
+  :root { --cote: min(100vw, 138dvh); --p: max(calc(var(--cote) / 200), 3px); --touche: calc(16 * max(var(--p), 4.5px)); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1016; color: #b0ac98; font: 24px/1 VT323, monospace; }
   body { display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  canvas { width: min(100vw, 100dvh); height: min(100vw, 100dvh); image-rendering: pixelated; display: block; }
-  button { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); width: 76px; height: 76px; border: 2px solid #4b637b; border-radius: 12px;
-    background: #0b1016b3; color: #c9d6e2; font-size: 28px; line-height: 1; display: none; touch-action: none; }
-  button.on { background: #354c5b; }
+  canvas { width: var(--cote); height: var(--cote); image-rendering: pixelated; display: block; }
+  @media (orientation: landscape) {
+    canvas { position: absolute; top: calc(50% - .485 * var(--cote)); -webkit-mask: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000); mask: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000); }
+  }
+  button { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); width: var(--touche); height: var(--touche); padding: 0; border: 0; border-radius: 0;
+    background: url(./assets/touches.png) 0 0 / 600% 100% no-repeat; image-rendering: pixelated; touch-action: none; transition: opacity .3s; }
   #left { left: calc(20px + env(safe-area-inset-left)); }
-  #right { right: calc(20px + env(safe-area-inset-right)); }
-  #signal { left: 50%; transform: translateX(-50%); }
-  #son { display: grid; place-items: center; top: calc(12px + env(safe-area-inset-top)); bottom: auto; right: calc(12px + env(safe-area-inset-right)); width: 44px; height: 44px; border: 0; background: none; }
-  #son path + path { display: none; }
-  #son[aria-pressed=true] path + path { display: inline; }
-  #aide { position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 60px; right: 60px; margin: 0; text-align: center; line-height: 1.4; text-shadow: 0 1px 3px #0b1016, 0 0 8px #0b1016; pointer-events: none; }
-  @media (any-pointer: coarse) { button { display: block; } }
+  #left.on, #right.on { background-position-x: 20%; }
+  #right { right: calc(20px + env(safe-area-inset-right)); transform: scaleX(-1); }
+  #signal { left: calc(50% - var(--touche) / 2); background-position-x: 40%; }
+  #signal.on { background-position-x: 60%; }
+  #son { top: calc(8px + env(safe-area-inset-top)); bottom: auto; right: calc(8px + env(safe-area-inset-right)); width: 56px; height: 56px; opacity: .75; background-position-x: 80%; }
+  #son[aria-pressed=true] { background-position-x: 100%; }
+  .clavier button:not(#son) { opacity: 0; pointer-events: none; }   /* on joue au clavier ; bouger le pointeur les ramène */
+  button:focus-visible { outline: 3px solid #ffc35a; opacity: 1; }
+  #aide { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); max-width: min(420px, 100vw - 100px); box-sizing: border-box; margin: 0;
+    --t: min(var(--p), 4px); border: solid; border-width: calc(8 * var(--t)) calc(8 * var(--t)) calc(11 * var(--t)); padding: 0 6px 6px 2px; border-image: url(./assets/note-0.png) 8 8 11 fill round; color: #12181f; font-size: clamp(22px, 2.6vw, 30px); pointer-events: none; image-rendering: pixelated; }
+  #aide[data-noir='1'] { border-image-source: url(./assets/note-1.png); }
+  #aide[data-noir='2'] { border-image-source: url(./assets/note-2.png); }
+  #aide:empty { display: none; }
   #error { position: fixed; padding: 24px; text-align: center; }
 </style>
 </head>
 <body>
 <canvas id="game" width="800" height="800" role="img" aria-label="Une silhouette sous un parapluie marche sur un pont face à une créature géante. Flèches gauche et droite pour se déplacer, Espace pour fermer le parapluie."></canvas>
-<button id="left" aria-label="Aller à gauche">&#9664;&#xFE0E;</button>
-<button id="right" aria-label="Aller à droite">&#9654;&#xFE0E;</button>
-<button id="signal" aria-label="Fermer le parapluie tant que le bouton est tenu"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2M3 13a9 8 0 0 1 18 0zM12 13v6a2 2 0 0 0 4 0"/></svg></button>
-<button id="son" aria-label="Couper le son (M)" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6"/><path d="M3 3l18 18"/></svg></button>
+<button id="left" aria-label="Aller à gauche"></button>
+<button id="right" aria-label="Aller à droite"></button>
+<button id="signal" aria-label="Fermer le parapluie tant que le bouton est tenu"></button>
+<button id="son" aria-label="Couper le son (M)" aria-pressed="false"></button>
 <p id="aide" aria-live="polite"></p>
 <p id="error" role="alert" hidden></p>
 <script type="module" src="./main.js"></script>
