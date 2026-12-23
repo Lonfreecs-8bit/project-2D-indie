@@ -107,6 +107,10 @@ setInterval(() => { if (!p || document.hidden || $('menu').open) return; const n
 pont.quandChange(enregistrer);
 pont.quandCarnet(() => !p || !p.d.C02 || !!p.d.carnetPerdu);
 
+// avant la partie : la suite de ce fichier ne rend la main qu'au générique
+navigator.storage?.persist?.().catch(console.error);   // demande au navigateur de ne pas effacer la partie
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error);
+
 try {
   menus.appliquer(); await chargerLangue(); await pont.preparer(); await document.fonts?.load('16px VT323').catch(() => {});
   const noms = ['s06', 'lueurs', 'brume-0', 'brume-1'], fonds = {};
@@ -123,5 +127,3 @@ try {
   console.error(err);
   $('error').textContent = `${tr('Le jeu n’a pas pu se charger. Recharge la page.')} ${err.message}`; $('error').hidden = false;
 }
-navigator.storage?.persist?.().catch(console.error);   // demande au navigateur de ne pas effacer la partie
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error);

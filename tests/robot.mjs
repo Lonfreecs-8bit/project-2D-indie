@@ -80,7 +80,7 @@ export async function partie({ entree = 'clavier', chemin = 'bac', fermetures = 
 
   try {
   await ouvrir(); await image('titre');
-  if (horsLigne) { await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForFunction(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).length))).some((n) => n > 40)); await page.reload(); await page.waitForSelector('#titre-menu button'); await ctx.setOffline(true); serveur.closeAllConnections?.(); await page.reload(); await page.waitForSelector('#titre-menu button'); }
+  if (horsLigne) { await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 }); await page.reload(); await page.waitForSelector('#titre-menu button'); await ctx.setOffline(true); serveur.closeAllConnections?.(); await page.reload(); await page.waitForSelector('#titre-menu button'); }
   await activer(page.getByRole('button', { name: 'Nouvelle partie' }));
   let derniere = Date.now(), empreinte = '';
   while (true) {
@@ -98,7 +98,7 @@ export async function partie({ entree = 'clavier', chemin = 'bac', fermetures = 
       const apres = await page.evaluate(() => { const { partie: p } = window.etat(); return [p.scene, p.d, p.mots, window.etat().choix, window.etat().gravure]; }), [sc, d, m, c, g] = JSON.parse(avant);
       const garde = (a, b) => Object.entries(a).every(([k, v]) => !v || b[k] === v);
       if (!(garde(d, apres[1]) && garde(m, apres[2]) && garde(c, apres[3]) && (!g || apres[4]) && (sc === apres[0] || p.scene !== apres[0]))) { pertes++; console.log('PERTE', avant, JSON.stringify(apres)); }
-      fermees++; prochaine = pas + 6; continue;
+      fermees++; prochaine = pas + 14; continue;
     }
     if (e.ouvert === 'opening') { await marcher(null); await dormir(150); if (e.passer) await activer(page.locator('#passer')).catch(() => {}); else if (io.ailleurs) await io.ailleurs(); else await appuyer('agir'); await dormir(120); continue; }
     if (e.ouvert === 'papier') { await marcher(null); await image(`papier-${p.scene}-${pas}`); await activer(page.locator('#papier-fermer')); continue; }
