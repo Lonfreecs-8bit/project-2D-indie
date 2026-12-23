@@ -1,4 +1,4 @@
-"""Cadre de la note et touches -> assets/note-0.png à note-2.png et assets/touches.png (Pillow).
+"""Cadre de la note et touches -> assets/note-0.png à note-2.png, couverture.png, papier.png, tache.png et touches.png (Pillow).
 python3 tools/interface.py
 note-N.png : cadre de 32 x 32, bords de 8 (11 en bas, avec les coulures). Plus la créature est mal comprise, plus le noir gagne.
 touches.png : 7 touches de 16 x 16 : gauche, gauche tenue, parapluie ouvert, fermé, son, son coupé, carnet."""
@@ -67,7 +67,50 @@ def touche(dessin, tenue, cadre=True):
     return im
 
 
-for i in range(3): note(i).save(OUT / f"note-{i}.png")
+def papier():
+    """Texture de page, 96 x 96, qui se répète : grain, fibres et rousseurs."""
+    r = random.Random(9); im = Image.new("RGBA", (96, 96), (*PAPIER, 255)); px = im.load()
+    for _ in range(420): px[r.randrange(96), r.randrange(96)] = (168, 164, 143, 255)
+    for _ in range(26):
+        x, y = r.randrange(96), r.randrange(96)
+        for k in range(r.randint(2, 5)): px[(x + k) % 96, (y + k // 3) % 96] = (160, 154, 132, 255)
+    for _ in range(9):
+        x, y = r.randrange(96), r.randrange(96)
+        for i, j in ((0, 0), (1, 0), (0, 1)): px[(x + i) % 96, (y + j) % 96] = (150, 136, 108, 255)
+    return im
+
+
+def couverture():
+    """Cadre de 24 x 24, bords de 6 : cuir usé, tranche des pages, coins rongés par la matière de la créature."""
+    im = Image.new("RGBA", (24, 24)); px = im.load()
+    for y in range(24):
+        for x in range(24):
+            d = min(x, y, 23 - x, 23 - y)
+            if d == 0 and x in (0, 23) and y in (0, 23): continue
+            c = [NOIR, (58, 40, 32), (41, 28, 24), NOIR, (126, 122, 104), (152, 148, 128)][d] if d < 6 else PAPIER
+            if d == 1 and (x * 5 + y * 3) % 7 == 0: c = (84, 58, 42)
+            px[x, y] = (*c, 255)
+    return im
+
+
+def tache():
+    """Encre noire qui coule dans un coin de page, 40 x 28."""
+    im = Image.new("RGBA", (40, 28)); px = im.load()
+    haut = [1, 1, 2, 2, 3, 3, 4, 6, 8, 7, 5, 5, 6, 8, 11, 13, 12, 10, 9, 10, 12, 15, 18, 17, 14, 13, 14, 17, 21, 24, 22, 19, 18, 19, 21, 25, 27, 26, 24, 24]
+    for x, h in enumerate(haut):
+        for y in range(28 - h, 28): px[x, y] = (*NOIR, 255)
+    for x, y in ((5, 18), (12, 13), (13, 13), (20, 9), (27, 4), (3, 23), (18, 15)): px[x, y] = (*NOIR, 255)
+    return im
+
+
+# Safari lisse les images des cadres : on les agrandit 8 fois pour que les pixels restent nets.
+def cadre(im, nom): im.resize((im.width * 8, im.height * 8), Image.NEAREST).save(OUT / nom)
+
+
+for i in range(3): cadre(note(i), f"note-{i}.png")
+cadre(couverture(), "couverture.png")
+papier().save(OUT / "papier.png")
+tache().save(OUT / "tache.png")
 t = Image.new("RGBA", (112, 16))
 for i, k in enumerate([touche(FLECHE, 0), touche(FLECHE, 1), touche(OUVERT, 0), touche(FERME, 1), touche(SON, 0, False), touche(MUET, 0, False), touche(CARNET, 0, False)]): t.paste(k, (16 * i, 0))
 t.save(OUT / "touches.png")

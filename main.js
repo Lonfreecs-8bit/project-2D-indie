@@ -1,6 +1,6 @@
 import { start, step, pose, phrase } from './game.js';
-import { FORMES, MOTS, PHRASES, eclat, motDit } from './langue.js';
-import { SENS, IMPRIMES, NOTES, confirmes, aveuLu } from './carnet.js';
+import { FORMES, MOTS, PHRASES, duree, eclat, motDit } from './langue.js';
+import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis } from './carnet.js';
 
 const CELL = 4, PAD = 10, HOME = 83;   // HOME : position du personnage dans le dessin d'origine
 const W = 35, H = 53, LEFT = 66, TOP = 101;   // case d'une pose et sa place quand x = HOME
@@ -40,11 +40,11 @@ function tracer(c, forme, x, y, taille, trou = () => false) {
 function geste(k, dx, tete) {
   const dit = k.phase === 'parle' && motDit(phrase(k), k.t);
   if (dit === 'su') { disc(tete, 112, 18, '#ffb84a33'); disc(tete, 112, 12, '#ffb84a40'); }
-  if (dit === 'shuru') {
-    ctx.fillStyle = '#ffd98099';
-    for (const depart of [0, 5, 10]) {
-      const r = (k.t / 70 + depart) % 15 + 3;
-      for (let a = 0; a < 48; a++) ctx.fillRect(Math.round(128 + dx + 1.8 * r * Math.cos(a * Math.PI / 24)) * CELL, Math.round(161 + .45 * r * Math.sin(a * Math.PI / 24)) * CELL, CELL, CELL);
+  if (dit === 'shuru') {                      // des ondes entrent dans sa tête
+    for (const depart of [0, 9, 18]) {
+      const r = 41 - (k.t / 60 + depart) % 27;
+      ctx.fillStyle = `rgba(255, 217, 128, ${(1.15 - r / 41).toFixed(2)})`;
+      for (let a = 100; a <= 260; a += 80 / r) ctx.fillRect(Math.round(VISAGE.x + dx + r * Math.cos(a * Math.PI / 180)) * CELL, Math.round(VISAGE.y + r * Math.sin(a * Math.PI / 180)) * CELL, CELL, CELL);
     }
   }
   if (dit === 'sira') {                       // des gens, debout sous l'eau : à l'envers, on ne les reconnaissait pas
@@ -105,8 +105,9 @@ function draw(s) {
   ctx.restore();
 }
 
-// Carnet : une fiche par mot entendu, plus les deux mots imprimés par la ville.
-const carnet = document.getElementById('carnet'), choix = { ...IMPRIMES }, vus = new Set(Object.keys(IMPRIMES)), fiches = {};
+// Carnet. Page de gauche : les signes. Page de droite : le croquis du signe choisi et les mots possibles.
+const $ = (id) => document.getElementById(id), carnet = $('carnet'), choix = { ...IMPRIMES }, vus = new Set(Object.keys(IMPRIMES)), fiches = {}, etiquettes = {};
+let actif = 'keso';
 function mots(noms, encre) {
   const syllabes = noms.map((n) => MOTS[n]), c = document.createElement('canvas');
   c.width = syllabes.reduce((n, s) => n + s.length * 15 + 6, -6); c.height = 13;
@@ -116,40 +117,82 @@ function mots(noms, encre) {
   for (const mot of syllabes) { for (const s of mot) { tracer(d, FORMES[s], x, 0, 1); x += 15; } x += 6; }
   return c;
 }
-for (const m of Object.keys(NOTES)) {
-  const li = document.createElement('li'), note = document.createElement('p'), imprime = IMPRIMES[m];
-  const sens = document.createElement(imprime ? 'b' : 'select');
-  if (imprime) sens.textContent = imprime;
-  else {
-    sens.append(new Option('…', ''), ...SENS.map((s) => new Option(s)));
-    sens.setAttribute('aria-label', `Sens du signe. ${NOTES[m]}`);
-    sens.addEventListener('change', () => { choix[m] = sens.value; relire(); });
-  }
-  note.textContent = NOTES[m];
-  li.append(mots([m], '#12181f'), sens, note);
-  li.hidden = !imprime;
-  fiches[m] = { li, sens };
-  document.getElementById('fiches').append(li);
+function bouton(parent, action) {
+  const b = document.createElement('button');
+  b.addEventListener('click', action); parent.append(b);
+  return b;
 }
-const phraseAveu = PHRASES.at(-1), lu = document.getElementById('lu'), avis = document.getElementById('avis');
-document.getElementById('aveu').prepend(mots(phraseAveu, '#8a3d0e'));
+for (const m of Object.keys(NOTES)) {
+  const b = fiches[m] = bouton($('fiches'), () => { actif = m; relire(); });
+  b.append(mots([m], '#12181f'), document.createElement('span'));
+  b.classList.toggle('imprime', m in IMPRIMES);
+}
+for (const s of SENS) {
+  const b = etiquettes[s] = bouton($('mots'), () => { choix[actif] = choix[actif] === s ? '' : s; relire(); if (b.disabled) fiches[actif].focus(); });   // garder les flèches actives
+  b.textContent = s;
+}
+const phraseAveu = PHRASES.at(-1);
+$('aveu').prepend(mots(phraseAveu, '#8a3d0e'));
 function relire() {
-  const surs = confirmes(choix);
-  for (const m of surs) { fiches[m].li.classList.add('sur'); fiches[m].sens.disabled = true; }
-  avis.textContent = surs.length ? `${surs.length} mots justes : l’encre a séché.` : 'L’encre sèche quand trois mots sont justes.';
-  document.getElementById('aveu').hidden = !vus.has('sira');
-  lu.textContent = aveuLu(choix) ? '« J’ai pris des gens. » Un aveu. La mairie voudra l’écrire au procès-verbal.' : phraseAveu.map((m) => choix[m] || '…').join(' · ');
+  const surs = confirmes(choix), fige = actif in IMPRIMES || surs.includes(actif);
+  for (const [m, b] of Object.entries(fiches)) {
+    b.hidden = !vus.has(m);
+    b.lastChild.textContent = choix[m] || '?';
+    b.classList.toggle('sur', surs.includes(m));
+    b.setAttribute('aria-pressed', m === actif);
+    b.setAttribute('aria-label', `${choix[m] || 'Signe sans mot'}. ${NOTES[m]}`);
+  }
+  for (const [s, b] of Object.entries(etiquettes)) {
+    b.disabled = fige || surs.some((m) => choix[m] === s);
+    b.setAttribute('aria-pressed', choix[actif] === s);
+  }
+  $('mots').hidden = actif in IMPRIMES;
+  $('note').textContent = NOTES[actif];
+  $('avis').textContent = avis(choix);
+  $('aveu').hidden = !vus.has('sira');
+  $('lu').textContent = aveuLu(choix) ? '« J’ai pris des gens. » Un aveu. La mairie voudra l’écrire au procès-verbal.' : phraseAveu.map((m) => choix[m] || '…').join(' · ');
+}
+// Le croquis rejoue la vraie scène, avec le seul mot choisi. Dessiné avant l'image du jeu, qui le recouvre aussitôt.
+const croquis = $('croquis').getContext('2d');
+function dessinerCroquis(maintenant) {
+  const seul = [actif];
+  draw({ ...start(), x: 78, mode: 'observe', near: true, frame: 45, idle: 10, talk: { mots: seul, phase: 'parle', t: maintenant % (duree(seul) + 500) } });
+  croquis.globalCompositeOperation = 'source-over';
+  croquis.drawImage(ctx.canvas, 57 * CELL, 82 * CELL, 112 * CELL, 86 * CELL, 0, 0, 448, 344);
+  croquis.globalCompositeOperation = 'soft-light';   // teinte de vieille photo
+  croquis.fillStyle = '#c9a56a';
+  croquis.fillRect(0, 0, 448, 344);
 }
 function entendre({ i, phase }) {
   const dites = PHRASES.slice(0, phase === 'fini' || phase === 'ecoute' ? i + 1 : i).flat();
   if (dites.every((m) => vus.has(m))) return;
-  for (const m of dites) { vus.add(m); fiches[m].li.hidden = false; }
+  for (const m of dites) vus.add(m);
   relire();
 }
-function ouvrir() { if (carnet.open) carnet.close(); else { release(); carnet.showModal(); } }
+function ouvrir() {
+  if (carnet.open) return carnet.close();
+  release();
+  actif = Object.keys(NOTES).find((m) => vus.has(m) && !(m in IMPRIMES) && !confirmes(choix).includes(m)) ?? actif;
+  relire();
+  carnet.showModal();
+  fiches[actif].focus();
+}
+// Flèches haut et bas : changer de signe. Gauche et droite : passer d'un mot à l'autre. Entrée ou Espace : écrire le mot.
+carnet.addEventListener('keydown', (e) => {
+  const sens = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
+  if (!sens) return;
+  e.preventDefault();
+  const vertical = e.key === 'ArrowUp' || e.key === 'ArrowDown';
+  const liste = Object.values(vertical ? fiches : etiquettes).filter((b) => !b.hidden && !b.disabled);
+  if (!liste.length) return;
+  const ici = liste.indexOf(vertical ? fiches[actif] : document.activeElement);
+  const b = liste[ici < 0 && sens < 0 ? liste.length - 1 : (ici + sens + liste.length) % liste.length];
+  b.focus();
+  if (vertical) b.click();
+});
 carnet.addEventListener('close', () => document.activeElement?.blur());   // sinon Espace rouvrirait le carnet
-document.getElementById('ouvrir').addEventListener('click', ouvrir);
-document.getElementById('fermer').addEventListener('click', ouvrir);
+$('ouvrir').addEventListener('click', ouvrir);
+$('fermer').addEventListener('click', ouvrir);
 addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'c' && !e.repeat && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ouvrir(); } });
 relire();
 
@@ -218,6 +261,7 @@ try {
   const loop = (now) => {
     state = step(state, input, Math.max(0, now - last)); last = now;
     entendre(state.talk);
+    if (carnet.open) dessinerCroquis(now);
     draw(state);
     const texte = conseil(state.talk);
     if (aide.textContent !== texte) aide.textContent = texte;

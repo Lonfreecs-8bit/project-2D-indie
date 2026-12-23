@@ -25,7 +25,7 @@ function advance(mode, frame, near) {
   }
 }
 
-export const phrase = (talk) => PHRASES[talk.i];
+export const phrase = (talk) => talk.mots ?? PHRASES[talk.i];   // mots : le croquis du carnet n'en montre qu'un
 
 // Tour de parole : loin → parle → ecoute → compris → parle… → fini. n : éclats rendus par Maud. Après les échanges, elle parle sans attendre d'écho.
 function converse(k, there, signal, rise, dt) {

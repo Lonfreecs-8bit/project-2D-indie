@@ -12,17 +12,18 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <style>
   @font-face { font-family: VT323; src: url(./assets/vt323.woff2) format('woff2'); font-display: block; }
+  @font-face { font-family: Caveat; src: url(./assets/caveat.woff2) format('woff2'); font-display: block; }
   /* --cote : côté du décor. En paysage on rogne le ciel et le sol, jamais la créature ni ses reflets : 145 cellules restent visibles.
      --p : une cellule du dessin, avec un minimum lisible sur petit écran. */
   :root { --cote: min(100vw, 138dvh); --p: max(calc(var(--cote) / 200), 3px); --touche: calc(16 * max(var(--p), 4.5px)); }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1016; color: #b0ac98; font: 24px/1 VT323, monospace; }
   body { display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  canvas { width: var(--cote); height: var(--cote); image-rendering: pixelated; display: block; }
+  #game { width: var(--cote); height: var(--cote); image-rendering: pixelated; display: block; }
   @media (orientation: landscape) {
     #signal#signal { left: auto; right: calc(36px + var(--touche) + env(safe-area-inset-right)); }   /* la flaque du milieu montre des indices */
-    canvas { position: absolute; top: calc(50% - .485 * var(--cote)); -webkit-mask: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000); mask: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000); }
+    #game { position: absolute; top: calc(50% - .485 * var(--cote)); -webkit-mask: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000); mask: linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000); }
   }
-  button { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); width: var(--touche); height: var(--touche); padding: 0; border: 0; border-radius: 0;
+  body > button { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); width: var(--touche); height: var(--touche); padding: 0; border: 0; border-radius: 0;
     background: url(./assets/touches.png) 0 0 / 700% 100% no-repeat; image-rendering: pixelated; touch-action: none; transition: opacity .3s; }
   #left { left: calc(20px + env(safe-area-inset-left)); }
   #left.on, #right.on { background-position-x: 16.667%; }
@@ -33,29 +34,54 @@
   #son { background-position-x: 66.667%; }
   #ouvrir { right: calc(72px + env(safe-area-inset-right)); background-position-x: 100%; }
   #son[aria-pressed=true] { background-position-x: 83.333%; }
-  .clavier button:not(#son, #ouvrir, dialog button) { opacity: 0; pointer-events: none; }   /* on joue au clavier ; bouger le pointeur les ramène */
+  .clavier > button:not(#son, #ouvrir) { opacity: 0; pointer-events: none; }   /* on joue au clavier ; bouger le pointeur les ramène */
   button:focus-visible { outline: 3px solid #ffc35a; opacity: 1; }
   #aide { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); max-width: min(420px, 100vw - 156px); box-sizing: border-box; margin: 0; }
-  #aide, #carnet { box-sizing: border-box; --t: min(var(--p), 4px); border: solid; border-width: calc(8 * var(--t)) calc(8 * var(--t)) calc(11 * var(--t)); padding: 0 6px 6px 2px; border-image: url(./assets/note-0.png) 8 8 11 fill round; color: #12181f; font-size: clamp(22px, 2.6vw, 30px); pointer-events: none; image-rendering: pixelated; }
+  #aide { box-sizing: border-box; --t: min(var(--p), 4px); border: solid; border-width: calc(8 * var(--t)) calc(8 * var(--t)) calc(11 * var(--t)); padding: 0 6px 6px 2px; border-image: url(./assets/note-0.png) 64 64 88 fill round; color: #12181f; font-size: clamp(22px, 2.6vw, 30px); pointer-events: none; image-rendering: pixelated; }
   #aide[data-noir='1'] { border-image-source: url(./assets/note-1.png); }
   #aide[data-noir='2'] { border-image-source: url(./assets/note-2.png); }
-  #carnet { position: fixed; inset: 0; margin: auto; width: min(900px, 100vw - 24px); height: fit-content; max-width: none; max-height: calc(100dvh - 24px); overflow: auto; touch-action: pan-y; pointer-events: auto; background: none; }
+  /* Le carnet : un livre ouvert, deux pages. Encre de Maud à la main, mots de la mairie à la machine. */
+  #carnet { position: fixed; inset: 0; box-sizing: border-box; margin: auto; padding: 0; width: min(1000px, 100vw - 24px); height: min(660px, 100dvh - 24px); max-width: none; max-height: none; overflow: hidden;
+    border: 18px solid; border-image: url(./assets/couverture.png) 48 round; background: #b0ac98 url(./assets/papier.png) 0 0 / 288px; background-clip: padding-box; image-rendering: pixelated; color: #12181f; }
+  #carnet[open] { display: grid; grid-template-columns: 1fr 1fr; }
   #carnet::backdrop { background: #0b1016b3; }
-  #carnet h1, #carnet p { margin: 0; font: inherit; }
-  #carnet h1 { font-size: 1.3em; }
-  #carnet header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  #carnet button { position: static; width: auto; height: 44px; padding: 0 12px; background: #26323e; color: #b0ac98; font: inherit; }
-  #carnet canvas { position: static; width: calc(var(--l) * 3px); height: 39px; mask: none; -webkit-mask: none; }
-  #fiches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 28px; margin: 8px 0; padding: 0; list-style: none; }
-  #fiches li { display: grid; grid-template-columns: 90px 1fr; gap: 4px 14px; align-items: center; padding: 10px 0; border-bottom: 2px dotted #7a7868; }
-  #fiches li[hidden] { display: none; }
-  #fiches p { grid-column: 1 / -1; font-size: .85em; }
-  #fiches b { font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
-  #fiches select { appearance: none; -webkit-appearance: none; height: 44px; border: 0; border-bottom: 3px solid #12181f; border-radius: 0; background: #c2beab; color: inherit; font: inherit; padding: 0 10px; }
-  #fiches .sur select { background: none; border-color: #8a3d0e; color: #8a3d0e; opacity: 1; }
-  #carnet :focus-visible { outline: 3px solid #8a3d0e; outline-offset: 2px; }
-  #aveu { display: grid; gap: 8px; padding-top: 6px; }
+  .page { position: relative; box-sizing: border-box; min-width: 0; padding: 18px 26px; display: flex; flex-direction: column; gap: 10px; overflow: auto; touch-action: pan-y; }
+  .page:first-child { background: linear-gradient(270deg, #12181f73 0 6px, #12181f40 6px 15px, #12181f21 15px 30px, #0000 30px); }
+  .page:last-child { background: linear-gradient(90deg, #12181f59 0 6px, #12181f2b 6px 15px, #12181f14 15px 27px, #0000 27px), url(./assets/tache.png) 100% 100% / 160px no-repeat; }
+  #carnet h1, #carnet p { margin: 0; }
+  #carnet h1, .main, #fiches span { font: 600 27px/1.1 Caveat, cursive; }
+  #carnet h1 { font-size: 36px; border-bottom: 3px solid #12181f; padding-bottom: 4px; }
+  #carnet button { background: none; border: 0; padding: 0; color: inherit; font: inherit; min-height: 44px; }
+  #carnet button[hidden] { display: none; }
+  #carnet :focus-visible { outline: 3px dashed #8a3d0e; outline-offset: 0; }
+  #fiches button { display: grid; grid-template-columns: 96px 1fr; align-items: center; width: 100%; min-height: 50px; padding: 0 10px; border-bottom: 2px dotted #7a7868; text-align: left; }
+  #fiches canvas, #aveu canvas { width: calc(var(--l) * 3px); height: 39px; }
+  #fiches [aria-pressed=true] { background: #12181f1f; box-shadow: inset 6px 0 #8a3d0e; }
+  #fiches .sur span { color: #8a3d0e; }
+  #fiches .imprime span { font: 25px/1 VT323, monospace; letter-spacing: .1em; text-transform: uppercase; }
+  #aveu { display: grid; gap: 6px; margin-top: auto; }
   #aveu[hidden] { display: none; }
+  .photo { position: relative; align-self: center; width: min(100%, 330px); flex: none; padding: 9px 9px 12px; box-sizing: border-box; background: #c9c5b2; box-shadow: 0 0 0 3px #12181f, 6px 6px 0 #12181f40; transform: rotate(-1.2deg); }
+  .photo::before, .photo::after { content: ''; position: absolute; top: -10px; width: 66px; height: 21px; background: #d8d2b0b8; box-shadow: inset 0 0 0 3px #8f8b7466; }
+  .photo::before { left: -18px; transform: rotate(-24deg); } .photo::after { right: -18px; transform: rotate(22deg); }
+  #croquis { display: block; width: 100%; image-rendering: pixelated; }
+  #mots { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  #mots[hidden] { display: none; }
+  #mots button { padding: 0 13px; font: 600 26px/1 Caveat, cursive; background: #c9c5b2; box-shadow: 0 0 0 2px #12181f, 3px 4px 0 #12181f40; }
+  #mots button:nth-child(odd) { transform: rotate(-1.5deg); } #mots button:nth-child(3n) { transform: rotate(1.3deg); }
+  #mots [aria-pressed=true] { background: #12181f; color: #ffc35a; }
+  #mots :disabled { opacity: .45; text-decoration: line-through; box-shadow: none; }
+  #mots :disabled[aria-pressed=true] { opacity: 1; text-decoration: none; }
+  #avis { margin-top: auto !important; padding-right: 150px; color: #7a340a; }
+  #carnet #fermer { position: absolute; right: 12px; bottom: 6px; padding: 0 14px; background: #26323e; color: #c9c5b2; font: 24px/1 VT323, monospace; }
+  @media (max-width: 760px), (max-height: 560px) {   /* une seule page qui défile */
+    #carnet { height: calc(100dvh - 24px); overflow: hidden auto; }
+    #carnet[open] { display: block; }
+    .page { overflow: visible; padding: 14px; }
+    .page:first-child { background: none; }
+    #carnet #fermer { position: sticky; align-self: flex-end; }
+    #avis { padding: 0; }
+  }
   #aide:empty { display: none; }
   #error { position: fixed; padding: 24px; text-align: center; }
 </style>
@@ -68,10 +94,19 @@
 <button id="son" aria-label="Couper le son (M)" aria-pressed="false"></button>
 <button id="ouvrir" aria-label="Ouvrir le carnet (C)"></button>
 <dialog id="carnet" aria-labelledby="titre">
-<header><h1 id="titre">Carnet de Maud</h1><button id="fermer">Fermer (C)</button></header>
-<ul id="fiches"></ul>
-<p id="avis" role="status"></p>
-<div id="aveu" hidden><p id="lu" role="status"></p></div>
+<section class="page">
+<h1 id="titre">Carnet de Maud</h1>
+<p class="main">Que veut dire chaque signe ? Flèches puis Entrée, ou touche un mot.</p>
+<div id="fiches"></div>
+<div id="aveu" hidden><p id="lu" class="main" role="status"></p></div>
+</section>
+<section class="page">
+<div class="photo"><canvas id="croquis" width="448" height="344" aria-hidden="true"></canvas></div>
+<p id="note" class="main" aria-live="polite"></p>
+<div id="mots" role="group" aria-label="Mots possibles"></div>
+<p id="avis" class="main" role="status"></p>
+<button id="fermer">Fermer (C)</button>
+</section>
 </dialog>
 <p id="aide" aria-live="polite"></p>
 <p id="error" role="alert" hidden></p>

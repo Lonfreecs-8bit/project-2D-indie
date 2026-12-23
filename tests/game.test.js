@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { start, step, pose, phrase, MIN_X, MAX_X } from '../game.js';
 import { MOTS, FORMES, ECHANGES, PHRASES, eclat, motDit, eclats, duree } from '../langue.js';
-import { SENS, IMPRIMES, NOTES, confirmes, aveuLu } from '../carnet.js';
+import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis } from '../carnet.js';
 
 const R = { left: false, right: true }, L = { left: true, right: false }, NONE = { left: false, right: false };
 const run = (s, input, ms, each = () => {}) => { for (let t = 0; t < ms; t += 10) { s = step(s, input, 10); each(s); } return s; };
@@ -132,4 +132,11 @@ test('carnet : l’aveu demande « moi » et « gens », et chaque mot a sa note
   assert.ok(aveuLu({ na: 'moi', su: 'toi', sira: 'gens' }));
   assert.deepEqual(Object.keys(NOTES).sort(), Object.keys(MOTS).sort());
   assert.ok(SENS.includes('porter'));
+});
+test('carnet : l’avis signale une erreur sans dire laquelle', () => {
+  assert.match(avis({ na: 'moi', su: 'toi' }), /quand trois/);
+  assert.match(avis({ na: 'moi', su: 'toi', shuru: 'prendre' }), /au moins une erreur/);
+  assert.match(avis({ na: 'moi', su: 'toi', sira: 'gens' }), /séché\.$/);
+  assert.match(avis({ na: 'moi', su: 'toi', sira: 'gens', shuru: 'prendre' }), /dernier est faux/);
+  assert.match(avis({ na: 'moi', su: 'toi', sira: 'gens', shuru: 'entendre' }), /quatre/);
 });

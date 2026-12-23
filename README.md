@@ -34,4 +34,4 @@ Un fichier ajouté au jeu doit aussi être ajouté à la liste `FILES` de `sw.js
 
 © 2026 @fedofeed_pixel. Tous droits réservés : code et images. Voir `LICENSE`.
 
-Exceptions. La police `assets/vt323.woff2` : VT323, licence SIL OFL 1.1, voir `assets/vt323-licence.txt`. Le son de pluie `assets/pluie.mp3` : [RainFallsonUmbrellaMcCoy.WAV](https://freesound.org/s/128524/) de bmccoy2 (Freesound), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), raccourci, mis en boucle et baissé.
+Exceptions. Les polices VT323 et Caveat (`assets/*.woff2`) : licence SIL OFL 1.1, voir `assets/vt323-licence.txt` et `assets/caveat-licence.txt`. Le son de pluie `assets/pluie.mp3` : [RainFallsonUmbrellaMcCoy.WAV](https://freesound.org/s/128524/) de bmccoy2 (Freesound), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), raccourci, mis en boucle et baissé.
