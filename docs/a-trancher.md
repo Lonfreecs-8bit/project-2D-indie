@@ -3,12 +3,13 @@
 Du plus bloquant au moins bloquant. Rien n'arrête le travail : il y a partout un choix en attendant.
 
 ## 1. Durée du jeu
-**Pourquoi maintenant :** tu visais 3 heures. L'histoire est complète, mais elle ne les remplit pas. Le robot, qui sait tout et lit d'une traite, met environ 36 minutes (simulation). Un vrai joueur cherche, relit et se trompe : je suppose 1 h 15 à 1 h 45, non mesuré.
+**Pourquoi maintenant :** tu visais 3 heures. L'histoire est complète, mais elle ne les remplit pas. Par calcul, tout lire d'une traite, regarder les films et traduire sans se tromper prend environ 45 minutes, dont 10 pour les audiences du prototype. Le robot, qui ne lit rien et passe les films, finit en 13 minutes. Un vrai joueur cherche et relit : je suppose autour d'une heure, plus s'il fouille. Rien n'est mesuré.
 **Mon choix en attendant :** A
 - A : garder un jeu court et dense. Prix Steam plus bas, moins de dessins à faire.
-- B : ajouter environ une heure : une énigme de plus par soir, deux lieux en plus. Six à dix dessins de plus.
+- B : viser 3 heures. Il faut au moins deux fois plus de contenu : nouvelles énigmes, nouveaux lieux, beaucoup de dessins.
+- C : viser 1 h 30 : une énigme de plus par soir, deux lieux en plus.
 
-**Ta réponse :** A / B / autre
+**Ta réponse :** A / B / C / autre
 
 ## 2. Jouer du titre à la fin du soir 1, et noter le temps
 **Pourquoi maintenant :** aucun vrai joueur n'a vu la nouvelle version. Tous les chiffres viennent d'un robot.

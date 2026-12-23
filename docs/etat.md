@@ -1,9 +1,10 @@
 # État
 
-Branche : `claude/adoring-franklin-pbwoy1` (nom imposé par la session, à la place de `socle`).
+Branche : `claude/adoring-franklin-pbwoy1` (nom imposé par la session, à la place de `socle`). Rien n'a été poussé sur `main`.
 
-- **En cours :** lot A, tâche 3, le scénario en données.
-- **Dernière finie :** démarrage, s2, s3.
-- **Prochaine :** écrire `donnees/`, puis générer `docs/scenario/`.
-- **Vérifié :** 34 tests sur 34.
-- **Commandes :** `npm test`, `python3 -m http.server`.
+- **Fini :** lots A, B et C. Lot D : le prologue et le soir 1 se jouent en entier, avec des décors provisoires. Les soirs 2 à 5 et les quatre fins aussi, dans la même forme provisoire.
+- **En attente de Rayan :** `docs/a-trancher.md`, puis les images de `docs/gemini/soir-1.md`.
+- **Prochaine tâche exacte :** écrire `docs/gemini/soir-2.md` sur le modèle du soir 1 (place du mémorial, registre, verrière, veilleur, Maud baissée, pièce 412).
+- **Ensuite :** quand une image du soir 1 arrive, la passer dans `tools/ramener.py`, puis la charger dans `decors.js`. Aujourd'hui, le jeu ne lit encore aucune image de décor neuf : tout y est peint par code.
+- **Commandes :** `npm test`, `npm run robot`, `python3 -m http.server`.
+- **Derniers essais :** voir `docs/rapport.md`.
