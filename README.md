@@ -13,7 +13,8 @@ Aucune dépendance, aucune étape de build.
 ```sh
 python3 -m http.server     # puis http://localhost:8000
 npm test                   # règles du jeu
-python3 tools/extract.py creature.gif   # refait assets/ (Pillow, NumPy, SciPy)
+python3 tools/extract.py creature.gif   # refait les calques (Pillow, NumPy, SciPy)
+python3 tools/walk.py planche.jpg        # refait la marche
 ```
 
 | Fichier | Rôle |

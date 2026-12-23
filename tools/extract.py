@@ -32,7 +32,7 @@ cityish = lambda s: (s[..., 2] > s[..., 0] + 14) & (s.max(-1) > 50)   # bleu de 
 
 
 def background():
-    """Décor sans créature, personnage ni signature."""
+    """Décor sans créature, personnage ni signature (retirée du jeu)."""
     up, down = np.median(g[:29], 0).astype(int), np.median(g[45:66], 0).astype(int)
     # debout si dégagé, sinon penchée : évite le halo orange, présent seulement quand elle se penche
     bg = np.where(cityish(up)[..., None], up, down)
@@ -141,8 +141,6 @@ for i in range(n):                                    # recomposition dans l'ord
             atlas[name] = [img[:, a:a + w] for a in range(0, img.shape[1], w)]; poses_cache[name] = (None, meta[name]["frames"])
     put("creature"); rec[i][front] = bg[front]; put("flaque"); put("feu")
     x0, y0, x1, y1 = BOX["perso"]; rec[i, y0:y1, x0:x1] = (rec[i, y0:y1, x0:x1] * (1 - shade[..., None])).astype(int); put("perso")
-sig = full[0, 716:748, 312:488].astype("uint8")       # signature, plus fine que la grille
-save("signature", np.dstack([sig, np.where(sig.max(-1) > 110, 255, 0)]).astype("uint8"))
 for px in (180, 192, 512):                             # icône : le visage
     Image.fromarray(g[0, 15:55, 103:143].astype("uint8")).resize((px, px), Image.NEAREST).save(OUT.parent / f"icon-{px}.png")
 (OUT / "poses.json").write_text(json.dumps(meta))

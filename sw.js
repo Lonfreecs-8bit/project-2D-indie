@@ -1,7 +1,7 @@
 // Réseau d'abord : une mise à jour arrive sans changer de version. Hors-ligne : copie en cache.
-const CACHE = 'sous-la-brume-v1';
+const CACHE = 'sous-la-brume-v2';
 const FILES = ['./', './index.html', './main.js', './game.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './assets/poses.json',
-  ...['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ombre', 'signature'].map((n) => `./assets/${n}.png`)];
+  ...['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ombre', 'marche'].map((n) => `./assets/${n}.png`)];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 // les autres jeux du même domaine github.io partagent les caches : ne supprimer que les nôtres

@@ -42,3 +42,8 @@ test('allers-retours au hasard : aucun saut de pose', () => {
   }
   assert.equal(seen.size, 4);
 });
+test('la marche compte les cellules parcourues', () => {
+  assert.ok(Math.abs(run(start(), R, 500).walking - 12) < 1e-6);
+  assert.equal(run(run(start(), R, 500), NONE, 20).walking, 0);
+  assert.equal(run(start(), L, 3000).walking, 0, 'contre un bord');
+});

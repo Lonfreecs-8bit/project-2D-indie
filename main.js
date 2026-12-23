@@ -1,6 +1,7 @@
 import { start, step } from './game.js';
 
 const CELL = 4, PAD = 10, HOME = 83;   // HOME : position du personnage dans le dessin d'origine
+const STRIDE = 6, WAIST = 36;         // cellules par pose de marche ; lignes du buste gardées pendant la marche
 const ctx = document.getElementById('game').getContext('2d');
 const input = { left: false, right: false };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -16,9 +17,9 @@ const load = (name) => new Promise((ok, ko) => {
 function layer(name, dx) {
   ctx.drawImage(img[name], (dx - PAD) * CELL, 0, img[name].width * CELL, 200 * CELL);
 }
-function sprite(name, frame, dx, dy = 0) {
+function sprite(name, frame, dx, dy = 0, h = poses[name].h) {
   const p = poses[name];
-  ctx.drawImage(img[name], p.frames[frame] * p.w, 0, p.w, p.h, (p.x + dx) * CELL, (p.y + dy) * CELL, p.w * CELL, p.h * CELL);
+  ctx.drawImage(img[name], p.frames[frame] * p.w, 0, p.w, h, (p.x + dx) * CELL, (p.y + dy) * CELL, p.w * CELL, h * CELL);
 }
 
 function draw(s) {
@@ -34,18 +35,20 @@ function draw(s) {
   sprite('feu', s.light, shift(6));
 
   const dx = Math.round(s.x) - HOME + shift(6);
-  const bob = Math.floor(s.walking / 160) % 2 ? -1 : 0;   // shortcut: rebond à la place de la marche, à remplacer par une planche de 4 poses
   const p = poses.perso;
   ctx.drawImage(img.ombre, (p.x + dx) * CELL, p.y * CELL, p.w * CELL, p.h * CELL);
-  // éclairé par la créature, il garde son sens : la lumière vient toujours de la droite
-  if (s.facing < 0 && p.frames[s.frame] === 0) {
-    ctx.save();
+  ctx.save();
+  if (s.facing < 0) {                       // retourné, sans lumière orange : elle vient toujours de la droite
     ctx.translate(2 * (HOME + dx) * CELL, 0);
     ctx.scale(-1, 1);
-    sprite('perso', s.frame, dx, bob);
-    ctx.restore();
-  } else sprite('perso', s.frame, dx, bob);
-  ctx.drawImage(img.signature, 312, 716);
+  }
+  const frame = s.facing < 0 ? 0 : s.frame;
+  if (s.walking) {
+    const pose = Math.floor(s.walking / STRIDE) % 4;
+    ctx.drawImage(img.marche, pose * p.w, 0, p.w, p.h, (p.x + dx) * CELL, p.y * CELL, p.w * CELL, p.h * CELL);
+    sprite('perso', frame, dx, -(pose % 2), WAIST);
+  } else sprite('perso', frame, dx);
+  ctx.restore();
 }
 
 const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };   // KeyA = touche Q en AZERTY
@@ -64,7 +67,7 @@ for (const side of ['left', 'right']) {
 }
 
 try {
-  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ombre', 'signature'];
+  const names = ['ciel', 'ville', 'ruine', 'sol', 'creature', 'flaque', 'feu', 'perso', 'ombre', 'marche'];
   const res = await fetch('./assets/poses.json');
   if (!res.ok) throw new Error('Fichier introuvable : poses.json');
   poses = await res.json();

@@ -32,5 +32,6 @@ export function step(s, input, dtMs) {
     [mode, frame] = advance(mode, frame, near);
     light = (light + 1) % 79;
   }
-  return { x, facing: dir || s.facing, walking: x !== s.x ? s.walking + dt : 0, near, mode, frame, t, light };
+  // walking : cellules parcourues depuis le dernier arrêt
+  return { x, facing: dir || s.facing, walking: x !== s.x ? s.walking + Math.abs(x - s.x) : 0, near, mode, frame, t, light };
 }
