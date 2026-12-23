@@ -18,6 +18,7 @@ npm test                   # règles, récit, données, sauvegarde
 npm run robot              # joue du titre au générique dans Chromium (clavier, manette, tactile, portrait, fermetures, horsligne)
 node tools/scenario.mjs    # refait docs/scenario/ à partir de donnees/
 node tools/inventaire.mjs  # refait l'inventaire
+node tools/gemini.mjs soir-1  # fait la page à boutons des prompts d'images
 node tools/textes.mjs en   # liste les textes à traduire
 python3 tools/ramener.py image.png sortie.png 330x145   # met une image générée à la grille et dans la palette
 python3 tools/musique.py   # refait les musiques (NumPy, ffmpeg)

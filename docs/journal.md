@@ -17,3 +17,6 @@
 | 2026-12-23 | Aucun pont entier à l'écran après la crue | Une cinématique montrait le pont intact alors que le texte le disait rompu | `donnees/cinematiques.js` |
 | 2026-12-23 | Le français reste la seule langue proposée | La version anglaise attend l'accord de Rayan. Les 778 textes sont listés dans `textes/modele.json` | `LANGUES` dans `textes.js` |
 | 2026-12-23 | `main.js` du prototype devient `pont.js` | Le code validé reste presque intact, un nouvel orchestre l'appelle | `git mv` |
+| 2026-12-23 | Les points de `a-trancher.md` sont tranchés par délégation de Rayan, sauf jouer et mettre en ligne | Il l'a demandé. La mise en ligne touche le jeu public : elle attend un oui clair | Rouvrir le point dans `a-trancher.md` |
+| 2026-12-23 | Un prototype déjà fini reprend à l'aveu, avec « prendre » | Sinon « porter » était connu dès le soir 1 | `ouvrir` dans `recit.js` |
+| 2026-12-23 | Les prompts d'images ont une page à boutons « Copier » | Le Markdown se lit mal sur iPad | `tools/gemini.mjs`, à relancer après chaque changement du `.md` |

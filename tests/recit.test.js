@@ -101,6 +101,8 @@ test('sauvegarde : le prototype s’ouvre, un fichier se relit, un fichier abîm
   const copie = exporter(p); assert.deepEqual(importer(copie), p);
   for (const f of ['', '{}', copie.replace('s1-audience', 's2-audience'), 'x'.repeat(50)]) assert.equal(importer(f), null);
   assert.equal(jouer(suivre(CHEMINS.bac), { p }).p.d.fin, 'bac');
+  const fini = ouvrir({ i: 5, choix: { na: 'moi', keso: 'porter' }, vus: [], gravure: true }).pont;
+  assert.deepEqual([fini.i, fini.choix.keso, fini.choix.na, fini.gravure], [4, 'prendre', 'moi', false], 'un prototype fini revient à l’aveu, sans « porter »');
   for (const b of [null, 3, { v: 2, scene: 'zz', d: [], x: 'a' }]) assert.equal(ouvrir(b).scene, nouvelle().scene);
 });
 test('conditions', () => {

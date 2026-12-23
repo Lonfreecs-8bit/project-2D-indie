@@ -31,13 +31,13 @@ Un robot a joué dans Chromium. C'est une simulation, pas un joueur. Le temps du
 
 ## À trancher
 
-12 points dans [a-trancher.md](a-trancher.md). Les trois premiers comptent le plus : la durée, ton essai du soir 1, la mise en ligne.
+Rayan m'a délégué les choix de [a-trancher.md](a-trancher.md). Il en reste deux pour lui : jouer le soir 1, et dire oui à la mise en ligne.
 
 **La durée est le vrai problème.** Tu visais 3 heures. Mon calcul donne environ 45 minutes au plus court, et je suppose autour d'une heure pour un vrai joueur. Rien n'est mesuré.
 
 ## Images à générer en premier
 
-Tout est prêt à coller dans [gemini/soir-1.md](gemini/soir-1.md), dans cet ordre :
+Tout est prêt à coller dans `docs/gemini/soir-1.html`, une page avec un bouton « Copier » par image, dans cet ordre :
 
 1. Place de la mairie
 2. Bureau du maire

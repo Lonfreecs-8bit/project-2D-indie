@@ -2,7 +2,7 @@
 // Étapes : [qui, texte, geste] · {choix, options} · {pose} · {si, puis, sinon} · {lire} · {cine} · {lueur, geste} · {audience} · {dechiffrer} · {phraseFinale} · {noir} · {fin} · {va, x} · {generique}
 import { SCENES, PREMIERE } from './donnees/index.js';
 import { DECHIFFREMENTS, DERNIERE } from './donnees/dechiffrements.js';
-import { PHRASES } from './langue.js';
+import { AVEU, PHRASES } from './langue.js';
 import { nettoyer } from './carnet.js';
 
 export const nouvelle = () => ({ v: 2, scene: PREMIERE, x: null, d: {}, mots: {}, pont: null, temps: {} });
@@ -67,11 +67,11 @@ export function barrer(id, barres) {
   return libres[0][1].length > 1 ? [libres[0][0], libres[0][1][0]] : null;
 }
 
-// Ouvre une partie de n'importe quelle version. Le prototype (v1) reprend au même mot, dans la première audience.
+// Ouvre une partie de n'importe quelle version. Le prototype (v1) reprend au même mot, dans la première audience, et au plus tard à l'aveu : « porter » se découvre au soir 2.
 export function ouvrir(brut) {
   const p = nouvelle();
   if (!brut || typeof brut !== 'object') return p;
-  if (!brut.v) return brut.choix || brut.i ? { ...p, scene: 's1-audience', pont: nettoyer(brut, PHRASES.length - 1), d: { C01: true, C02: true, 'aud-arrivee': true, accord: 'traduit', feuVu: true, suzanne1: true } } : p;
+  if (!brut.v) return brut.choix || brut.i ? { ...p, scene: 's1-audience', pont: nettoyer({ ...brut, gravure: false }, AVEU), d: { C01: true, C02: true, 'aud-arrivee': true, accord: 'traduit', feuVu: true, suzanne1: true } } : p;
   const objet = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
   return { ...p, scene: SCENES[brut.scene] ? brut.scene : p.scene, x: Number.isFinite(brut.x) ? brut.x : null, d: { ...objet(brut.d) }, mots: { ...objet(brut.mots) }, temps: { ...objet(brut.temps) },
     pont: brut.pont ? nettoyer(brut.pont, PHRASES.length - 1) : null };
