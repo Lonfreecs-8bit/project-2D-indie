@@ -7,6 +7,12 @@ const TRAITS = {
   r: ['........#....', '...######....', '..####.......', '..###........', '..###........', '...####......', '...#####.....', '.....###.....', '.....###.....', '.....##......', '....###......', '..###........', '.##..........'],
   k: ['..##.........', '..##.........', '..##....#....', '..#######....', '..#####......', '..####.......', '..###........', '..###........', '..###........', '..##.........', '..##.........', '.##..........', '.#...........'],
 };
+Object.assign(TRAITS, {
+  p: ['.#######.....', '.########....', '......###....', '......##.....', '.....###.....', '.....##......', '.....##......', '....###......', '....##.......', '....##.......', '...##........', '...##........', '..##.........'],
+  h: ['..#..........', '..##....#....', '..##...##....', '..##..##.....', '..#####......', '..####.......', '..##.##......', '..##..#......', '..##.........', '.###.........', '.##..........', '.##..........', '.#...........'],
+  m: ['.##...##.....', '.###.####....', '.########....', '.##.##.##....', '.##.#..##....', '.##....##....', '.##..........', '.##..........', '.##..........', '..##.........', '..###........', '...####......', '.....##......'],
+  t: ['.....##......', '.....##......', '.....##......', '..#######....', '.########....', '.....##......', '....##.......', '....##.......', '....##.......', '...##........', '...##........', '..###........', '..#..........'],
+});
 TRAITS.w = TRAITS.s.map((l, y) => ({ 4: '.###.##......', 5: '.#####.......' })[y] ?? l);   // s et w se ressemblent exprès : toute l'histoire tient à cette confusion
 const GOUTTES = {
   a: ['##', '##', '##', '.#', '.#'],
@@ -19,8 +25,11 @@ function signe(syllabe) {
   const goutte = GOUTTES[syllabe.at(-1)], w = goutte[0].length, y0 = 7 - (goutte.length >> 1), x0 = Math.min(11 - (w >> 1), 13 - w);
   return TRAITS[syllabe.slice(0, -1)].map((ligne, y) => [...ligne].map((c, x) => (goutte[y - y0]?.[x - x0] === '#' ? '#' : c)).join(''));
 }
-export const FORMES = Object.fromEntries(['na', 'su', 'si', 'ra', 'shu', 'ru', 'ke', 'so', 'wi'].map((s) => [s, signe(s)]));
-export const MOTS = { na: ['na'], su: ['su'], sira: ['si', 'ra'], shuru: ['shu', 'ru'], keso: ['ke', 'so'], kewi: ['ke', 'wi'] };
+const PROTO = { na: ['na'], su: ['su'], sira: ['si', 'ra'], shuru: ['shu', 'ru'], keso: ['ke', 'so'], kewi: ['ke', 'wi'] };
+// Les autres racines : deux syllabes chacune, coupées sur les consonnes.
+const RACINES = 'sino hare tapi sime ku pehe kare mine kaho pose pusi sume shira pano mika kasi tuka rusi sawe weko homa hani kure'.split(' ');
+export const MOTS = { ...PROTO, ...Object.fromEntries(RACINES.map((m) => [m, m.match(/[^aeiou]+[aeiou]/g)])) };
+export const FORMES = Object.fromEntries([...new Set(Object.values(MOTS).flat())].map((s) => [s, signe(s)]));
 
 // Trois échanges : entendre ; moi, entendre ; toi, moi, entendre. Puis elle dit : je t'entends. Puis l'aveu : j'ai porté des gens.
 // La dernière reprend les signes de la question, mais ce n'en est plus une : tu m'entends.

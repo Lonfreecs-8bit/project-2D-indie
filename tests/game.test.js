@@ -136,7 +136,7 @@ test('carnet : keso n’est jamais confirmé, pour ne pas trahir le mensonge du 
 test('carnet : l’aveu demande « moi » et « gens », et chaque mot a sa note', () => {
   assert.ok(!aveuLu({ na: 'moi', su: 'toi', shuru: 'entendre' }));
   assert.ok(aveuLu({ na: 'moi', su: 'toi', sira: 'gens' }));
-  assert.deepEqual(Object.keys(NOTES).sort(), Object.keys(MOTS).sort());
+  assert.deepEqual(Object.keys(NOTES).sort(), [...new Set([...PHRASES.flat(), 'kewi'])].sort());
   assert.ok(!SENS.includes('porter') && 'porter' in THEORIES);
 });
 test('carnet : l’avis signale une erreur sans dire laquelle', () => {
