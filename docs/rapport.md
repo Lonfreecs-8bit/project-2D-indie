@@ -1,6 +1,6 @@
 # Rapport
 
-23 décembre 2026. Tout est sur la branche `claude/adoring-franklin-pbwoy1`. `main` et le jeu en ligne n'ont pas bougé.
+23 décembre 2026. La nouvelle version est en ligne depuis ton oui. La suite se fait sur la branche `claude/adoring-franklin-pbwoy1`.
 
 ## Ce qui marche
 
@@ -31,13 +31,13 @@ Un robot a joué dans Chromium. C'est une simulation, pas un joueur. Le temps du
 
 ## À trancher
 
-Rayan m'a délégué les choix de [a-trancher.md](a-trancher.md). Il en reste deux pour lui : jouer le soir 1, et dire oui à la mise en ligne.
+Rayan m'a délégué les choix de [a-trancher.md](a-trancher.md). Il en reste un pour lui : jouer le soir 1.
 
 **La durée est le vrai problème.** Tu visais 3 heures. Mon calcul donne environ 45 minutes au plus court, et je suppose autour d'une heure pour un vrai joueur. Rien n'est mesuré.
 
 ## Images
 
-Les huit images du soir 1 sont dans le jeu : place, bureau, chambre, loge, quai, Loisel, Suzanne, Basile. La suite : les images du soir 2.
+Les huit images du soir 1 sont dans le jeu : place, bureau, chambre, loge, quai, Loisel, Suzanne, Basile. La suite : les dix images du soir 2, dans `docs/gemini/soir-2.html`.
 
 ## Pas vérifié
 

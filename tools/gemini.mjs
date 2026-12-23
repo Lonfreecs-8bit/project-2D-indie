@@ -8,8 +8,8 @@ const partie = (n) => md.split(/^## /m).find((p) => p.startsWith(`${n}.`));
 const image = (f) => `data:image/png;base64,${lire(f).toString('base64')}`;
 const bloc = (t) => `<button type="button" class="copier">Copier</button><pre tabindex="0">${html(t)}</pre>`;
 const objets = [3, 4].flatMap((n) => partie(n).split(/^### /m).slice(1).map((p) => ({
-  nom: p.split('\n')[0].replace(/^\d+\. /, ''), sert: p.match(/^Sert : (.*?)\. Fichier/m)?.[1] ?? 'personnage du soir 1',
-  fichier: p.match(/ramener\.py (\S+)/)[1], format: n === 4 || +p.match(/(\d+)x145/)[1] > 300 ? '21:9' : '16:9',
+  nom: p.split('\n')[0].replace(/^\d+\. /, ''), sert: p.match(/^Sert : (.*?)\. Fichier/m)?.[1] ?? 'personnage',
+  fichier: p.match(/ramener\.py (\S+)/)[1], format: p.match(/ (\d+)x(\d+) --/).slice(1).reduce((l, h) => l / h) > 2 ? '21:9' : '16:9',
   texte: `${cite(p)}\n\n${p.match(/```json\n([\s\S]*?)\n```/)[1]}`,
 })));
 if (objets.length < 1 || objets.some((o) => !o.texte.includes('interdits'))) throw new Error('un objet est incomplet');

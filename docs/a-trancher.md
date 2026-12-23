@@ -1,6 +1,6 @@
 # À trancher
 
-**Le 23 décembre 2026, Rayan m'a délégué ces choix.** Ils sont tranchés ci-dessous, sauf deux : jouer (2) et mettre en ligne (3). Tout peut encore changer s'il le demande.
+**Le 23 décembre 2026, Rayan m'a délégué ces choix.** Ils sont tranchés ci-dessous, sauf un : jouer (2). Tout peut encore changer s'il le demande.
 
 ## 1. Durée du jeu
 **Pourquoi maintenant :** tu visais 3 heures. L'histoire est complète, mais elle ne les remplit pas. Par calcul, tout lire d'une traite, regarder les films et traduire sans se tromper prend environ 45 minutes, dont 10 pour les audiences du prototype. Le robot, qui ne lit rien et passe les films, finit en 13 minutes. Un vrai joueur cherche et relit : je suppose autour d'une heure, plus s'il fouille. Rien n'est mesuré.
@@ -20,12 +20,7 @@
 **Décision :** en attente. Rayan seul peut jouer.
 
 ## 3. Mettre en ligne la nouvelle version
-**Pourquoi maintenant :** tout est sur la branche de travail. Le jeu en ligne n'a pas bougé.
-**Mon choix en attendant :** B
-- A : fusionner dans `main`. Les parties en cours du prototype s'ouvrent dans la première audience.
-- B : attendre ton essai.
-
-**Décision :** en attente de son oui. La branche se fusionne sans conflit.
+**Fait** le 23 décembre 2026, avec le oui de Rayan. Chaque nouvelle mise en ligne demande un nouveau oui.
 
 ## 4. Le mot « porter » se découvre au soir 2
 **Pourquoi maintenant :** dans le prototype, on corrigeait le mot tout de suite. Le lore place la correction au soir 2.
