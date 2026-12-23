@@ -1,3 +1,6 @@
+// Une mauvaise liasse fait du bruit : on ne trouve pas la date en les essayant toutes, l'index et le tableau de service la donnent.
+const RATE = [['note', 'Une chemise vide. Le tiroir grince jusqu’au bout du couloir.'], ['veilleur', 'Il y a quelqu’un ?'], ['note', 'J’ai le temps de ressortir. Pas celui de chercher au hasard.'], { va: 's2-registre', x: 486 }];
+
 export const SOIR2 = {
   's2-memorial': {
     partie: 'Soir 2', titre: 'La place du mémorial', lieu: 'memorial', largeur: 380, entree: 30, minutes: [4, 6], but: 'Rejoindre le pont pour la deuxième audience',
@@ -8,7 +11,7 @@ export const SOIR2 = {
         ['note', 'Oriel, Colette. Quillet, Lise, 7 ans. Roux, Étienne, maçon.'],
       ] },
       { id: 'gerbe', x: 150, nom: 'Regarder la gerbe', dessin: 'gerbe', fais: [
-        { lire: 'gerbe' },
+        { lire: 'gerbe' }, { pose: { gerbeLue: true } },
       ] },
       { id: 'enfants', x: 222, nom: 'Écouter les enfants', qui: 'enfant', fais: [
         ['enfant', 'Penche, penche, la Kéwikou…', 'Trois enfants sautent dans une flaque, à tour de rôle.'],
@@ -18,9 +21,9 @@ export const SOIR2 = {
       { id: 'facture', x: 282, nom: 'Parler au graveur', qui: 'pons', fais: [
         ['pons', 'Octave Pons, marbrerie. J’attends qu’on me paye, comme tout le monde.', 'Il époussette une lettre du bout du doigt.'],
         { lire: 'facture' },
-        ['pons', 'Vingt-trois tombes, quarante et une croix. Je facture à la lettre, moi, pas au corps.'],
+        ['pons', 'Vingt-trois tombes, quarante et une croix.'],
       ] },
-      { id: 'pont', x: 346, nom: 'Aller au pont', dessin: 'porteRue', va: 's2-pilier' },
+      { id: 'pont', x: 346, nom: 'Aller au pont', dessin: 'porteRue', si: { gerbeLue: true }, va: 's2-pilier' },
     ],
   },
   's2-pilier': {
@@ -43,7 +46,7 @@ export const SOIR2 = {
         ['suzanne', 'Quel bac ? Ma grand-mère disait « prendre le bac ». Elle disait aussi « lui dire merci ».'],
         ['maud', 'À qui ?'],
         ['suzanne', 'J’ai changé le joint du robinet, il goutte encore.', 'Elle regarde ses mains.'],
-        ['suzanne', 'L’autre interprète est allée au registre, la veille de l’eau. Elle est ressortie sans son papier.'],
+        ['suzanne', 'L’autre interprète est allée au registre, deux jours avant l’eau. Elle est ressortie sans son papier.'],
         ['suzanne', 'La nuit, il n’y a qu’un veilleur. Il a l’oreille fine, sauf quand ça tombe fort.'],
         { pose: { registre: true } },
       ] },
@@ -81,10 +84,10 @@ export const SOIR2 = {
             { v: '2', texte: 'Guichet 2', puis: [['note', 'Des querelles de haies. Il y en a pour quarante ans.']] },
             { v: '3', texte: 'Guichet 3', puis: [
               { choix: 'liasse', libre: true, question: 'Quelle liasse ?', options: [
-                { v: '10', texte: 'Le 10', puis: [['note', 'Une chemise vide. Dessus : « guichet fermé ».']] },
+                { v: '10', texte: 'Le 10', puis: RATE },
                 { v: '11', texte: 'Le 11', puis: [{ cine: 'C04' }, { lire: 'piece412' }, { pose: { trouve412: true } }] },
-                { v: '12', texte: 'Le 12', puis: [['note', 'Une chemise vide. Dessus : « guichet fermé ».']] },
-                { v: '13', texte: 'Le 13', puis: [['note', 'Rien. Ce jour-là, plus personne ne tenait de guichet.']] },
+                { v: '12', texte: 'Le 12', puis: RATE },
+                { v: '13', texte: 'Le 13', puis: RATE },
               ] },
             ] },
           ] },
@@ -109,7 +112,7 @@ export const SOIR2 = {
       { audience: 'relire' },
       ['note', 'Kewi, prendre. Keso, porter. Sur la gravure, sous l’image, il y avait un nom.'],
       { lueur: ['keso', 'ku'], geste: 'Elle éclaire le pilier, puis elle-même.' },
-      ['note', 'Kesoku. Celle qui porte.'],
+      ['note', 'Kesoku.'],
       { va: 's2-chambre' },
     ],
   },

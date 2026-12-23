@@ -3,7 +3,7 @@
 
 ## Une phrase propre (`s3-bureau`)
 
-**Lieu :** bureau. **But :** Entendre ce que veut Loisel. **Durée estimée :** 3 à 4 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** bureau. **But :** Entendre ce que veut Loisel. **Durée visée :** 3 à 4 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** aucun. **Lus :** piece, accord.
 
@@ -18,7 +18,7 @@
 - Sinon :
   - **Loisel :** Le veilleur dit que vous marchez la nuit. Couvrez-vous, au moins.
 - **Maud :** Vous avez connu Colette Oriel ?
-- **Loisel :** Elle écrivait très mal. Il fallait lui faire répéter chaque ligne. *(Il ferme la fenêtre. Elle était fermée.)*
+- **Loisel :** Elle écrivait très mal. Il fallait lui faire répéter chaque ligne. *(Il cherche ses lunettes.)*
 - Si `accord` = arrange :
   - **Loisel :** Vous arrangez les phrases, vous me l’avez dit.
 - Sinon :
@@ -30,9 +30,9 @@
 
 ## Rien de spécial (`s3-loge`)
 
-**Lieu :** loge. **But :** Aller sur le pont. **Durée estimée :** 3 à 5 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** loge. **But :** Aller sur le pont. **Durée visée :** 3 à 5 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
-**Indices :** Elle baisse sa lumière quand Maud ment à voix haute.
+**Indices :** Elle baisse sa lumière quand Maud ment à voix haute ; Une lueur régulière dans la brume, en face.
 
 **Drapeaux posés :** rien. **Lus :** rien.
 
@@ -43,8 +43,7 @@
 
 ### Regarder dehors
 
-- *Maud écrit :* Dans la brume, en face, il y a une lueur. Elle s’allume et s’éteint. Trop régulière pour un reflet.
-- **Suzanne :** Ça ? C’est l’eau qui brille.
+- *Maud écrit :* Un second garde, ou une ombre. Le fleuve fait plus de bruit qu’hier.
 
 ### Parler à la gardienne
 
@@ -53,6 +52,8 @@
 - **Maud :** Non. Rien de spécial.
 - Elle dit, sans un mot : Dehors, sur le pont, la grande lumière baisse d’un coup.
 - **Suzanne :** Tiens. L’ampoule, sans doute.
+- **Maud :** Et en face, dans la brume ? Cette lueur qui s’allume et s’éteint ?
+- **Suzanne :** Ça ? C’est l’eau qui brille. *(Elle ne regarde pas.)*
 - Drapeau posé : `rien`
 
 ### Aller sur le pont
@@ -60,9 +61,9 @@ Visible si `rien`.
 
 - Sauvegarde, puis scène `s3-voix`.
 
-## Deux âges (`s3-voix`)
+## Ce soir, elle parle vite (`s3-voix`)
 
-**Lieu :** pontLarge. **But :** Traduire ce qu’elle dit ce soir. **Durée estimée :** 8 à 12 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pontLarge. **But :** Traduire ce qu’elle dit ce soir. **Durée visée :** 8 à 12 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Elle répond avant que le parapluie ait fini ; Deux âges impossibles dans la même nuit.
 
@@ -101,7 +102,7 @@ Visible si `ages`.
 
 ## L’ingénieur demande (`s3-basile`)
 
-**Lieu :** pontLarge. **But :** Répondre à Basile, devant elle. **Durée estimée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pontLarge. **But :** Répondre à Basile, devant elle. **Durée visée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Elle entend ce que Maud dit à Basile.
 
@@ -114,7 +115,7 @@ Visible si `ages`.
 ### Parler à Basile
 
 - **Basile :** Quarante et un ici. Trente-huit là. La troisième pile, je n’arrive pas à la mesurer. *(Il tape le tablier du talon et écoute.)*
-- **Basile :** Vous passez vos nuits avec elle. J’ai besoin d’un fait. Qu’est-ce qu’elle a dit ?
+- **Basile :** Si elle délire, la mairie veut que j’avance les charges. Alors, qu’est-ce qu’elle a dit ?
 - **Choix `basile`** : Elle est penchée derrière eux.
   - ▸ « J’ai sept ans. Mes genoux sont vieux. » (`juste`)
     - **Basile :** Ce n’est pas un fait, ça. *(Il l’écrit quand même.)*
@@ -129,7 +130,7 @@ Visible si `ages`.
 
 ## La barrière du fond (`s3-barriere`)
 
-**Lieu :** pontNuit. **But :** Passer la barrière sans être vue de Suzanne. **Durée estimée :** 6 à 9 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pontNuit. **But :** Passer la barrière sans être vue de Suzanne. **Durée visée :** 6 à 9 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Se cacher :** Suzanne fait sa ronde. Une averse couvre les pas. Se faire prendre ramène à l’entrée, rien n’est perdu.
 - **Suzanne :** Pas par là. C’est plein de trous, et je n’ai qu’une échelle. *(Sa lampe tremble un peu.)*
@@ -147,7 +148,7 @@ Visible si `ages`.
 
 ## La travée rompue (`s3-travee`)
 
-**Lieu :** travee. **But :** Aller jusqu’au bord. **Durée estimée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** travee. **But :** Aller jusqu’au bord. **Durée visée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Une lueur régulière dans la brume, en face.
 
@@ -160,10 +161,10 @@ Visible si `ages`.
 - Sinon :
   - Cinématique C05 : Elle écoute, revient et traduit
   - Énigme : traduire « Il y a quelqu’un ? »
-    - *sira* : Un signe que je connais. Une goutte tombe après : c’est une question. Réponse : quelqu’un. Fausses pistes : du feu, de l’eau, un bateau, un pont.
+    - *sira* : Le signe de « gens », mais une seule silhouette. Une goutte tombe après : c’est une question. Réponse : quelqu’un. Fausses pistes : tout le monde, personne, des noyés, des enfants.
   - **Maud :** Oui. *(Elle n’a pas de feu, ici. Elle le dit tout haut.)*
   - Cinématique C06 : La lueur répond
-  - *Maud écrit :* Quarante et une croix gravées après coup. Combien d’entre eux tiennent cette lampe ?
+  - *Maud écrit :* Quarante et une croix, gravées après coup.
   - Drapeau posé : `vivants`
 
 ### Revenir
@@ -173,7 +174,7 @@ Visible si `vivants`.
 
 ## Tout haut (`s3-parler`)
 
-**Lieu :** pontLarge. **But :** Lui parler, sans parapluie. **Durée estimée :** 5 à 7 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pontLarge. **But :** Lui parler, sans parapluie. **Durée visée :** 5 à 7 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Pour redire les phrases des autres, il faut les comprendre.
 
@@ -185,12 +186,12 @@ Visible si `vivants`.
   - **Maud :** À demain. *(Un éclat, un seul.)*
 - Sinon :
   - **Maud :** Tu m’entends, là ? Sans la lumière ?
-  - Elle dit *na su shuru* : Elle répond avant la fin de la phrase.
+  - Elle dit *shuru* : Un seul mot, avant la fin de la phrase.
   - **Maud :** Depuis le début. Tout ce que j’ai dit devant toi.
   - Si `basile` = mensonge :
     - **Choix `excuse`**
       - ▸ « J’ai menti à Basile. » (`oui`)
-        - Elle dit *na su shuru* : La même phrase. Moins fort.
+        - Elle dit *shuru* : Le même mot. Moins fort.
       - ▸ « Je le corrigerai demain. » (`non`)
         - Elle dit, sans un mot : Elle se redresse à moitié, puis revient.
   - Sinon :
@@ -206,13 +207,13 @@ Visible si `parle`.
 
 ## Répéter (`s3-chambre`)
 
-**Lieu :** chambre. **But :** Finir la journée. **Durée estimée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** chambre. **But :** Finir la journée. **Durée visée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** nom3. **Lus :** theorie, nom3.
 
 ### Écrire
 
-- *Maud écrit :* Quelqu’un parle, elle écoute, elle redit. Dix-neuf ans sans un jour de congé, et personne pour la relire.
+- *Maud écrit :* Dix-neuf ans sans un jour de congé.
 - Si `theorie` = autre :
   - *Maud écrit :* Je l’avais écrit avant de le voir. Ça ne m’arrive jamais.
 - Sinon :

@@ -3,9 +3,11 @@
 
 ## La place du mémorial (`s2-memorial`)
 
-**Lieu :** memorial. **But :** Rejoindre le pont pour la deuxième audience. **Durée estimée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** memorial. **But :** Rejoindre le pont pour la deuxième audience. **Durée visée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** 64 noms, 41 sans corps ; La gerbe est payée par Loisel lui-même.
+
+**Drapeaux posés :** gerbeLue. **Lus :** gerbeLue.
 
 ### Lire les noms
 
@@ -15,6 +17,7 @@
 ### Regarder la gerbe
 
 - À lire, « Un reçu, dans les fleurs » : Une gerbe, 64 lys. Payé comptant par M. Loisel. Au dos : « Ne pas envoyer la note à la mairie. »
+- Drapeau posé : `gerbeLue`
 
 ### Écouter les enfants
 
@@ -26,15 +29,16 @@
 
 - **Pons :** Octave Pons, marbrerie. J’attends qu’on me paye, comme tout le monde. *(Il époussette une lettre du bout du doigt.)*
 - À lire, « Marbrerie Pons » : 64 noms gravés, au tarif de la lettre. Dont 41 sans corps retrouvé : ajouter une croix, sans supplément. Tampon : IMPAYÉ.
-- **Pons :** Vingt-trois tombes, quarante et une croix. Je facture à la lettre, moi, pas au corps.
+- **Pons :** Vingt-trois tombes, quarante et une croix.
 
 ### Aller au pont
+Visible si `gerbeLue`.
 
 - Sauvegarde, puis scène `s2-pilier`.
 
 ## Ce qu’elle éclaire (`s2-pilier`)
 
-**Lieu :** pont. **But :** Comprendre ce que montre sa lumière. **Durée estimée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pont. **But :** Comprendre ce que montre sa lumière. **Durée visée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** La gravure du bac ne montre aucun bateau ; Le signe keso est gravé sous l’image.
 
@@ -46,7 +50,7 @@
 
 ## La pièce qui manque (`s2-loge`)
 
-**Lieu :** loge. **But :** Trouver qui a déjà vu ce signe. **Durée estimée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** loge. **But :** Trouver qui a déjà vu ce signe. **Durée visée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** registre. **Lus :** suzanneSait, registre.
 
@@ -64,7 +68,7 @@
 - **Suzanne :** Quel bac ? Ma grand-mère disait « prendre le bac ». Elle disait aussi « lui dire merci ».
 - **Maud :** À qui ?
 - **Suzanne :** J’ai changé le joint du robinet, il goutte encore. *(Elle regarde ses mains.)*
-- **Suzanne :** L’autre interprète est allée au registre, la veille de l’eau. Elle est ressortie sans son papier.
+- **Suzanne :** L’autre interprète est allée au registre, deux jours avant l’eau. Elle est ressortie sans son papier.
 - **Suzanne :** La nuit, il n’y a qu’un veilleur. Il a l’oreille fine, sauf quand ça tombe fort.
 - Drapeau posé : `registre`
 
@@ -75,7 +79,7 @@ Visible si `registre`.
 
 ## La verrière (`s2-registre`)
 
-**Lieu :** registre. **But :** Atteindre les guichets sans être vue. **Durée estimée :** 6 à 9 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** registre. **But :** Atteindre les guichets sans être vue. **Durée visée :** 6 à 9 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** La pluie couvre les pas.
 
@@ -93,7 +97,7 @@ Visible si `registre`.
 
 ## La pièce 412 (`s2-guichets`)
 
-**Lieu :** guichets. **But :** Retrouver le papier de l’interprète. **Durée estimée :** 9 à 13 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** guichets. **But :** Retrouver le papier de l’interprète. **Durée visée :** 9 à 13 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Les initiales A. L. sur le tampon ; Une pièce jamais traitée n’est jamais partie du guichet.
 
@@ -131,15 +135,24 @@ Visible si `indexLu`.
     - ▸ Guichet 3
       - **Choix (libre, on peut recommencer)** : Quelle liasse ?
         - ▸ Le 10
-          - *Maud écrit :* Une chemise vide. Dessus : « guichet fermé ».
+          - *Maud écrit :* Une chemise vide. Le tiroir grince jusqu’au bout du couloir.
+          - **Le veilleur :** Il y a quelqu’un ?
+          - *Maud écrit :* J’ai le temps de ressortir. Pas celui de chercher au hasard.
+          - Sauvegarde, puis scène `s2-registre`.
         - ▸ Le 11
           - Cinématique C04 : La pièce 412
           - À lire, « Pièce 412. Rectificatif » : Erreur de ma part, page 1 du lexique. Ce signe ne veut pas dire « prendre ». Il veut dire Prévenir Rive-Basse ce soir. C. Oriel. Signes : keso (sens caché). Tampon : REÇU, À TRAITER. A. L..
           - Drapeau posé : `trouve412`
         - ▸ Le 12
-          - *Maud écrit :* Une chemise vide. Dessus : « guichet fermé ».
+          - *Maud écrit :* Une chemise vide. Le tiroir grince jusqu’au bout du couloir.
+          - **Le veilleur :** Il y a quelqu’un ?
+          - *Maud écrit :* J’ai le temps de ressortir. Pas celui de chercher au hasard.
+          - Sauvegarde, puis scène `s2-registre`.
         - ▸ Le 13
-          - *Maud écrit :* Rien. Ce jour-là, plus personne ne tenait de guichet.
+          - *Maud écrit :* Une chemise vide. Le tiroir grince jusqu’au bout du couloir.
+          - **Le veilleur :** Il y a quelqu’un ?
+          - *Maud écrit :* J’ai le temps de ressortir. Pas celui de chercher au hasard.
+          - Sauvegarde, puis scène `s2-registre`.
 
 ### Décider pour la pièce
 Visible si `trouve412`.
@@ -155,7 +168,7 @@ Visible si `trouve412`.
 
 ## La même phrase (`s2-aveu`)
 
-**Lieu :** pont. **But :** Corriger le carnet, et retourner la voir. **Durée estimée :** 5 à 7 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pont. **But :** Corriger le carnet, et retourner la voir. **Durée visée :** 5 à 7 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Seule la créature confirme le mot corrigé.
 
@@ -165,12 +178,12 @@ Visible si `trouve412`.
 - Audience `relire` (énigmes du prototype, dans `pont.js`)
 - *Maud écrit :* Kewi, prendre. Keso, porter. Sur la gravure, sous l’image, il y avait un nom.
 - Elle dit *keso ku* : Elle éclaire le pilier, puis elle-même.
-- *Maud écrit :* Kesoku. Celle qui porte.
+- *Maud écrit :* Kesoku.
 - Sauvegarde, puis scène `s2-chambre`.
 
 ## Deux signes (`s2-chambre`)
 
-**Lieu :** chambre. **But :** Finir la journée. **Durée estimée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** chambre. **But :** Finir la journée. **Durée visée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** nom2. **Lus :** pv, piece, nom2.
 

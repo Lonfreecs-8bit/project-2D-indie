@@ -292,7 +292,7 @@ Son : pluie.
 
 Son : corde grave.
 
-**C08-S02**, de 9 à 20 s. Le pont tient parce qu’elle le tient. *compréhension.*
+**C08-S02**, de 9 à 20 s. Le pont est rompu. Les phrases passent encore, parce qu’elle est là. *compréhension.*
 
 ```text
 ┌──────────────────────────────────────────────┐
@@ -503,12 +503,11 @@ Son : pluie, puis rien.
 
 ## C14. L’épilogue, sur le trajet du début (20 s)
 
-**C14-S01**, de 0 à 10 s. Le même pont, le même pas, dans l’autre sens. *départ.*
+**C14-S01**, de 0 à 10 s. Le même trajet, le même pas, dans l’autre sens. *départ.*
 
 ```text
 ┌──────────────────────────────────────────────┐
-│ 0.90 S10.fond                                │
-│ 0.45 S10.pont                                │
+│ 0.90 S05.fond                                │
 │ 0.40 S10.maud                                │
 └──────────────────────────────────────────────┘ travelling lent, zoom 1.3 à 1.5
 ```
@@ -519,8 +518,7 @@ Son : le thème, au piano seul ; pas.
 
 ```text
 ┌──────────────────────────────────────────────┐
-│ 0.90 S10.fond                                │
-│ 0.45 S10.pont                                │
+│ 0.90 S05.fond                                │
 │ 0.40 S10.maud                                │
 └──────────────────────────────────────────────┘ zoom arrière, zoom 1.5 à 1.05
 ```

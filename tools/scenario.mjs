@@ -56,7 +56,7 @@ ecrire('README.md', `${TETE}# Le scénario
 ${lignes.join('\n')}
 | **Total** | | **${total[0]} à ${total[1]}** |
 
-**Attention : ces minutes sont celles que vise le lore, pas des mesures.** Une simulation sans hésitation donne un plancher d’environ **${plancher} minutes** : ${lus.mots} mots lus, ${lus.repliques} répliques, ${Math.round(cine / 60)} min de cinématiques, ${lus.dechiffrements} traductions, sans compter les audiences du prototype (environ 10 min avec de vrais joueurs) ni les infiltrations. L’écart avec les 3 heures visées est grand : le contenu écrit ne les remplit probablement pas. Le point est dans `docs/a-trancher.md`. Seul un vrai test donnera la durée réelle.
+**Attention : ces minutes sont celles que vise le lore, pas des mesures.** Une simulation sans hésitation donne un plancher d’environ **${plancher} minutes** : ${lus.mots} mots lus, ${lus.repliques} répliques, ${Math.round(cine / 60)} min de cinématiques, ${lus.dechiffrements} traductions, sans compter les audiences du prototype (environ 10 min avec de vrais joueurs) ni les infiltrations. L’écart avec les 3 heures visées est grand : le contenu écrit ne les remplit probablement pas. Le point est dans [a-trancher](../a-trancher.md). Seul un vrai test donnera la durée réelle.
 
 Autres documents : [choix et conséquences](choix.md), [story-board](story-board.md), [inventaire](inventaire.md), [homalo](homalo.md), [marque du titre](marque-du-titre.md).
 `);
@@ -99,6 +99,6 @@ Paul ne vient que si le message est adouci. Hélène et les enfants ne viennent 
 | Procès-verbal conforme | Phrase fausse, ou silence |
 | Sans interprète | Les huit messages justes, puis le silence |
 
-**Preuve :** la pièce 412 prise ; ou laissée, si Maud parle seule à Loisel, qui avoue ; ou copiée, si elle l’accuse devant au moins trois destinataires.
+**Preuve :** la pièce 412 prise, si Maud la montre en accusant Loisel ; ou laissée, si Maud parle seule à Loisel, qui avoue ; ou copiée, si elle l’accuse devant au moins trois destinataires.
 `);
 console.log(total, 'plancher', plancher, lus.mots, 'mots');

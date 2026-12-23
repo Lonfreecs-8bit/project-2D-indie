@@ -22,11 +22,11 @@ export const SOIR5 = {
     indices: ['Ceux qui viennent dépendent des messages remis'],
     objets: [
       { id: 'vide', x: 96, nom: 'Compter les gens', dessin: 'rien', fais: [
-        { si: { quai5: true }, puis: [['note', 'Ils sont au moins cinq. Je les connais tous.']], sinon: [['note', 'Il y a du monde. Mais ceux à qui j’ai parlé, je les cherche encore.']] },
+        { si: { quai5: true }, puis: [['note', 'Ils sont au moins cinq. Je les connais tous.']], sinon: [['note', 'Ils ne sont pas cinq. Je recompte.']] },
       ] },
-      present('helene', 140, 'Parler à Hélène', { heleneVient: true }, [['helene', 'Mon mari tient le parapluie. Le second. Il voulait voir le premier.']]),
+      present('helene', 140, 'Parler à Hélène', { heleneVient: true }, [['helene', 'Mon mari tient le parapluie. Le second. Il voulait savoir qui j’ai attendu.']]),
       present('paul', 190, 'Parler à Paul', { paulVient: true }, [['paul', 'Je ne m’approche pas du bord. Je regarde d’ici.', 'Il a mis des gants, une paire entière.']]),
-      present('enfant', 240, 'Parler aux enfants', { enfantsVient: true }, [['enfant', 'On fait deux coups, un silence. Et en face, ils font pareil !']]),
+      present('enfant', 240, 'Parler aux enfants', { enfantsVient: true }, [['enfant', 'On fait deux coups, un silence. Et en face, ils font pareil !'], ['enfant', 'Sous l’image du pilier, il y a le même signe que le sien. C’est « porter », hein ?']]),
       present('pons', 285, 'Parler à Pons', { ponsVient: true }, [['pons', 'Je viens pour une affaire de douze francs. Ne faites pas cette tête.']]),
       present('basile', 335, 'Parler à Basile', {}, [
         { si: { m5: 'juste' }, puis: [['basile', 'La troisième part la première. J’ai vidé ce côté du quai.', 'Il montre une corde tendue, bien droite.']],
@@ -52,6 +52,7 @@ export const SOIR5 = {
         { choix: 'loisel', question: 'Il replie la feuille. Il attend.', options: [
           { v: 'accuse', texte: 'L’accuser devant tous', puis: [
             ['maud', 'A. L. C’est vous. Vous teniez le guichet trois.'],
+            ['maud', 'Colette Oriel avait corrigé un mot. Vous avez tamponné la correction, et la barrière est restée fermée.'],
             ['loisel', 'Je tamponnais deux cents papiers par jour.', 'Il cherche quelqu’un des yeux.'],
             { si: { piece: 'prise' }, puis: [['foule', 'Faites voir. Faites passer !', 'La pièce 412 va de main en main, sous les parapluies.']] },
             { si: { piece: 'copie' }, puis: [['foule', 'C’est votre écriture, ça, pas la sienne.']] },
@@ -90,6 +91,7 @@ export const SOIR5 = {
     debut: [
       { lueur: ['na', 'su', 'keso'], geste: 'Trois signes. Les mêmes, dans le même ordre. La ville entière les a déjà vus.' },
       ['foule', 'Qu’est-ce qu’elle dit ? Qu’est-ce qu’elle dit ?'],
+      ['foule', 'Prendre ! C’est dans le lexique ! Elle a dit prendre !'],
       { choix: 'voix', question: 'Maud se tourne vers le quai.', options: [
         { v: 'traduit', texte: 'Traduire', puis: [{ phraseFinale: true }] },
         { v: 'tait', texte: 'Ne rien dire', puis: [['note', 'Je ferme la bouche. J’ouvre le parapluie.']] },
@@ -97,12 +99,12 @@ export const SOIR5 = {
       { fin: true },
       { si: { fin: 'bac' }, puis: [
         ['foule', 'Porter ? Elle a dit porter ?'],
-        ['suzanne', 'Poussez-vous. Ma fille est en face.', 'Elle marche la première. La créature baisse la main jusqu’au quai.'],
+        { si: { m2: ['juste', 'adouci'] }, puis: [['suzanne', 'Poussez-vous. Ma fille est en face.', 'Elle marche la première. La créature baisse la main jusqu’au quai.']],
+          sinon: [['suzanne', 'Poussez-vous. Dix-neuf ans que je l’éclaire.', 'Elle marche la première. La créature baisse la main jusqu’au quai.']] },
         { cine: 'C10' },
       ] },
       { si: { fin: 'prend' }, puis: [
-        ['foule', 'C’est ce qu’on nous a déjà dit, il y a dix-neuf ans.'],
-        ['maud', 'Non. On vous a dit autre chose.', 'Quatre personnes avancent. Les autres reculent d’un pas.'],
+        ['maud', 'Il y a dix-neuf ans, on vous a dit autre chose.', 'Quatre personnes avancent. Les autres reculent d’un pas.'],
         { cine: 'C11' },
       ] },
       { si: { fin: 'conforme' }, puis: [
@@ -126,7 +128,7 @@ export const EPILOGUE = {
     objets: [
       { id: 'feu', x: 120, nom: 'Regarder le feu', dessin: 'feu', fais: [
         { si: { fin: 'bac' }, puis: [['note', 'Il n’y a plus de pont, plus de feu. On a gardé le socle. Des gens s’y assoient pour attendre.']] },
-        { si: { fin: 'prend' }, puis: [['note', 'Le feu est resté de ce côté. D’ici, on le voit très bien. On ne sait pas s’ils nous voient.']] },
+        { si: { fin: 'prend' }, puis: [['note', 'De l’île, on voyait très bien le feu. On ne savait pas s’ils nous voyaient.']] },
         { si: { fin: 'conforme' }, puis: [['suzanne', 'Deux coups. Un silence.', 'Elle regarde le fleuve. Rien.'], ['suzanne', 'Je vais remettre une soixante.']] },
         { si: { fin: 'sans' }, puis: [['note', 'Quelqu’un a accroché une lampe de poche à côté du feu. En dessous, au crayon : « Servez-vous. »']] },
       ] },
@@ -141,8 +143,8 @@ export const EPILOGUE = {
     partie: 'Épilogue', titre: 'La pierre', lieu: 'memorial', variante: 'jour', largeur: 380, entree: 30, minutes: [3, 5], but: 'Partir',
     objets: [
       { id: 'noms', x: 108, nom: 'Lire les noms', dessin: 'stele', fais: [
-        { si: { fin: 'bac' }, puis: [['pons', 'Vingt-neuf noms à reboucher. Je n’ai jamais facturé ça.', 'Il rebouche un prénom, du bout du pouce.']] },
-        { si: { fin: 'prend' }, puis: [['note', 'Soixante-neuf noms. Le mien est bien écrit, au moins.']] },
+        { si: { fin: 'bac' }, puis: [['pons', 'Vingt-neuf noms à reboucher. Les douze autres, ils ont leur tombe là-bas.', 'Il rebouche un prénom, du bout du pouce.']] },
+        { si: { fin: 'prend' }, puis: [['note', 'Je suis revenue, une heure. Soixante-neuf noms. Le mien est bien écrit, au moins.']] },
         { si: { fin: 'conforme' }, puis: [['note', 'Soixante-quatre noms. La gerbe est neuve. Le reçu est encore dedans.']] },
         { si: { fin: 'sans' }, puis: [['enfant', 'Penche, penche, la Kesoku…'], ['enfant', 'On a changé la fin. Personne ne nous a grondés.']] },
       ] },

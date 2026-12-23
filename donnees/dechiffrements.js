@@ -11,15 +11,15 @@ export const DECHIFFREMENTS = {
   attends: { phrase: ['na', 'su', 'pusi'], francais: 'Je t’attends.', inconnus: {
     pusi: { juste: 'attendre', faux: ['oublier', 'appeler', 'quitter', 'compter'], note: 'La même lueur, au même endroit, toutes les trois secondes. Rien d’autre ne bouge.' } } },
   quelquun: { phrase: ['sira'], francais: 'Il y a quelqu’un ?', inconnus: {
-    sira: { juste: 'quelqu’un', faux: ['du feu', 'de l’eau', 'un bateau', 'un pont'], note: 'Un signe que je connais. Une goutte tombe après : c’est une question.' } } },
+    sira: { juste: 'quelqu’un', faux: ['tout le monde', 'personne', 'des noyés', 'des enfants'], note: 'Le signe de « gens », mais une seule silhouette. Une goutte tombe après : c’est une question.' } } },
   quelquun2: { phrase: ['sira'], francais: 'Il y a quelqu’un ?', inconnus: {
     sira: { juste: 'quelqu’un', faux: ['la ville', 'maman', 'du bruit', 'le fleuve'], note: 'Le même signe que cette nuit, au bord du vide. Tracé tout en bas de la page.' } } },
   lampe: { phrase: ['sume', 'shira', 'pano', 'su', 'mika'], francais: 'Tu peux éteindre la lumière, maman. Je sais que tu es là.', inconnus: {
     sume: { juste: 'maman', faux: ['madame', 'ma sœur', 'gardienne', 'petite'], note: 'Le signe de « toi », penché sur quelque chose de petit.' },
     pano: { juste: 'éteindre', faux: ['allumer', 'réparer', 'suivre', 'vendre'], note: 'Le même geste que le soir, à onze heures.' },
-    mika: { juste: 'savoir', faux: ['craindre', 'croire', 'rêver', 'oublier'], note: 'Sa lumière ne tremble pas du tout.' } } },
+    mika: { juste: 'savoir', faux: ['craindre', 'espérer', 'rêver', 'oublier'], note: 'Sa lumière ne tremble pas. Elle ne cherche rien.' } } },
   joseph: { phrase: ['na', '!pusi'], francais: 'Ne m’attends pas.', inconnus: {
-    '!pusi': { juste: 'ne pas attendre', faux: ['attendre encore', 'attendre ensemble', 'attendre un peu', 'attendre en vain'], note: 'Un signe que je connais. Une ombre passe dessus.' } } },
+    '!pusi': { juste: 'ne pas attendre', faux: ['ne pas oublier', 'ne pas appeler', 'ne pas quitter', 'ne pas compter'], note: 'Un signe que je connais. Une ombre passe dessus.' } } },
   madeleine: { phrase: ['su', 'na', 'kasi', 'pano'], francais: 'Tu as lâché ma main.', inconnus: {
     kasi: { juste: 'main', faux: ['maison', 'lettre', 'valise', 'nom'], note: 'Cinq petites lueurs, serrées.' },
     pano: { juste: 'lâcher', faux: ['serrer', 'réchauffer', 'tenir', 'chercher'], note: 'Le signe d’éteindre. Mais ici, les cinq lueurs s’écartent.' } } },
@@ -28,7 +28,7 @@ export const DECHIFFREMENTS = {
     rusi: { juste: 'céder', faux: ['tenir', 'monter', 'sonner', 'attendre'], note: 'Le trait se coupe au milieu.' } } },
   francs: { phrase: ['na', 'su', 'sawe', '!mine'], francais: 'Je n’ai pas oublié tes douze francs.', inconnus: {
     sawe: { juste: 'francs', faux: ['clous', 'chansons', 'cousins', 'verres'], note: 'Douze gouttes, bien rangées. Elles tintent.' },
-    '!mine': { juste: 'ne pas oublier', faux: ['ne pas rendre', 'ne pas vouloir', 'ne pas trouver', 'ne pas compter'], note: 'Le signe de « perdu ». Une ombre passe dessus.' } } },
+    '!mine': { juste: 'ne pas oublier', faux: ['ne pas rendre', 'ne pas vouloir', 'ne pas trouver', 'ne pas compter'], note: 'Le signe de « perdu », mais tout près de la tête. Une ombre passe dessus.' } } },
   colette: { phrase: ['na', 'weko', 'su', 'homa', 'hani'], francais: 'C’est moi qui me suis trompée. Ne répare pas ma phrase, dis la tienne.', inconnus: {
     weko: { juste: 'tromper', faux: ['noyer', 'cacher', 'marier', 'taire'], note: 'Le signe commence bien, puis part de travers. Elle le refait exprès.' },
     homa: { juste: 'phrase', faux: ['clé', 'route', 'lampe', 'faute'], note: 'Plusieurs éclats liés, sans silence entre eux.' },

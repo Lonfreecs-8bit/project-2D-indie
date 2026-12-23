@@ -3,7 +3,7 @@
 
 ## L’arrivée (`p-pont`)
 
-**Lieu :** pont. **But :** Traverser le pont jusqu’à la barrière. **Durée estimée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pont. **But :** Traverser le pont jusqu’à la barrière. **Durée visée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Elle se penche quand Maud approche, et ne frappe pas.
 
@@ -15,7 +15,7 @@
 
 ## La place de la mairie (`p-place`)
 
-**Lieu :** place. **But :** Entrer à la mairie. **Durée estimée :** 1 à 2 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** place. **But :** Entrer à la mairie. **Durée visée :** 1 à 2 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 ### Lire l’affiche
 
@@ -33,7 +33,7 @@
 
 ## Le contrat (`p-bureau`)
 
-**Lieu :** bureau. **But :** Signer le contrat. **Durée estimée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** bureau. **But :** Signer le contrat. **Durée visée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** accord. **Lus :** aucun.
 
@@ -63,7 +63,7 @@
 
 ## La chambre (`p-chambre`)
 
-**Lieu :** chambre. **But :** Se coucher, ou regarder le pont. **Durée estimée :** 3 à 4 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** chambre. **But :** Se coucher, ou regarder le pont. **Durée visée :** 3 à 4 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** feuVu. **Lus :** feuVu.
 

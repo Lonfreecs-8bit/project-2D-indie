@@ -1,6 +1,6 @@
 // Les huit messages. Chaque remise : juste, adouci ou gardé. Qui vient sur le quai : voir fins.js.
 const remise = (id, question, juste, adouci, garde) => ({ choix: id, question, options: [
-  { v: 'juste', texte: juste[0], puis: juste[1] }, { v: 'adouci', texte: adouci[0], puis: adouci[1] }, { v: 'garde', texte: 'Ne rien dire', puis: garde },
+  { v: 'adouci', texte: adouci[0], puis: adouci[1] }, { v: 'juste', texte: juste[0], puis: juste[1] }, { v: 'garde', texte: 'Ne rien dire', puis: garde },
 ] });
 const porteDe = (id, x, nom, va) => ({ id, x, nom, dessin: 'porteRue', va, si: { [`${id}Vu`]: false } });
 
@@ -51,8 +51,8 @@ export const SOIR4 = {
       { id: 'botte', x: 84, nom: 'Regarder la botte', dessin: 'botte', fais: [{ lire: 'botte' }] },
       { id: 'suzanne', x: 158, nom: 'Parler à Suzanne', qui: 'suzanne', dessin: 'table', fais: [
         ['suzanne', 'Chez moi, il n’y a que des ampoules de quarante. C’est bête, non ?'],
-        ['maud', 'La botte, dans la loge. Vous m’avez dit qu’on l’avait trouvée.'],
-        ['suzanne', 'Je l’ai trouvée. C’est vrai, ça.', 'Elle essuie une tasse propre.'],
+        ['maud', 'La botte de la loge. Vous l’avez rapportée. Vous m’avez dit qu’on l’avait trouvée.'],
+        ['suzanne', 'Je l’ai trouvée. C’est vrai, ça.'],
         remise('m1', '« J’ai sept ans et j’ai perdu ma botte. »', ['Le dire mot pour mot', [
           ['suzanne', 'La gauche.', 'Elle a répondu trop vite.'],
           ['suzanne', 'Je lui avais dit de les mettre à sécher ensemble.'],
@@ -64,7 +64,7 @@ export const SOIR4 = {
         { dechiffrer: 'lampe' },
         remise('m2', '« Tu peux éteindre la lumière, maman. Je sais que tu es là. »', ['Le dire mot pour mot', [
           ['suzanne', 'Maman ?'],
-          ['suzanne', 'Elle ne m’appelait pas maman. Elle disait Zanne. Il faut avoir grandi, pour dire maman.', 'Elle éteint la lampe de la cuisine. Elle reste assise dans le noir.'],
+          ['suzanne', 'Elle ne m’appelait pas maman. Elle disait Zanne.', 'Elle éteint la lampe de la cuisine. Elle reste assise dans le noir.'],
         ]], ['Dire que Lise sait qu’elle est là', [
           ['suzanne', 'Alors je continue. Tous les onze jours. Bon.', 'Elle compte les ampoules qui restent.'],
         ]], [['suzanne', 'Vous en avez un autre, dans votre carnet. Je vois bien que vous tenez la page.'], ['maud', 'Il n’est pas fini.']]),
@@ -102,7 +102,7 @@ export const SOIR4 = {
         ['maud', 'Votre mère s’appelait Madeleine.'],
         ['paul', 'Elle est sur la pierre. Quatrième colonne. J’avais seize ans, je nageais bien.'],
         { dechiffrer: 'madeleine' },
-        ['note', 'Celui-là date d’il y a longtemps. Le signe suivant, elle me l’a montré éteint : celle qui parlait n’est plus là.'],
+        ['note', 'À côté de ce message, elle a dessiné une lampe éteinte. Il n’y en aura pas d’autre.'],
         remise('m4', '« Tu as lâché ma main. »', ['Le dire mot pour mot', [
           ['paul', 'Oui.', 'Il sort sa main de sa poche et la regarde.'],
           ['paul', 'Dix-neuf ans que j’attends que quelqu’un le dise. Sortez, maintenant, s’il vous plaît.'],
@@ -116,7 +116,7 @@ export const SOIR4 = {
     ],
   },
   's4-basile': {
-    partie: 'Soir 4', titre: 'La troisième pile', lieu: 'interieur', variante: 'basile', largeur: 240, entree: 30, minutes: [5, 7], but: 'Remettre, ou non, le message de son père',
+    partie: 'Soir 4', titre: 'Les allumettes', lieu: 'interieur', variante: 'basile', largeur: 240, entree: 30, minutes: [5, 7], but: 'Remettre, ou non, le message de son père',
     objets: [
       { id: 'maquette', x: 88, nom: 'Regarder la maquette', dessin: 'maquette', fais: [['note', 'Le pont en allumettes, avant la rupture. La troisième pile a été recollée plusieurs fois.']] },
       { id: 'planche', x: 118, nom: 'Regarder la planche', dessin: 'planche', fais: [{ lire: 'planche' }] },
@@ -138,7 +138,7 @@ export const SOIR4 = {
     ],
   },
   's4-pons': {
-    partie: 'Soir 4', titre: 'Douze francs', lieu: 'interieur', variante: 'pons', largeur: 240, entree: 30, minutes: [3, 5], but: 'Remettre, ou non, le message de Victor',
+    partie: 'Soir 4', titre: 'L’ardoise', lieu: 'interieur', variante: 'pons', largeur: 240, entree: 30, minutes: [3, 5], but: 'Remettre, ou non, le message de Victor',
     objets: [
       { id: 'ardoise', x: 90, nom: 'Lire l’ardoise', dessin: 'ardoise', fais: [['note', '« Me doivent : la mairie. L’église. Anselme V., 12 F. » La dernière ligne n’a jamais été effacée.']] },
       { id: 'pons', x: 160, nom: 'Parler à Pons', qui: 'pons', dessin: 'table', fais: [
@@ -165,7 +165,7 @@ export const SOIR4 = {
           { cine: 'C07' },
           { choix: 'm8', question: '« C’est moi qui me suis trompée. Ne répare pas ma phrase, dis la tienne. »', options: [
             { v: 'juste', texte: 'Le recopier tel quel', puis: [['note', 'Je n’ai rien arrangé. Même pas la ponctuation.']] },
-            { v: 'adouci', texte: 'Écrire : « Fais de ton mieux. »', puis: [['note', 'C’est plus facile à relire. C’est moins à moi.']] },
+            { v: 'adouci', texte: 'Écrire : « Fais de ton mieux. »', puis: [['note', 'C’est plus facile à relire.']] },
             { v: 'garde', texte: 'Arracher la page', puis: [['note', 'La page flotte un moment, puis elle prend l’eau.']] },
           ] },
           { pose: { coletteVu: true } },

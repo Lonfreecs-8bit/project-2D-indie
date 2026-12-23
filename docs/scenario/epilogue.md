@@ -3,7 +3,7 @@
 
 ## Le même trajet (`e-pont`)
 
-**Lieu :** epilogue. **But :** Marcher jusqu’à la place. **Durée estimée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** epilogue. **But :** Marcher jusqu’à la place. **Durée visée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** aucun. **Lus :** fin, m5.
 
@@ -12,7 +12,7 @@
 - Si `fin` = bac :
   - *Maud écrit :* Il n’y a plus de pont, plus de feu. On a gardé le socle. Des gens s’y assoient pour attendre.
 - Si `fin` = prend :
-  - *Maud écrit :* Le feu est resté de ce côté. D’ici, on le voit très bien. On ne sait pas s’ils nous voient.
+  - *Maud écrit :* De l’île, on voyait très bien le feu. On ne savait pas s’ils nous voyaient.
 - Si `fin` = conforme :
   - **Suzanne :** Deux coups. Un silence. *(Elle regarde le fleuve. Rien.)*
   - **Suzanne :** Je vais remettre une soixante.
@@ -34,16 +34,16 @@ Visible si `fin` = bac ou conforme ou sans.
 
 ## La pierre (`e-place`)
 
-**Lieu :** memorial, jour. **But :** Partir. **Durée estimée :** 3 à 5 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** memorial, jour. **But :** Partir. **Durée visée :** 3 à 5 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** aucun. **Lus :** fin, m8.
 
 ### Lire les noms
 
 - Si `fin` = bac :
-  - **Pons :** Vingt-neuf noms à reboucher. Je n’ai jamais facturé ça. *(Il rebouche un prénom, du bout du pouce.)*
+  - **Pons :** Vingt-neuf noms à reboucher. Les douze autres, ils ont leur tombe là-bas. *(Il rebouche un prénom, du bout du pouce.)*
 - Si `fin` = prend :
-  - *Maud écrit :* Soixante-neuf noms. Le mien est bien écrit, au moins.
+  - *Maud écrit :* Je suis revenue, une heure. Soixante-neuf noms. Le mien est bien écrit, au moins.
 - Si `fin` = conforme :
   - *Maud écrit :* Soixante-quatre noms. La gerbe est neuve. Le reçu est encore dedans.
 - Si `fin` = sans :

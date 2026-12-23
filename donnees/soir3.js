@@ -8,7 +8,7 @@ export const SOIR3 = {
           ['loisel', 'On est entré au registre cette nuit. J’ai fait mettre un second homme à la barrière.', 'Il ne demande pas qui.'],
         ], sinon: [['loisel', 'Le veilleur dit que vous marchez la nuit. Couvrez-vous, au moins.']] },
         ['maud', 'Vous avez connu Colette Oriel ?'],
-        ['loisel', 'Elle écrivait très mal. Il fallait lui faire répéter chaque ligne.', 'Il ferme la fenêtre. Elle était fermée.'],
+        ['loisel', 'Elle écrivait très mal. Il fallait lui faire répéter chaque ligne.', 'Il cherche ses lunettes.'],
         { si: { accord: 'arrange' }, puis: [['loisel', 'Vous arrangez les phrases, vous me l’avez dit.']], sinon: [['loisel', 'Vous traduisez, c’est tout. Vous me l’avez dit.']] },
         ['loisel', 'Il me faudrait une phrase propre pour demain. « La riveraine consent à partir. » Quelque chose comme ça.'],
         ['maud', 'Et si elle ne le dit pas ?'],
@@ -19,12 +19,11 @@ export const SOIR3 = {
   },
   's3-loge': {
     partie: 'Soir 3', titre: 'Rien de spécial', lieu: 'loge', largeur: 240, entree: 34, minutes: [3, 5], but: 'Aller sur le pont',
-    indices: ['Elle baisse sa lumière quand Maud ment à voix haute'],
+    indices: ['Elle baisse sa lumière quand Maud ment à voix haute', 'Une lueur régulière dans la brume, en face'],
     objets: [
       { id: 'garde', x: 80, nom: 'Lire le vieux carnet', dessin: 'caisse', fais: [{ lire: 'garde' }, ['suzanne', 'C’était le registre des gardes. Il cale la table.']] },
       { id: 'fenetreLoge', x: 122, nom: 'Regarder dehors', dessin: 'fenetre', fais: [
-        ['note', 'Dans la brume, en face, il y a une lueur. Elle s’allume et s’éteint. Trop régulière pour un reflet.'],
-        ['suzanne', 'Ça ? C’est l’eau qui brille.'],
+        ['note', 'Un second garde, ou une ombre. Le fleuve fait plus de bruit qu’hier.'],
       ] },
       { id: 'suzanne', x: 172, nom: 'Parler à la gardienne', qui: 'suzanne', fais: [
         ['suzanne', 'Hier, elle a parlé jusqu’à trois heures. J’ai compté les éclats, je les ai notés.', 'Elle tend une page couverte de petits traits.'],
@@ -32,13 +31,15 @@ export const SOIR3 = {
         ['maud', 'Non. Rien de spécial.'],
         { lueur: [], geste: 'Dehors, sur le pont, la grande lumière baisse d’un coup.' },
         ['suzanne', 'Tiens. L’ampoule, sans doute.'],
+        ['maud', 'Et en face, dans la brume ? Cette lueur qui s’allume et s’éteint ?'],
+        ['suzanne', 'Ça ? C’est l’eau qui brille.', 'Elle ne regarde pas.'],
         { pose: { rien: true } },
       ] },
       { id: 'pont', x: 224, nom: 'Aller sur le pont', dessin: 'porte', si: { rien: true }, va: 's3-voix' },
     ],
   },
   's3-voix': {
-    partie: 'Soir 3', titre: 'Deux âges', lieu: 'pontLarge', largeur: 300, entree: 26, minutes: [8, 12], but: 'Traduire ce qu’elle dit ce soir',
+    partie: 'Soir 3', titre: 'Ce soir, elle parle vite', lieu: 'pontLarge', largeur: 300, entree: 26, minutes: [8, 12], but: 'Traduire ce qu’elle dit ce soir',
     indices: ['Elle répond avant que le parapluie ait fini', 'Deux âges impossibles dans la même nuit'],
     objets: [
       { id: 'creature', x: 196, nom: 'Lever le parapluie', dessin: 'creature', fais: [
@@ -67,7 +68,7 @@ export const SOIR3 = {
       { id: 'comptine', x: 96, nom: 'Lire le parapet', dessin: 'graffiti', fais: [{ lire: 'comptine' }] },
       { id: 'basile', x: 140, nom: 'Parler à Basile', qui: 'basile', fais: [
         ['basile', 'Quarante et un ici. Trente-huit là. La troisième pile, je n’arrive pas à la mesurer.', 'Il tape le tablier du talon et écoute.'],
-        ['basile', 'Vous passez vos nuits avec elle. J’ai besoin d’un fait. Qu’est-ce qu’elle a dit ?'],
+        ['basile', 'Si elle délire, la mairie veut que j’avance les charges. Alors, qu’est-ce qu’elle a dit ?'],
         { choix: 'basile', question: 'Elle est penchée derrière eux.', options: [
           { v: 'juste', texte: '« J’ai sept ans. Mes genoux sont vieux. »', puis: [
             ['basile', 'Ce n’est pas un fait, ça.', 'Il l’écrit quand même.'],
@@ -106,7 +107,7 @@ export const SOIR3 = {
           { dechiffrer: 'quelquun' },
           ['maud', 'Oui.', 'Elle n’a pas de feu, ici. Elle le dit tout haut.'],
           { cine: 'C06' },
-          ['note', 'Quarante et une croix gravées après coup. Combien d’entre eux tiennent cette lampe ?'],
+          ['note', 'Quarante et une croix, gravées après coup.'],
           { pose: { vivants: true } },
         ] },
       ] },
@@ -120,11 +121,11 @@ export const SOIR3 = {
       { id: 'creature', x: 196, nom: 'Lui parler', dessin: 'creature', fais: [
         { si: { parle: true }, puis: [['maud', 'À demain.', 'Un éclat, un seul.']], sinon: [
           ['maud', 'Tu m’entends, là ? Sans la lumière ?'],
-          { lueur: ['na', 'su', 'shuru'], geste: 'Elle répond avant la fin de la phrase.' },
+          { lueur: ['shuru'], geste: 'Un seul mot, avant la fin de la phrase.' },
           ['maud', 'Depuis le début. Tout ce que j’ai dit devant toi.'],
           { si: { basile: 'mensonge' }, puis: [
             { choix: 'excuse', options: [
-              { v: 'oui', texte: '« J’ai menti à Basile. »', puis: [{ lueur: ['na', 'su', 'shuru'], geste: 'La même phrase. Moins fort.' }] },
+              { v: 'oui', texte: '« J’ai menti à Basile. »', puis: [{ lueur: ['shuru'], geste: 'Le même mot. Moins fort.' }] },
               { v: 'non', texte: '« Je le corrigerai demain. »', puis: [{ lueur: [], geste: 'Elle se redresse à moitié, puis revient.' }] },
             ] },
           ], sinon: [['maud', 'Et tu m’as quand même attendue.']] },
@@ -140,7 +141,7 @@ export const SOIR3 = {
     partie: 'Soir 3', titre: 'Répéter', lieu: 'chambre', largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
     objets: [
       { id: 'carnet', x: 112, nom: 'Écrire', dessin: 'table', fais: [
-        ['note', 'Quelqu’un parle, elle écoute, elle redit. Dix-neuf ans sans un jour de congé, et personne pour la relire.'],
+        ['note', 'Dix-neuf ans sans un jour de congé.'],
         { si: { theorie: 'autre' }, puis: [['note', 'Je l’avais écrit avant de le voir. Ça ne m’arrive jamais.']], sinon: [['note', 'J’avais écrit autre chose en marge. Je le barre.']] },
       ] },
       { id: 'fenetre', x: 160, nom: 'Regarder le pont', dessin: 'fenetre', fais: [

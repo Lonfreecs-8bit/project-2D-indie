@@ -42,7 +42,7 @@ export const CINEMATIQUES = {
   ]),
   C08: film('Elle parle enfin d’elle-même', 'voix', [
     plan(0, 9, 'Elle ne regarde plus l’autre rive. Elle regarde ses mains, sous l’eau, contre les piles.', 'fatigue', 'panoramique bas', [1.5, 1.5], [[200, 80], [200, 150]], [c('S10.fond', .9), c('S10.creature', .6), c('S06.pont', .3, 0, 30)], { musique: 'corde grave' }),
-    plan(9, 20, 'Le pont tient parce qu’elle le tient.', 'compréhension', 'zoom arrière', [1.8, 1.05], [[200, 140], [200, 112]], [c('S02.fond', .9), c('S02.creature', .6), c('S02.pont', .45)], { musique: 'chœur', effet: 'pierre qui craque' }),
+    plan(9, 20, 'Le pont est rompu. Les phrases passent encore, parce qu’elle est là.', 'compréhension', 'zoom arrière', [1.8, 1.05], [[200, 140], [200, 112]], [c('S02.fond', .9), c('S02.creature', .6), c('S02.pont', .45)], { musique: 'chœur', effet: 'pierre qui craque' }),
   ]),
   C09: film('L’eau monte, la foule arrive', 'crue', [
     plan(0, 7, 'Le fleuve passe par-dessus le quai.', 'urgence', 'panoramique', [1.3, 1.2], [[170, 120], [230, 120]], [c('S09.fond', .9), c('S09.pont', .5), c('S09.feu', .2)], { musique: 'cordes, une pulsation', effet: 'fleuve' }),
@@ -71,8 +71,8 @@ export const CINEMATIQUES = {
     plan(18, 27, 'Maud s’assoit sur sa valise, un peu à l’écart. Personne ne la cherche. Elle sourit.', 'repos', 'zoom avant', [1.3, 1.6], [[200, 140], [200, 150]], [c('S05.fond', .9), c('assise', .4)], { effet: 'pluie, puis rien' }),
   ]),
   C14: film('L’épilogue, sur le trajet du début', 'fin', [
-    plan(0, 10, 'Le même pont, le même pas, dans l’autre sens.', 'départ', 'travelling lent', [1.3, 1.5], [[200, 150], [200, 168]], [c('S10.fond', .9), c('S10.pont', .45), c('S10.maud', .4)], { musique: 'le thème, au piano seul', effet: 'pas' }),
-    plan(10, 20, 'Elle ferme le parapluie. Il ne pleut plus.', 'une phrase à soi', 'zoom arrière', [1.5, 1.05], [[200, 140], [200, 104]], [c('S10.fond', .9), c('S10.pont', .45), c('S10.maud', .4)], { musique: 'dernière note, longue' }, { sansPluie: true }),
+    plan(0, 10, 'Le même trajet, le même pas, dans l’autre sens.', 'départ', 'travelling lent', [1.3, 1.5], [[200, 150], [200, 168]], [c('S05.fond', .9), c('S10.maud', .4)], { musique: 'le thème, au piano seul', effet: 'pas' }),
+    plan(10, 20, 'Elle ferme le parapluie. Il ne pleut plus.', 'une phrase à soi', 'zoom arrière', [1.5, 1.05], [[200, 140], [200, 104]], [c('S05.fond', .9), c('S10.maud', .4)], { musique: 'dernière note, longue' }, { sansPluie: true }),
   ]),
 };
 for (const [id, f] of Object.entries(CINEMATIQUES)) f.plans.forEach((p, i) => { p.id = `${id}-S${String(i + 1).padStart(2, '0')}`; });

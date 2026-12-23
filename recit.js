@@ -18,7 +18,7 @@ const VIENT = {
 };
 export const surLeQuai = (d) => Object.keys(VIENT).filter((k) => VIENT[k](d));
 const MESSAGES = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
-export const preuve = (d) => d.piece === 'prise' || (d.piece === 'laissee' && d.loisel === 'seul') || (d.piece === 'copie' && d.loisel === 'accuse' && surLeQuai(d).length >= 3);
+export const preuve = (d) => (d.piece === 'prise' && d.loisel === 'accuse') || (d.piece === 'laissee' && d.loisel === 'seul') || (d.piece === 'copie' && d.loisel === 'accuse' && surLeQuai(d).length >= 3);
 export function calculerFin(d) {
   if (d.voix === 'tait') return MESSAGES.every((m) => d[m] === 'juste') ? 'sans' : 'conforme';
   if (d.phrase !== 'juste') return 'conforme';

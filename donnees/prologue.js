@@ -81,14 +81,15 @@ export const SOIR1 = {
         ['basile', 'Deux centimètres. Hier, un et demi.', 'Il ne lève pas les yeux de sa règle.'],
         ['maud', 'C’est beaucoup ?'],
         ['basile', 'C’est cinq jours. Les débris du pont font barrage. Il faut le faire sauter, et elle est dessus.'],
-        ['basile', 'Basile Roux. Les explosifs, c’est moi. Vous, c’est les politesses.'],
+        ['basile', 'En face, c’était Rive-Basse. Il n’en reste rien.'],
+        ['basile', 'Basile Roux. Je m’occupe des explosifs.'],
       ] },
       { id: 'loge', x: 372, nom: 'Frapper à la loge', dessin: 'porteLoge', va: 's1-loge' },
     ],
   },
   's1-loge': {
     partie: 'Soir 1', titre: 'La gardienne', lieu: 'loge', largeur: 240, entree: 34, minutes: [4, 6], but: 'Se faire ouvrir la barrière',
-    indices: ['Suzanne se penche pour entendre sous la pluie', 'Le nom de la créature pour Maud : sino'],
+    indices: ['Suzanne se penche pour entendre sous la pluie'],
     objets: [
       { id: 'ampoules', x: 78, nom: 'Regarder la caisse', dessin: 'caisse', fais: [
         { lire: 'ampoule' },
@@ -174,6 +175,7 @@ export const SOIR1 = {
   },
   's1-chambre': {
     partie: 'Soir 1', titre: 'La fenêtre', lieu: 'chambre', largeur: 215, entree: 30, minutes: [2, 3], but: 'Finir la journée',
+    indices: ['Le nom que la créature donne à Maud : sino. Le lexique le contient'],
     objets: [
       { id: 'carnet', x: 112, nom: 'Écrire', dessin: 'table', fais: [
         { si: { pv: 'aveu' }, puis: [['note', 'J’ai fait mon travail. La phrase était courte.']] },

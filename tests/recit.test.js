@@ -47,7 +47,8 @@ test('fins : conditions du lore', () => {
   assert.equal(calculerFin({ ...juste, voix: 'traduit', phrase: 'juste' }), 'bac');
   assert.equal(calculerFin({ ...juste, voix: 'traduit', phrase: 'fausse' }), 'conforme');
   assert.equal(calculerFin({ voix: 'traduit', phrase: 'juste' }), 'prend');
-  assert.equal(calculerFin({ voix: 'traduit', phrase: 'juste', piece: 'prise' }), 'bac');
+  assert.equal(calculerFin({ voix: 'traduit', phrase: 'juste', piece: 'prise', loisel: 'accuse' }), 'bac');
+  assert.equal(calculerFin({ voix: 'traduit', phrase: 'juste', piece: 'prise', loisel: 'tait' }), 'prend');
 });
 test('chaque drapeau posé est lu, chaque drapeau lu est posé', () => {
   const poses = new Set(), lus = new Set(['voix', 'phrase', 'loisel', 'piece', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']);

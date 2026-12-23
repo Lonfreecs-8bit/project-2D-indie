@@ -1,7 +1,7 @@
 <!-- Fichier fabriqué par tools/scenario.mjs à partir de donnees/. Ne pas modifier ici. -->
 # Le scénario
 
-| Partie | Scènes | Minutes estimées |
+| Partie | Scènes | Minutes visées |
 |---|---|---|
 | [Prologue](prologue.md) | 4 | 8 à 12 |
 | [Soir 1](soir-1.md) | 6 | 25 à 35 |
@@ -12,6 +12,6 @@
 | [Épilogue](epilogue.md) | 2 | 5 à 8 |
 | **Total** | | **176 à 256** |
 
-**Attention, ces minutes sont des estimations.** Une simulation sans hésitation donne un plancher d’environ **33 minutes** : 2728 mots lus, 181 répliques, 4 min de cinématiques, 12 traductions, sans compter les audiences du prototype (environ 10 min avec de vrais joueurs) ni les infiltrations. L’écart avec les 3 heures visées dépend du temps passé à chercher. Seul un vrai test le dira.
+**Attention : ces minutes sont celles que vise le lore, pas des mesures.** Une simulation sans hésitation donne un plancher d’environ **36 minutes** : 2991 mots lus, 194 répliques, 4 min de cinématiques, 12 traductions, sans compter les audiences du prototype (environ 10 min avec de vrais joueurs) ni les infiltrations. L’écart avec les 3 heures visées est grand : le contenu écrit ne les remplit probablement pas. Le point est dans [a-trancher](../a-trancher.md). Seul un vrai test donnera la durée réelle.
 
 Autres documents : [choix et conséquences](choix.md), [story-board](story-board.md), [inventaire](inventaire.md), [homalo](homalo.md), [marque du titre](marque-du-titre.md).

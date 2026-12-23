@@ -3,7 +3,7 @@
 
 ## L’eau dans la loge (`s5-loge`)
 
-**Lieu :** loge, crue. **But :** Rejoindre le quai. **Durée estimée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** loge, crue. **But :** Rejoindre le quai. **Durée visée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** carnetPerdu, suzanne5. **Lus :** m2, m1, carnetPerdu, suzanne5.
 
@@ -34,7 +34,7 @@ Visible si `carnetPerdu` et `suzanne5`.
 
 ## Le quai (`s5-quai`)
 
-**Lieu :** quaiFoule. **But :** Trouver Loisel dans la foule. **Durée estimée :** 8 à 11 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** quaiFoule. **But :** Trouver Loisel dans la foule. **Durée visée :** 8 à 11 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Ceux qui viennent dépendent des messages remis.
 
@@ -45,12 +45,12 @@ Visible si `carnetPerdu` et `suzanne5`.
 - Si `quai5` :
   - *Maud écrit :* Ils sont au moins cinq. Je les connais tous.
 - Sinon :
-  - *Maud écrit :* Il y a du monde. Mais ceux à qui j’ai parlé, je les cherche encore.
+  - *Maud écrit :* Ils ne sont pas cinq. Je recompte.
 
 ### Parler à Hélène
 Visible si `heleneVient`.
 
-- **Hélène :** Mon mari tient le parapluie. Le second. Il voulait voir le premier.
+- **Hélène :** Mon mari tient le parapluie. Le second. Il voulait savoir qui j’ai attendu.
 
 ### Parler à Paul
 Visible si `paulVient`.
@@ -61,6 +61,7 @@ Visible si `paulVient`.
 Visible si `enfantsVient`.
 
 - **Un enfant :** On fait deux coups, un silence. Et en face, ils font pareil !
+- **Un enfant :** Sous l’image du pilier, il y a le même signe que le sien. C’est « porter », hein ?
 
 ### Parler à Pons
 Visible si `ponsVient`.
@@ -85,7 +86,7 @@ Visible si .
 
 ## Le procès-verbal (`s5-lecture`)
 
-**Lieu :** quaiFoule. **But :** Décider pour Loisel. **Durée estimée :** 4 à 7 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** quaiFoule. **But :** Décider pour Loisel. **Durée visée :** 4 à 7 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** La réponse du soir 1 est lue devant tout le monde.
 
@@ -114,6 +115,7 @@ Visible si .
 - **Choix `loisel`** : Il replie la feuille. Il attend.
   - ▸ L’accuser devant tous (`accuse`)
     - **Maud :** A. L. C’est vous. Vous teniez le guichet trois.
+    - **Maud :** Colette Oriel avait corrigé un mot. Vous avez tamponné la correction, et la barrière est restée fermée.
     - **Loisel :** Je tamponnais deux cents papiers par jour. *(Il cherche quelqu’un des yeux.)*
     - Si `piece` = prise :
       - **La foule :** Faites voir. Faites passer ! *(La pièce 412 va de main en main, sous les parapluies.)*
@@ -138,7 +140,7 @@ Visible si .
 
 ## Elle s’avance (`s5-pont`)
 
-**Lieu :** pontCrue. **But :** Aller se placer entre elle et le quai. **Durée estimée :** 4 à 5 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pontCrue. **But :** Aller se placer entre elle et le quai. **Durée visée :** 4 à 5 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** aucun. **Lus :** quai5.
 
@@ -159,14 +161,15 @@ Visible si .
 
 ## Je vous… (`s5-phrase`)
 
-**Lieu :** pontCrue. **But :** Traduire, seule, sans carnet. **Durée estimée :** 6 à 8 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pontCrue. **But :** Traduire, seule, sans carnet. **Durée visée :** 6 à 8 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** La phrase de l’opening, dix-neuf ans après.
 
-**Drapeaux posés :** voix, fin. **Lus :** fin.
+**Drapeaux posés :** voix, fin. **Lus :** fin, m2.
 
 - Elle dit *na su keso* : Trois signes. Les mêmes, dans le même ordre. La ville entière les a déjà vus.
 - **La foule :** Qu’est-ce qu’elle dit ? Qu’est-ce qu’elle dit ?
+- **La foule :** Prendre ! C’est dans le lexique ! Elle a dit prendre !
 - **Choix `voix`** : Maud se tourne vers le quai.
   - ▸ Traduire (`traduit`)
     - **Dernière phrase**, sans carnet : *Na sumu ko kesonpu*. Juste : « Je vous porterai. »
@@ -175,11 +178,13 @@ Visible si .
 - Le jeu calcule la fin.
 - Si `fin` = bac :
   - **La foule :** Porter ? Elle a dit porter ?
-  - **Suzanne :** Poussez-vous. Ma fille est en face. *(Elle marche la première. La créature baisse la main jusqu’au quai.)*
+  - Si `m2` = juste ou adouci :
+    - **Suzanne :** Poussez-vous. Ma fille est en face. *(Elle marche la première. La créature baisse la main jusqu’au quai.)*
+  - Sinon :
+    - **Suzanne :** Poussez-vous. Dix-neuf ans que je l’éclaire. *(Elle marche la première. La créature baisse la main jusqu’au quai.)*
   - Cinématique C10 : Fin : le bac
 - Si `fin` = prend :
-  - **La foule :** C’est ce qu’on nous a déjà dit, il y a dix-neuf ans.
-  - **Maud :** Non. On vous a dit autre chose. *(Quatre personnes avancent. Les autres reculent d’un pas.)*
+  - **Maud :** Il y a dix-neuf ans, on vous a dit autre chose. *(Quatre personnes avancent. Les autres reculent d’un pas.)*
   - Cinématique C11 : Fin : celle qui prend
 - Si `fin` = conforme :
   - **Loisel :** La riveraine consent. Signez ici. *(La plume est sèche, cette fois. Il faut appuyer.)*

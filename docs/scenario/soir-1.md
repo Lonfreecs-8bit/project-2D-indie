@@ -3,7 +3,7 @@
 
 ## Le quai (`s1-quai`)
 
-**Lieu :** quai. **But :** Rejoindre la loge du pont. **Durée estimée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** quai. **But :** Rejoindre la loge du pont. **Durée visée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Suzanne change l’ampoule contre les ordres.
 
@@ -16,7 +16,8 @@
 - **Basile :** Deux centimètres. Hier, un et demi. *(Il ne lève pas les yeux de sa règle.)*
 - **Maud :** C’est beaucoup ?
 - **Basile :** C’est cinq jours. Les débris du pont font barrage. Il faut le faire sauter, et elle est dessus.
-- **Basile :** Basile Roux. Les explosifs, c’est moi. Vous, c’est les politesses.
+- **Basile :** En face, c’était Rive-Basse. Il n’en reste rien.
+- **Basile :** Basile Roux. Je m’occupe des explosifs.
 
 ### Frapper à la loge
 
@@ -24,9 +25,9 @@
 
 ## La gardienne (`s1-loge`)
 
-**Lieu :** loge. **But :** Se faire ouvrir la barrière. **Durée estimée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** loge. **But :** Se faire ouvrir la barrière. **Durée visée :** 4 à 6 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
-**Indices :** Suzanne se penche pour entendre sous la pluie ; Le nom de la créature pour Maud : sino.
+**Indices :** Suzanne se penche pour entendre sous la pluie.
 
 **Drapeaux posés :** suzanne1. **Lus :** suzanne1.
 
@@ -65,7 +66,7 @@ Visible si `suzanne1`.
 
 ## Première audience (`s1-audience`)
 
-**Lieu :** pont. **But :** Parler avec elle, et lire ce qu’elle dit. **Durée estimée :** 12 à 16 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** pont. **But :** Parler avec elle, et lire ce qu’elle dit. **Durée visée :** 12 à 16 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Indices :** Elle se penche dès que Maud approche ; Le lexique donne le même sens à deux signes ; Une trace de gomme à côté de keso.
 
@@ -77,7 +78,7 @@ Visible si `suzanne1`.
 
 ## La loge, après (`s1-retour`)
 
-**Lieu :** loge. **But :** Rentrer en ville. **Durée estimée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** loge. **But :** Rentrer en ville. **Durée visée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** suzanneSait, suzanne2. **Lus :** suzanne2.
 
@@ -101,7 +102,7 @@ Visible si `suzanne2`.
 
 ## Le procès-verbal (`s1-bureau`)
 
-**Lieu :** bureau. **But :** Dicter le procès-verbal. **Durée estimée :** 3 à 4 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** bureau. **But :** Dicter le procès-verbal. **Durée visée :** 3 à 4 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
 
 **Drapeaux posés :** pv. **Lus :** aucun.
 
@@ -129,7 +130,9 @@ Visible si `suzanne2`.
 
 ## La fenêtre (`s1-chambre`)
 
-**Lieu :** chambre. **But :** Finir la journée. **Durée estimée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+**Lieu :** chambre. **But :** Finir la journée. **Durée visée :** 2 à 3 min. **Sauvegarde :** à l’entrée et à chaque drapeau.
+
+**Indices :** Le nom que la créature donne à Maud : sino. Le lexique le contient.
 
 **Drapeaux posés :** nom1. **Lus :** pv, nom1.
 
