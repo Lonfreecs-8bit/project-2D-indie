@@ -1,5 +1,5 @@
 // Règles du jeu, sans affichage. Unités : cellules de la grille 200 x 200 et millisecondes.
-import { ECHANGES, FIN, duree, eclats } from './langue.js';
+import { ECHANGES, PHRASES, duree, eclats } from './langue.js';
 
 export const MIN_X = 30, MAX_X = 88, FRAME_MS = 70;
 const SPEED = 24, NEAR = 68, FAR = 60;   // deux seuils : la créature n'hésite pas à la limite
@@ -25,15 +25,18 @@ function advance(mode, frame, near) {
   }
 }
 
-export const phrase = (talk) => ECHANGES[talk.i] ?? FIN;
+export const phrase = (talk) => PHRASES[talk.i];
 
-// Tour de parole : loin → parle → ecoute → compris → parle… → fini. n : éclats rendus par Maud.
+// Tour de parole : loin → parle → ecoute → compris → parle… → fini. n : éclats rendus par Maud. Après les échanges, elle parle sans attendre d'écho.
 function converse(k, there, signal, rise, dt) {
   if (!there) return { ...k, phase: 'loin', t: 0, n: 0 };
   const t = k.t + dt, to = (phase, more) => ({ ...k, phase, t: 0, n: 0, ...more });
   switch (k.phase) {
     case 'loin': return t >= 600 ? to('parle') : { ...k, t };
-    case 'parle': return t < duree(phrase(k)) ? { ...k, t } : to(k.i < ECHANGES.length ? 'ecoute' : 'fini');
+    case 'parle':
+      if (t < duree(phrase(k))) return { ...k, t };
+      if (k.i < ECHANGES.length) return to('ecoute');
+      return k.i < PHRASES.length - 1 ? to('compris', { i: k.i + 1 }) : to('fini');
     case 'ecoute':
       if (rise) return { ...k, t: 0, n: k.n + 1 };
       if (signal) return { ...k, t: 0 };
@@ -41,7 +44,7 @@ function converse(k, there, signal, rise, dt) {
       if (t < 1300) return { ...k, t };                            // Maud n'a peut-être pas fini
       return k.n === eclats(phrase(k)) ? to('compris', { i: k.i + 1, errors: 0 }) : to('parle', { errors: k.errors + 1 });
     case 'compris': return t >= 1100 ? to('parle') : { ...k, t };
-    default: return k;
+    default: return rise ? to('parle') : k;                          // un signal : elle répète
   }
 }
 

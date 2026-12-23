@@ -1,20 +1,30 @@
-// Homalo : les mots se disent en éclats de lumière, un par syllabe. Chaque syllabe a sa forme, 5 x 5.
-export const FORMES = {
-  na:  ['..#..', '..#..', '..#..', '..#..', '..#..'],
-  su:  ['.###.', '#...#', '#...#', '#...#', '.###.'],
-  si:  ['#...#', '#...#', '.....', '#...#', '#...#'],
-  ra:  ['#....', '##...', '#.#..', '#..#.', '#####'],
-  shu: ['#####', '.....', '#####', '.....', '#####'],
-  ru:  ['..#..', '.#.#.', '#...#', '.#.#.', '..#..'],
-  ke:  ['#...#', '#...#', '#...#', '#...#', '#####'],
-  so:  ['..#..', '..#..', '#####', '.....', '#####'],   // so et wi se ressemblent exprès : toute l'histoire tient à cette confusion
-  wi:  ['..#..', '..#..', '#####', '..#..', '..#..'],
+// Homalo : les mots se disent en éclats de lumière, un par syllabe.
+// Chaque signe se lit comme la syllabe : un trait de pinceau pour la consonne, des gouttes pour la voyelle. Grille de 13 x 13.
+const TRAITS = {
+  n: ['...####......', '..######.....', '..#######....', '.##...###....', '.#....###....', '......###....', '......##.....', '......##.....', '.....##......', '.....##......', '...###.......', '..##.........', '..#..........'],
+  s: ['......####...', '...#######...', '..####.......', '.####........', '.###.........', '.###.........', '.###.........', '.###.........', '.###.........', '..###........', '..####.......', '....######...', '.......####..'],
+  sh: ['....#...#....', '...##..##....', '..##..##.....', '.###.##......', '.##..##......', '.##..##......', '.##..##......', '.##..##......', '.##..##......', '.##..##......', '..##..##.....', '...##..##....', '....#...#....'],
+  r: ['........#....', '...######....', '..####.......', '..###........', '..###........', '...####......', '...#####.....', '.....###.....', '.....###.....', '.....##......', '....###......', '..###........', '.##..........'],
+  k: ['..##.........', '..##.........', '..##....#....', '..#######....', '..#####......', '..####.......', '..###........', '..###........', '..###........', '..##.........', '..##.........', '.##..........', '.#...........'],
 };
+TRAITS.w = TRAITS.s.map((l, y) => ({ 4: '.###.##......', 5: '.#####.......' })[y] ?? l);   // s et w se ressemblent exprès : toute l'histoire tient à cette confusion
+const GOUTTES = {
+  a: ['##', '##', '##', '.#', '.#'],
+  e: ['####', '####'],
+  i: ['##', '##'],
+  o: ['.##.', '#..#', '#..#', '.##.'],
+  u: ['##', '##', '..', '..', '##', '##'],
+};
+function signe(syllabe) {
+  const goutte = GOUTTES[syllabe.at(-1)], w = goutte[0].length, y0 = 7 - (goutte.length >> 1), x0 = Math.min(11 - (w >> 1), 13 - w);
+  return TRAITS[syllabe.slice(0, -1)].map((ligne, y) => [...ligne].map((c, x) => (goutte[y - y0]?.[x - x0] === '#' ? '#' : c)).join(''));
+}
+export const FORMES = Object.fromEntries(['na', 'su', 'si', 'ra', 'shu', 'ru', 'ke', 'so', 'wi'].map((s) => [s, signe(s)]));
 export const MOTS = { na: ['na'], su: ['su'], sira: ['si', 'ra'], shuru: ['shu', 'ru'], keso: ['ke', 'so'], kewi: ['ke', 'wi'] };
 
-// Premier échange : entendre ; moi, entendre ; toi, moi, entendre. Puis sa phrase de fin : je t'entends.
+// Trois échanges : entendre ; moi, entendre ; toi, moi, entendre. Puis elle dit : je t'entends. Puis l'aveu : j'ai porté des gens.
 export const ECHANGES = [['shuru'], ['na', 'shuru'], ['su', 'na', 'shuru']];
-export const FIN = ['na', 'su', 'shuru'];
+export const PHRASES = [...ECHANGES, ['na', 'su', 'shuru'], ['na', 'sira', 'keso']];
 
 const ON = 520, OFF = 260, MOT = 420;   // moins de 3 éclats par seconde : sans risque pour les personnes photosensibles
 export const eclats = (phrase) => phrase.flatMap((m) => MOTS[m]).length;
@@ -28,5 +38,10 @@ export function eclat(phrase, t) {
     }
     t -= MOT;
   }
+  return null;
+}
+// Mot en cours, silences compris : la scène montre alors ce qu'il désigne.
+export function motDit(phrase, t) {
+  for (const mot of phrase) if ((t -= MOTS[mot].length * (ON + OFF) + MOT) < 0) return mot;
   return null;
 }

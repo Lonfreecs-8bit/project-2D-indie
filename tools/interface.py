@@ -1,7 +1,7 @@
 """Cadre de la note et touches -> assets/note-0.png à note-2.png et assets/touches.png (Pillow).
 python3 tools/interface.py
 note-N.png : cadre de 32 x 32, bords de 8 (11 en bas, avec les coulures). Plus la créature est mal comprise, plus le noir gagne.
-touches.png : 6 touches de 16 x 16 : gauche, gauche tenue, parapluie ouvert, fermé, son, son coupé."""
+touches.png : 7 touches de 16 x 16 : gauche, gauche tenue, parapluie ouvert, fermé, son, son coupé, carnet."""
 import random
 from pathlib import Path
 from PIL import Image
@@ -47,6 +47,8 @@ FERME = ["....#....", "....#....", "...###...", "...###...", "...###...", "...##
 SON = ["...#.....", "..##...#.", "####.#..#", "####..#.#", "####..#.#", "####.#..#", "..##...#.", "...#....."]
 MUET = ["...#.....", "..##.....", "####.#.#.", "####.#.#.", "####..#..", "####.#.#.", "..##.#.#.", "...#....."]
 
+CARNET = [".########.", "#..#.....#", "##.#.###.#", "#..#.....#", "##.#.##..#", "#..#.....#", "##.#.....#", ".########."]
+
 
 def touche(dessin, tenue, cadre=True):
     im = Image.new("RGBA", (16, 16)); px = im.load(); b = 1 if tenue else 0
@@ -66,6 +68,6 @@ def touche(dessin, tenue, cadre=True):
 
 
 for i in range(3): note(i).save(OUT / f"note-{i}.png")
-t = Image.new("RGBA", (96, 16))
-for i, k in enumerate([touche(FLECHE, 0), touche(FLECHE, 1), touche(OUVERT, 0), touche(FERME, 1), touche(SON, 0, False), touche(MUET, 0, False)]): t.paste(k, (16 * i, 0))
+t = Image.new("RGBA", (112, 16))
+for i, k in enumerate([touche(FLECHE, 0), touche(FLECHE, 1), touche(OUVERT, 0), touche(FERME, 1), touche(SON, 0, False), touche(MUET, 0, False), touche(CARNET, 0, False)]): t.paste(k, (16 * i, 0))
 t.save(OUT / "touches.png")

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { start, step, pose, phrase, MIN_X, MAX_X } from '../game.js';
-import { MOTS, FORMES, ECHANGES, FIN, eclat, eclats, duree } from '../langue.js';
+import { MOTS, FORMES, ECHANGES, PHRASES, eclat, motDit, eclats, duree } from '../langue.js';
+import { SENS, IMPRIMES, NOTES, confirmes, aveuLu } from '../carnet.js';
 
 const R = { left: false, right: true }, L = { left: true, right: false }, NONE = { left: false, right: false };
 const run = (s, input, ms, each = () => {}) => { for (let t = 0; t < ms; t += 10) { s = step(s, input, 10); each(s); } return s; };
@@ -73,10 +74,10 @@ test('keso et kewi : même premier éclat, pas le second ; toutes les formes son
   assert.notEqual(MOTS.keso[1], MOTS.kewi[1]);
   const all = Object.values(FORMES).map(String);
   assert.equal(new Set(all).size, all.length);
-  for (const f of Object.values(MOTS).flat()) assert.ok(FORMES[f]?.length === 5 && FORMES[f].every((r) => r.length === 5), f);
+  for (const f of Object.values(MOTS).flat()) assert.ok(FORMES[f]?.length === 13 && FORMES[f].every((r) => r.length === 13), f);
 });
 test('une phrase montre chaque syllabe une fois, dans l’ordre', () => {
-  for (const p of [...ECHANGES, FIN]) {
+  for (const p of PHRASES) {
     const seen = []; let last = null;
     for (let t = 0; t < duree(p); t += 10) { const e = eclat(p, t); if (e && !last) seen.push(e); last = e; }
     assert.deepEqual(seen, p.flatMap((m) => MOTS[m]));
@@ -89,7 +90,10 @@ test('un signal loin de la créature n’a aucun effet', () => {
 test('bonnes réponses : l’échange va jusqu’au bout', () => {
   let s = near();
   for (let i = 0; i < ECHANGES.length; i++) { s = until(s, 'ecoute'); assert.equal(s.talk.i, i); s = answer(s, eclats(phrase(s.talk))); }
-  assert.equal(until(s, 'fini').talk.i, ECHANGES.length);
+  s = until(s, 'fini');
+  assert.equal(phrase(s.talk).at(-1), 'keso');
+  s = until(run(s, S, 100), 'fini');         // un signal : elle répète l'aveu
+  assert.equal(s.talk.i, PHRASES.length - 1);
 });
 test('trop ou pas assez d’éclats : elle répète la même phrase', () => {
   for (const n of [1, 3]) {
@@ -109,4 +113,23 @@ test('partir au milieu garde la phrase atteinte', () => {
 test('parapluie fermé : Maud s’arrête et fait face', () => {
   const s = run({ ...start(), facing: -1 }, { left: true, right: false, signal: true }, 500);
   assert.deepEqual([s.x, s.facing, s.signal], [45, 1, true]);
+});
+test('le geste montré est celui du mot en cours', () => {
+  const p = PHRASES.at(-1), seen = [];
+  for (let t = 0; t < duree(p); t += 10) if (seen.at(-1) !== motDit(p, t)) seen.push(motDit(p, t));
+  assert.deepEqual(seen, p);
+});
+test('carnet : deux mots justes ne valident rien, trois valident', () => {
+  assert.deepEqual(confirmes({ ...IMPRIMES, na: 'moi', su: 'toi', sira: 'eau' }), []);
+  assert.deepEqual(confirmes({ ...IMPRIMES, na: 'moi', su: 'toi', sira: 'gens', shuru: 'peur' }), ['na', 'su', 'sira']);
+});
+test('carnet : keso n’est jamais confirmé, pour ne pas trahir le mensonge du lexique', () => {
+  assert.equal(confirmes({ ...IMPRIMES, na: 'moi', su: 'toi', sira: 'gens', shuru: 'entendre' }).length, 4);
+  assert.deepEqual(IMPRIMES, { keso: 'prendre', kewi: 'prendre' });
+});
+test('carnet : l’aveu demande « moi » et « gens », et chaque mot a sa note', () => {
+  assert.ok(!aveuLu({ na: 'moi', su: 'toi', shuru: 'entendre' }));
+  assert.ok(aveuLu({ na: 'moi', su: 'toi', sira: 'gens' }));
+  assert.deepEqual(Object.keys(NOTES).sort(), Object.keys(MOTS).sort());
+  assert.ok(SENS.includes('porter'));
 });
