@@ -102,7 +102,7 @@ const LIEUX = (img, s) => ({
   pontNuit: () => dehors(img, 's05', 30, () => [[tablier(img, s.largeur), 1], [obstacles(s), 1]])(s),
   pontCrue: () => dehors(img, 's09', 50, () => [[null, 'creature'], [tablier(img, s.largeur), 1]])(s),
   travee: () => dehors(img, 's06', 30, () => [[tablier(img, s.largeur + 120, s.largeur - 30), 1]])(s),
-  bureau: () => ({ dedans: true, couches: [[chambreNoire(s.largeur, { fenetres: [118] }), 1]] }),
+  bureau: () => ({ ...dessin(img['s1-bureau']), dedans: true }),
   chambre: () => ({ dedans: true, couches: [[chambreNoire(s.largeur, { fenetres: [160] }), 1]] }),
   loge: () => ({ dedans: true, couches: [[loge(s), 1]] }),
   interieur: () => ({ dedans: true, couches: [[chambreNoire(s.largeur, { fenetres: [{ suzanne: 118, helene: 124, paul: 122, basile: 200, pons: 124 }[s.variante] ?? 118], mur: { helene: S2, pons: N2 }[s.variante] ?? S1, clair: { helene: B1, pons: S1 }[s.variante] ?? S2 }), 1]] }),
@@ -167,7 +167,7 @@ const OBJETS = {
   caisse: [[-14, -16, 28, 16, N0], [-14, -10, 28, 1, P3], [-10, -21, 4, 6, P2], [-3, -22, 4, 7, P1], [5, -20, 4, 5, P2]],
   botte: [[-14, -42, 28, 2, N0], [-3, -52, 6, 10, P2], [-3, -45, 10, 3, P2], [-3, -52, 6, 2, P3]],
   chaises: [[-18, -16, 13, 2, N0], [-18, -32, 2, 32, N0], [-7, -14, 2, 14, N0], [6, -16, 13, 2, P3], [17, -32, 2, 32, P3], [6, -14, 2, 14, P3]],
-  tampons: [[-12, -26, 24, 2, N0], [-10, -24, 2, 24, N0], [8, -24, 2, 24, N0], [-9, -32, 4, 6, N0], [-3, -34, 4, 8, N0], [3, -31, 4, 5, N0], [-9, -27, 4, 1, P3]],
+  tampons: [[-9, -34, 4, 6, N0], [-3, -36, 4, 8, N0], [3, -33, 4, 5, N0], [-9, -29, 4, 1, P3]],   // posés sur le bureau dessiné
   gerbe: [[-14, -8, 28, 8, N1], [-10, -13, 5, 5, P1], [-3, -15, 5, 5, P2], [4, -13, 5, 5, P1], [-6, -9, 4, 4, P2], [2, -9, 4, 4, P2]],
   plan: [[-15, -72, 30, 22, P3], [-14, -71, 28, 20, P2], [-10, -60, 20, 1, N2], [-8, -59, 2, 6, N2], [0, -59, 2, 6, N2], [8, -59, 2, 6, N2]],
   seau: [[-6, -9, 12, 9, N0], [-6, -9, 12, 1, B2], [0, -60, 1, 5, B4]],

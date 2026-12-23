@@ -1,9 +1,9 @@
 export const SOIR3 = {
   's3-bureau': {
-    partie: 'Soir 3', titre: 'Une phrase propre', lieu: 'bureau', provisoire: true, largeur: 230, entree: 30, minutes: [3, 4], but: 'Entendre ce que veut Loisel',
+    partie: 'Soir 3', titre: 'Une phrase propre', lieu: 'bureau', largeur: 230, entree: 30, minutes: [3, 4], but: 'Entendre ce que veut Loisel',
     objets: [
-      { id: 'tiroir', x: 92, nom: 'Regarder le bureau', dessin: 'tampons', fais: [['note', 'Les tampons ont été rangés par taille. Il n’a pas dormi non plus.']] },
-      { id: 'loisel', x: 160, nom: 'Parler au maire', qui: 'loisel', dessin: 'bureau', fais: [
+      { id: 'tiroir', x: 172, nom: 'Regarder le bureau', dessin: 'tampons', fais: [['note', 'Les tampons ont été rangés par taille. Il n’a pas dormi non plus.']] },
+      { id: 'loisel', x: 142, nom: 'Parler au maire', qui: 'loisel', fais: [
         { si: { piece: 'prise' }, puis: [
           ['loisel', 'On est entré au registre cette nuit. J’ai fait mettre un second homme à la barrière.', 'Il ne demande pas qui.'],
         ], sinon: [['loisel', 'Le veilleur dit que vous marchez la nuit. Couvrez-vous, au moins.']] },

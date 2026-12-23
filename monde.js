@@ -17,7 +17,7 @@ async function fond(nom) {
   if (!fonds[nom]) { const i = new Image(); i.src = `./assets/${nom.includes('-') ? 'decors' : 'opening'}/${nom}.png`; await i.decode(); fonds[nom] = i; }
   return fonds[nom];
 }
-const FONDS = { place: ['s1-place'], memorial: ['s10', 's07'], rue: ['s10'], quai: ['s09'], quaiFoule: ['s09', 's02'], epilogue: ['s10'], pontLarge: ['s10'], pontNuit: ['s05'], pontCrue: ['s09'], travee: ['s06'] };
+const FONDS = { place: ['s1-place'], bureau: ['s1-bureau'], memorial: ['s10', 's07'], rue: ['s10'], quai: ['s09'], quaiFoule: ['s09', 's02'], epilogue: ['s10'], pontLarge: ['s10'], pontNuit: ['s05'], pontCrue: ['s09'], travee: ['s06'] };
 function cadrer() {
   const r = innerWidth / innerHeight;
   vh = r >= 1.2 ? HAUT : Math.round(borne(170 / r, HAUT, 290)); vw = Math.round(vh * r);
@@ -106,8 +106,8 @@ function dessiner(now, la, creature) {
     }
     const lx = -Math.round(cx * q.prof);
     c.drawImage(q.toile, lx, 0);
-    if (dy + HAUT < vh && q.prof === 1) {   // le sol continue sous les touches : un décor dessiné répète ses pavés, les autres étirent leur dernière ligne
-      if (lieu.dessine) for (let y = HAUT; y < HAUT + 60; y += 12) c.drawImage(q.toile, 0, HAUT - 14, q.toile.width, 12, lx, y, q.toile.width, 12);
+    if (dy + HAUT < vh && q.prof === 1 && !(lieu.dessine && lieu.dedans)) {   // le sol continue sous les touches : un dehors dessiné répète ses pavés en s'assombrissant, une pièce dessinée s'arrête net, les autres étirent leur dernière ligne
+      if (lieu.dessine) for (let k = 0; k < 5; k++) { c.drawImage(q.toile, 0, HAUT - 14, q.toile.width, 12, lx, HAUT + k * 12, q.toile.width, 12); c.fillStyle = `rgba(7,7,7,${.35 + k * .15})`; c.fillRect(lx, HAUT + k * 12, q.toile.width, 12); }
       else c.drawImage(q.toile, 0, HAUT - 1, q.toile.width, 1, lx, HAUT, q.toile.width, 60);
     }
   }

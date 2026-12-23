@@ -24,3 +24,4 @@
 | 2026-12-23 | Place de la mairie : premier décor de Rayan dans le jeu. Porte et affiche déplacées pour coller au dessin | Deuxième version, échelle juste | `docs/gemini/recues/s1-place-2.jpg` |
 | 2026-12-23 | Décors plus riches : lumière, matière, profondeur, ancrage, brume. La règle « rien à l'intérieur des silhouettes » disparaît | Demandé par Rayan après la place de la mairie. L'introduction a déjà cette richesse | `docs/da/charte.md`, `docs/gemini/soir-1.md` |
 | 2026-12-23 | Les décors gardent leurs propres couleurs (96 au plus) | La palette du jeu rendait bleue la lumière chaude des fenêtres | Sans `--riche` dans `tools/ramener.py` |
+| 2026-12-23 | Bureau du maire dessiné par Rayan, installé. Les cadres montrent trois vues de la ville, plus six maires | Le texte suit l'image. L'indice reste : la ville existait avant le pont | `p-bureau` dans `donnees/prologue.js` |

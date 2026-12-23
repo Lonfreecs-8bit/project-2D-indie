@@ -8,7 +8,7 @@ Fabriqué par `tools/inventaire.mjs` à partir des données du jeu. Tailles en c
 |---|---|---|---|---|
 | `pont` | Prologue, Soir 1, Soir 2 | 200 × 145 | Tout : c’est le prototype | Fait |
 | `place` | Prologue | 330 × 145 | Le fond de l’opening (S10) | Fait |
-| `bureau` | Prologue, Soir 1, Soir 3 | 230 × 145 | Une seule pièce pour les trois soirs | Provisoire fait par code, puis Gemini et Rayan |
+| `bureau` | Prologue, Soir 1, Soir 3 | 230 × 145 | Une seule pièce pour les trois soirs | Fait |
 | `chambre` | Prologue, Soir 1, Soir 2, Soir 3 | 215 × 145 | Une seule pièce, la fenêtre change | Provisoire fait par code, puis Gemini et Rayan |
 | `quai` | Soir 1 | 420 × 145 | Le fond de l’opening (S09) | Provisoire fait par code, puis Gemini et Rayan |
 | `loge` | Soir 1, Soir 2, Soir 3, Soir 5 | 240 × 145 | Variante inondée au soir 5 | Provisoire fait par code, puis Gemini et Rayan |
@@ -45,8 +45,6 @@ Maud et la créature sont faites. Les autres sont des silhouettes provisoires.
 | Objet | Quand | Réemploi | Qui le fait |
 |---|---|---|---|
 | `affiche` | Prologue, Soir 2, Soir 3 | Sert 4 fois | Provisoire, `decors.js` |
-| `cadres` | Prologue, Soir 4 | Sert 2 fois | Provisoire, `decors.js` |
-| `bureau` | Prologue, Soir 1, Soir 3 | Sert 3 fois | Provisoire, `decors.js` |
 | `valise` | Prologue, Épilogue | Sert 2 fois | Provisoire, `decors.js` |
 | `table` | Prologue, Soir 1, Soir 2, Soir 3, Soir 4 | Sert 10 fois | Provisoire, `decors.js` |
 | `fenetre` | Prologue, Soir 1, Soir 2, Soir 3 | Sert 5 fois | Provisoire, `decors.js` |
@@ -69,6 +67,7 @@ Maud et la créature sont faites. Les autres sont des silhouettes provisoires.
 | `barriere` | Soir 3, Soir 4 | Sert 6 fois | Provisoire, `decors.js` |
 | `graffiti` | Soir 3 |  | Provisoire, `decors.js` |
 | `bord` | Soir 3 |  | Provisoire, `decors.js` |
+| `cadres` | Soir 4 |  | Provisoire, `decors.js` |
 | `gants` | Soir 4 |  | Provisoire, `decors.js` |
 | `maquette` | Soir 4 |  | Provisoire, `decors.js` |
 | `planche` | Soir 4 |  | Provisoire, `decors.js` |

@@ -24,12 +24,12 @@ export const PROLOGUE = {
     ],
   },
   'p-bureau': {
-    partie: 'Prologue', titre: 'Le contrat', lieu: 'bureau', provisoire: true, largeur: 230, entree: 30, minutes: [2, 3], but: 'Signer le contrat',
+    partie: 'Prologue', titre: 'Le contrat', lieu: 'bureau', largeur: 230, entree: 30, minutes: [2, 3], but: 'Signer le contrat',
     objets: [
-      { id: 'portraits', x: 74, nom: 'Regarder les photos', dessin: 'cadres', fais: [
-        ['note', 'Six maires. Le même pont derrière chacun. Sur les plus vieilles photos, il n’y a pas de pont.'],
+      { id: 'portraits', x: 53, nom: 'Regarder les cadres', fais: [
+        ['note', 'Trois vues de la ville, trois époques. Sur la plus ancienne, il n’y a pas encore de pont.'],
       ] },
-      { id: 'loisel', x: 160, nom: 'Parler au maire', qui: 'loisel', dessin: 'bureau', fais: [
+      { id: 'loisel', x: 142, nom: 'Parler au maire', qui: 'loisel', fais: [
         ['loisel', 'Armand Loisel. Pardonnez le désordre, on déménage les archives à l’étage. À cause de l’eau.', 'Il range un tampon dans un tiroir déjà fermé.'],
         ['loisel', 'La loi est simple. Trente ans au même endroit, et on est riverain. Un riverain, on l’écoute avant de l’expulser.'],
         ['maud', 'Dans sa langue.'],
@@ -145,12 +145,12 @@ export const SOIR1 = {
     ],
   },
   's1-bureau': {
-    partie: 'Soir 1', titre: 'Le procès-verbal', lieu: 'bureau', provisoire: true, largeur: 230, entree: 30, minutes: [3, 4], but: 'Dicter le procès-verbal',
+    partie: 'Soir 1', titre: 'Le procès-verbal', lieu: 'bureau', largeur: 230, entree: 30, minutes: [3, 4], but: 'Dicter le procès-verbal',
     objets: [
-      { id: 'encrier', x: 84, nom: 'Regarder les tampons', dessin: 'tampons', fais: [
+      { id: 'encrier', x: 172, nom: 'Regarder les tampons', dessin: 'tampons', fais: [
         ['note', 'Reçu. Refusé. Traité. À traiter. Le dernier est le plus usé.'],
       ] },
-      { id: 'loisel', x: 160, nom: 'Faire son rapport', qui: 'loisel', dessin: 'bureau', fais: [
+      { id: 'loisel', x: 142, nom: 'Faire son rapport', qui: 'loisel', fais: [
         ['loisel', 'Asseyez-vous. J’ai fait du café, il est mauvais.', 'Sa plume est déjà trempée.'],
         ['loisel', 'On vous a vues d’ici, toutes les deux. Alors ? Qu’est-ce qu’elle dit ?'],
         { choix: 'pv', question: 'Que dicte Maud ?', options: [

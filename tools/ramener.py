@@ -3,7 +3,7 @@
   python3 tools/ramener.py --test
 --orange : autorise l'orange (créature, feux du pont, reflets). --perso : le fond magenta #FF00FF devient transparent.
 --riche : garde les 96 couleurs principales de l'image, au lieu de la palette du jeu. Pour les décors, dont la lumière a besoin de nuances.
---monter=N : remonte le dessin de N cases et prolonge le sol, pour que Maud (pieds à la case 122) marche dessus.
+--monter=N : remonte le dessin de N cases et prolonge le sol en miroir, pour que Maud (pieds à la case 122) marche dessus.
 Chaque case prend la médiane de son cœur (les bords flous sont ignorés), puis la couleur la plus proche en Lab. Aucun tramage."""
 import sys
 import numpy as np
@@ -43,7 +43,7 @@ def ramener(im, w, h, orange=False, perso=False, riche=False):
 
 def monter(im, n):
     a = np.asarray(im)
-    return Image.fromarray(np.vstack([a[n:], np.repeat(a[-1:], n, 0)]))
+    return Image.fromarray(np.vstack([a[n:], a[len(a) - n:][::-1]]))
 
 
 def test():                                  # une image connue, agrandie et abîmée, doit revenir identique

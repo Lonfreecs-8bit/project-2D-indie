@@ -37,9 +37,9 @@
 
 **Drapeaux posés :** accord. **Lus :** aucun.
 
-### Regarder les photos
+### Regarder les cadres
 
-- *Maud écrit :* Six maires. Le même pont derrière chacun. Sur les plus vieilles photos, il n’y a pas de pont.
+- *Maud écrit :* Trois vues de la ville, trois époques. Sur la plus ancienne, il n’y a pas encore de pont.
 
 ### Parler au maire
 
