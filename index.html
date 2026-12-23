@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sous la brume</title>
+<title>What It Meant to Say</title>
 <meta name="theme-color" content="#0b1016">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -64,7 +64,7 @@
   #dites li[hidden] { display: none; }
   #dites canvas { width: calc(var(--l) * 1.5px); height: 19.5px; }
   #fiches .raye span::before { content: 'PRENDRE'; margin-right: 10px; font: 25px/1 VT323, monospace; letter-spacing: .1em; text-decoration: line-through 3px #8a3d0e; opacity: .7; }
-  #carnet #effacer { align-self: flex-start; min-height: 32px; font: 20px/1 VT323, monospace; opacity: .75; text-decoration: underline; }
+  #carnet :is(#effacer, #revoir) { align-self: flex-start; min-height: 32px; font: 20px/1 VT323, monospace; opacity: .75; text-decoration: underline; }
   #plaque { position: fixed; inset: 0; box-sizing: border-box; margin: auto; padding: 14px; width: min(860px, 100vw - 24px, 138dvh - 130px); max-width: none; border: 6px solid #07080b; outline: 6px solid #34413f; background: #c4ba9a; color: #181614; text-align: center; }
   #plaque::backdrop { background: #07080be0; }
   #plaque img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
@@ -94,6 +94,23 @@
     #avis { padding: 0; }
   }
   #aide:empty { display: none; }
+  #carnet .bas { display: flex; gap: 28px; }
+  /* L'opening : l'image, un sous-titre, le titre du jeu. */
+  #opening { position: fixed; inset: 0; box-sizing: border-box; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #d8cdaa; overflow: hidden; touch-action: none; }
+  #opening[open] { display: grid; place-items: center; }
+  #opening canvas { grid-area: 1 / 1; width: min(100vw, 100dvh * 21 / 9); display: block; }
+  #opening::backdrop { background: #000; }
+  #dit { grid-area: 1 / 1; align-self: end; max-width: min(760px, 88vw); margin: 0 0 calc(4dvh + env(safe-area-inset-bottom)); font-size: clamp(24px, 2.9vw, 38px); line-height: 1.1; text-align: center; text-wrap: balance; text-shadow: 2px 0 #0b0e12, -2px 0 #0b0e12, 0 2px #0b0e12, 0 -2px #0b0e12, 2px 2px #0b0e12, -2px -2px #0b0e12, 2px -2px #0b0e12, -2px 2px #0b0e12; pointer-events: none; }
+  #nom { grid-area: 1 / 1; margin: 0; font-size: clamp(38px, 8vw, 110px); font-weight: 400; letter-spacing: .06em; white-space: pre; transition: opacity 1s; pointer-events: none; }
+  #nom.eteint { opacity: 0; }
+  #nom span { opacity: 0; }
+  #nom.allume span { animation: lettre 1.5s calc(var(--i) * 55ms) both; }
+  #nom.allume .it { --fin: #ffb84a; }        /* « It » garde la braise : tout le jeu tient à ce mot */
+  @keyframes lettre { 0% { opacity: 0; } 15% { opacity: 1; color: #ffb84a; text-shadow: 0 0 .3em #e8701a; } 100% { opacity: 1; color: var(--fin, #d8cdaa); text-shadow: 0 0 .18em #e8701a40; } }
+  #opening button { position: static; grid-area: 1 / 1; width: auto; height: auto; min-height: 48px; padding: 10px 22px; border: 0; background: #0b0e12cc; color: #d8cdaa; font: 28px/1.15 VT323, monospace; }
+  #debut span { display: block; margin-top: 10px; font-size: 22px; color: #8d8a7a; }
+  #opening #passer { align-self: start; justify-self: end; margin: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 0; }
+  #opening button[hidden] { display: none; }
   #error { position: fixed; padding: 24px; text-align: center; }
 </style>
 </head>
@@ -110,7 +127,7 @@
 <p class="main">Que veut dire chaque signe ? Flèches puis Entrée, ou touche un mot.</p>
 <div id="fiches"></div>
 <ul id="dites" aria-label="Ce qu’elle a dit"></ul>
-<button id="effacer">Recommencer</button>
+<div class="bas"><button id="effacer">Recommencer</button><button id="revoir">Revoir l’introduction</button></div>
 </section>
 <section class="page">
 <div class="photo"><canvas id="croquis" width="448" height="344" aria-hidden="true"></canvas></div>
@@ -124,6 +141,13 @@
 <img src="./assets/gravure.png" width="400" height="263" alt="Une gravure ancienne. Une créature immense traverse la rivière. Des hommes, des femmes et des enfants, avec leurs valises, se tiennent debout sur son dos.">
 <div id="signature"><span>LE BAC DE SAINTE-ONDÉE.</span></div>
 <button id="refermer">Fermer</button>
+</dialog>
+<dialog id="opening" aria-label="Introduction">
+<canvas aria-hidden="true"></canvas>
+<p id="dit" aria-live="polite"></p>
+<h2 id="nom" aria-label="What It Meant to Say"><span aria-hidden="true" style="--i:0">W</span><span aria-hidden="true" style="--i:1">h</span><span aria-hidden="true" style="--i:2">a</span><span aria-hidden="true" style="--i:3">t</span><span aria-hidden="true" style="--i:4"> </span><span aria-hidden="true" class=it style="--i:5">I</span><span aria-hidden="true" class=it style="--i:6">t</span><span aria-hidden="true" style="--i:7"> </span><span aria-hidden="true" style="--i:8">M</span><span aria-hidden="true" style="--i:9">e</span><span aria-hidden="true" style="--i:10">a</span><span aria-hidden="true" style="--i:11">n</span><span aria-hidden="true" style="--i:12">t</span><span aria-hidden="true" style="--i:13"> </span><span aria-hidden="true" style="--i:14">t</span><span aria-hidden="true" style="--i:15">o</span><span aria-hidden="true" style="--i:16"> </span><span aria-hidden="true" style="--i:17">S</span><span aria-hidden="true" style="--i:18">a</span><span aria-hidden="true" style="--i:19">y</span></h2>
+<button id="debut">Touche ici ou appuie sur Entrée pour commencer<span>Avec le son, de préférence au casque</span></button>
+<button id="passer" hidden>Passer</button>
 </dialog>
 <p id="aide" aria-live="polite"></p>
 <p id="error" role="alert" hidden></p>

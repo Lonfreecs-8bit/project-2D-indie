@@ -4,6 +4,7 @@ import { start, step, pose, phrase, auPilier, MIN_X, MAX_X } from '../game.js';
 import { AVEU, MOTS, FORMES, ECHANGES, PHRASES, eclat, motDit, eclats, duree } from '../langue.js';
 import { SENS, IMPRIMES, NOTES, confirmes, aveuLu, avis, lecture, nettoyer, aBarrer, THEORIES, JUSTE } from '../carnet.js';
 import { charger, sauver, effacer } from '../sauvegarde.js';
+import { DUREE, PLANS, TITRE, VOIX, dessiner, plan, sousTitre } from '../opening.js';
 
 const R = { left: false, right: true }, L = { left: true, right: false }, NONE = { left: false, right: false };
 const run = (s, input, ms, each = () => {}) => { for (let t = 0; t < ms; t += 10) { s = step(s, input, 10); each(s); } return s; };
@@ -190,4 +191,21 @@ test('coup de pouce : barre un mot faux, jamais le juste, puis s’arrête', () 
     (barres[x[0]] ??= []).push(x[1]);
   }
   assert.ok(Object.keys(JUSTE).every((m) => barres[m].length === SENS.length - 1));
+});
+
+test('opening : plans et sous-titres dans l’ordre, noir avant le titre', () => {
+  PLANS.forEach((p, i) => i && assert.ok(p[0] > PLANS[i - 1][0], `plan ${i}`));
+  VOIX.forEach(([a, b], i) => assert.ok(a < b && a >= (VOIX[i - 1]?.[1] ?? 0) && b < TITRE, `voix ${i}`));
+  assert.equal(PLANS[plan(TITRE)][1], null);
+  assert.equal(sousTitre(32), '« Je vous prendrai. »');
+  assert.equal(sousTitre(90), '');
+});
+test('opening : il ne révèle ni « porter » ni le vrai nom', () => {
+  for (const [, , s] of VOIX) assert.doesNotMatch(s, /port(e|é|er)\b|kesoku|surviv|vivant/i);
+});
+test('opening : chaque instant se dessine sans erreur ni nombre invalide', () => {
+  const vu = (...a) => a.forEach((v) => typeof v === 'number' && assert.ok(Number.isFinite(v)));
+  const c = { canvas: { width: 1600, height: 900 }, setTransform: vu, drawImage: (i, ...a) => { assert.ok(i); vu(...a); }, fillRect: vu, createRadialGradient: () => ({ addColorStop() {} }) };
+  const img = new Proxy({}, { get: () => ({}) });
+  for (const calme of [false, true]) for (let t = 0; t < DUREE; t += .13) { dessiner(c, img, t, calme); assert.ok(c.globalAlpha >= 0 && c.globalAlpha <= 1); }
 });

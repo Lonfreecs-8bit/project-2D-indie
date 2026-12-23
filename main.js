@@ -2,6 +2,7 @@ import { start, step, pose, phrase, auPilier } from './game.js';
 import { AVEU, FORMES, MOTS, PHRASES, duree, eclat, motDit } from './langue.js';
 import { SENS, THEORIES, JUSTE, IMPRIMES, NOTES, confirmes, aveuLu, avis, lecture, nettoyer, aBarrer } from './carnet.js';
 import { charger, sauver, effacer } from './sauvegarde.js';
+import { jouer } from './opening.js';
 
 const CELL = 4, PAD = 10, HOME = 83;   // HOME : position du personnage dans le dessin d'origine
 const W = 35, H = 53, LEFT = 66, TOP = 101;   // case d'une pose et sa place quand x = HOME
@@ -149,10 +150,10 @@ function draw(s) {
 }
 
 // Carnet. Page de gauche : les signes. Page de droite : le croquis du signe choisi et les mots possibles.
-const $ = (id) => document.getElementById(id), carnet = $('carnet'), plaque = $('plaque'), fiches = {}, etiquettes = {};
+const $ = (id) => document.getElementById(id), carnet = $('carnet'), plaque = $('plaque'), opening = $('opening'), fiches = {}, etiquettes = {};
 const essai = new URLSearchParams(location.search).has('test');
 const store = (() => { try { return localStorage; } catch { return null; } })();   // navigation privée stricte : on joue sans sauvegarde
-const reprise = nettoyer(store && !essai ? charger(store) : null, PHRASES.length - 1);
+const partie = store && !essai ? charger(store) : null, reprise = nettoyer(partie, PHRASES.length - 1);
 const choix = reprise.choix, vus = new Set(reprise.vus);
 let gravure = reprise.gravure, enregistre = '';
 state.talk.i = reprise.i;
@@ -281,6 +282,7 @@ $('effacer').addEventListener('click', () => {
 });
 let dernierKeso;
 function ouvrir() {
+  if (opening.open) return;
   if (plaque.open) return plaque.close();
   if (carnet.open) return carnet.close();
   release();
@@ -309,6 +311,13 @@ for (const d of [carnet, plaque]) d.addEventListener('close', () => document.act
 carnet.addEventListener('close', () => {       // le joueur a changé le mot devant elle : elle redit sa phrase, et répond
   if (choix.keso !== dernierKeso && state.talk.i === AVEU && state.talk.phase === 'fini') state = { ...state, talk: { ...state.talk, phase: 'parle', t: 0 } };
 });
+async function introduire(invite) {            // le jeu s'arrête pendant l'opening, puis reprend où il était
+  release();
+  if (volume) volume.gain.value = 0;
+  try { await jouer(opening, () => { pluie(); return audio; }, invite); } catch (err) { console.error(err); }   // sans lui, le jeu démarre quand même
+  volume?.gain.linearRampToValueAtTime(.5, audio.currentTime + 1.5);
+}
+$('revoir').addEventListener('click', () => { carnet.close(); introduire(false); });
 $('ouvrir').addEventListener('click', ouvrir);
 $('fermer').addEventListener('click', ouvrir);
 $('refermer').addEventListener('click', ouvrir);
@@ -338,7 +347,7 @@ const KEYS = { Space: 'signal', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'ri
 const buttons = { left: document.getElementById('left'), right: document.getElementById('right'), signal: document.getElementById('signal') };
 const set = (side, on) => { input[side] = on; buttons[side].classList.toggle('on', on); };
 const release = () => { set('left', false); set('right', false); set('signal', false); };
-addEventListener('keydown', (e) => { if (!carnet.open && !plaque.open && KEYS[e.code] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); document.body.classList.add('clavier'); set(KEYS[e.code], true); } });
+addEventListener('keydown', (e) => { if (!carnet.open && !plaque.open && !opening.open && KEYS[e.code] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); document.body.classList.add('clavier'); set(KEYS[e.code], true); } });
 addEventListener('keyup', (e) => { if (KEYS[e.code]) set(KEYS[e.code], false); else if (e.key === 'Meta') release(); });
 for (const type of ['pointermove', 'pointerdown']) addEventListener(type, () => document.body.classList.remove('clavier'));
 addEventListener('blur', release);
@@ -352,7 +361,7 @@ for (const side of Object.keys(buttons)) {
 
 // Pluie : le navigateur n'autorise le son qu'après un geste. Le jeu continue sans elle si elle manque.
 const son = document.getElementById('son');
-let audio, muet = false;
+let audio, volume, muet = false;
 const regler = () => (muet || document.hidden ? audio?.suspend() : audio?.resume())?.catch(console.error);
 async function pluie() {
   if (audio) { if (audio.state !== 'running') regler(); return; }
@@ -361,7 +370,7 @@ async function pluie() {
   try {
     const res = await fetch('./assets/pluie.mp3');
     if (!res.ok) throw new Error('Son introuvable : pluie.mp3');
-    const volume = new GainNode(audio, { gain: .5 });
+    volume = new GainNode(audio, { gain: opening.open ? 0 : .5 });
     const boucle = new AudioBufferSourceNode(audio, { buffer: await audio.decodeAudioData(await res.arrayBuffer()), loop: true, loopStart: .2, loopEnd: 24.2 });
     boucle.connect(volume).connect(audio.destination);
     boucle.start(0, .2);
@@ -396,6 +405,7 @@ try {
   img.claire = claire; poses.claire = poses.creature;
   let last = performance.now();
   const loop = (now) => {
+    if (opening.open) { last = depuis = now; return requestAnimationFrame(loop); }
     const tenu = state.signal;
     state = step(state, input, Math.max(0, now - last)); last = now;
     if (state.signal && !tenu) { claque = now; claquer(); }
@@ -413,7 +423,10 @@ try {
     requestAnimationFrame(loop);
   };
   if (essai) Object.assign(window, { draw, start });
-  else requestAnimationFrame(loop);
+  else {
+    if (!partie) introduire(true);              // première partie seulement ; la boucle attend que la fenêtre se ferme
+    requestAnimationFrame(loop);
+  }
 } catch (err) {
   const p = document.getElementById('error');
   p.textContent = `Le jeu n’a pas pu se charger. ${err.message}. Recharge la page.`;
